@@ -3,50 +3,61 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
+  ArrowRight,
+  ChevronDown,
   Menu,
   X,
-  Search,
-  ArrowUpRight,
-  ChevronDown,
 } from 'lucide-react'
-import { usePathname } from 'next/navigation'
 
-const navigation = [
-  { label: 'Home', href: '/' },
-  { label: 'Products', href: '/products' },
-  { label: 'Insights', href: '/insights', dropdown: true },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+const productLinks = [
+  { label: 'All Products', href: '/products' },
+  { label: 'Notion Templates', href: '/products#notion-templates' },
+  { label: 'Business Templates', href: '/products#business-templates' },
+  { label: 'Website Templates', href: '/products#website-templates' },
+  { label: 'Planners & Trackers', href: '/products#planners' },
+  { label: 'Social Media Templates', href: '/products#social-media' },
+]
+
+const insightLinks = [
+  { label: 'All Articles', href: '/insights' },
+  { label: 'Business', href: '/insights?category=business' },
+  { label: 'Productivity', href: '/insights?category=productivity' },
+  { label: 'Finance', href: '/insights?category=finance' },
+  { label: 'Guides', href: '/insights?category=guides' },
 ]
 
 export default function Header() {
   const pathname = usePathname()
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
-  const isActive = (href: string) => {
-    if (href === '/') return pathname === '/'
-    return pathname.startsWith(href)
-  }
+  const isProducts = pathname.startsWith('/products')
+  const isInsights = pathname.startsWith('/insights')
+
+  const closeMobile = () => setMobileOpen(false)
 
   return (
-    <header className="site-header">
+    <header id="top" className="site-header">
       <div className="header-inner">
+
+        {/* BRAND */}
         <Link
           href="/"
           className="brand-logo"
-          aria-label="STACKPRISMA home"
-          onClick={() => setMenuOpen(false)}
+          aria-label="STACKPRISMA Home"
+          onClick={closeMobile}
         >
           <svg
+            className="brand-mark"
             viewBox="0 0 48 48"
             fill="none"
+            xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
-            className="brand-mark"
           >
             <path
               d="M24 2L46 43H2L24 2Z"
-              fill="white"
+              fill="#F7F7F7"
             />
             <path
               d="M24 2L29 32L46 43H2L24 2Z"
@@ -54,7 +65,7 @@ export default function Header() {
             />
             <path
               d="M24 2L29 32L17 43H2L24 2Z"
-              fill="#F8F7F5"
+              fill="#FFFFFF"
             />
             <path
               d="M29 32L46 43H17L29 32Z"
@@ -65,84 +76,160 @@ export default function Header() {
           <span>STACKPRISMA</span>
         </Link>
 
+        {/* DESKTOP NAVIGATION */}
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <div className="nav-item" key={item.href}>
-              <Link
-                href={item.href}
-                className={`nav-link ${
-                  isActive(item.href) ? 'active' : ''
-                }`}
-              >
-                {item.label}
-                {item.dropdown && (
-                  <ChevronDown size={13} strokeWidth={1.8} />
-                )}
-              </Link>
 
-              {item.dropdown && (
-                <div className="nav-dropdown">
-                  <Link href="/insights">
-                    All Articles
-                    <ArrowUpRight size={14} />
-                  </Link>
-                  <Link href="/insights#categories">
-                    Browse Categories
-                    <ArrowUpRight size={14} />
-                  </Link>
-                </div>
-              )}
-            </div>
-          ))}
-        </nav>
-
-        <div className="header-actions">
           <Link
-            href="/insights#search"
-            className="header-icon"
-            aria-label="Search articles"
+            href="/"
+            className={`nav-link ${pathname === '/' ? 'active' : ''}`}
           >
-            <Search size={20} strokeWidth={1.8} />
+            Home
           </Link>
 
-          <Link href="/contact" className="header-cta">
+          {/* PRODUCTS */}
+          <div className="nav-item">
+            <Link
+              href="/products"
+              className={`nav-link ${isProducts ? 'active' : ''}`}
+              aria-haspopup="true"
+            >
+              Products
+              <ChevronDown size={14} />
+            </Link>
+
+            <div className="nav-dropdown">
+              {productLinks.map((item) => (
+                <Link href={item.href} key={item.label}>
+                  {item.label}
+                  <ArrowRight size={13} />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* INSIGHTS */}
+          <div className="nav-item">
+            <Link
+              href="/insights"
+              className={`nav-link ${isInsights ? 'active' : ''}`}
+              aria-haspopup="true"
+            >
+              Insights
+              <ChevronDown size={14} />
+            </Link>
+
+            <div className="nav-dropdown">
+              {insightLinks.map((item) => (
+                <Link href={item.href} key={item.label}>
+                  {item.label}
+                  <ArrowRight size={13} />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <Link
+            href="/about"
+            className={`nav-link ${pathname === '/about' ? 'active' : ''}`}
+          >
+            About
+          </Link>
+
+          <Link
+            href="/contact"
+            className={`nav-link ${pathname === '/contact' ? 'active' : ''}`}
+          >
+            Contact
+          </Link>
+        </nav>
+
+        {/* DESKTOP ACTION */}
+        <div className="header-actions">
+          <Link
+            href="/contact"
+            className="header-cta"
+          >
             Get Started
-            <ArrowUpRight size={15} />
+            <ArrowRight size={15} />
           </Link>
         </div>
 
+        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
           className="mobile-menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
         >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? (
+            <X size={25} />
+          ) : (
+            <Menu size={25} />
+          )}
         </button>
       </div>
 
-      {menuOpen && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          {navigation.map((item) => (
-            <Link
-              href={item.href}
-              key={item.href}
-              className={isActive(item.href) ? 'active' : ''}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-              <ArrowUpRight size={16} />
-            </Link>
-          ))}
+      {/* MOBILE NAVIGATION */}
+      {mobileOpen && (
+        <nav
+          id="mobile-navigation"
+          className="mobile-nav"
+          aria-label="Mobile navigation"
+        >
+          <Link
+            href="/"
+            onClick={closeMobile}
+            className={pathname === '/' ? 'active' : ''}
+          >
+            Home
+            <ArrowRight size={16} />
+          </Link>
+
+          <Link
+            href="/products"
+            onClick={closeMobile}
+            className={isProducts ? 'active' : ''}
+          >
+            Products
+            <ArrowRight size={16} />
+          </Link>
+
+          <Link
+            href="/insights"
+            onClick={closeMobile}
+            className={isInsights ? 'active' : ''}
+          >
+            Insights
+            <ArrowRight size={16} />
+          </Link>
+
+          <Link
+            href="/about"
+            onClick={closeMobile}
+            className={pathname === '/about' ? 'active' : ''}
+          >
+            About
+            <ArrowRight size={16} />
+          </Link>
+
+          <Link
+            href="/contact"
+            onClick={closeMobile}
+            className={pathname === '/contact' ? 'active' : ''}
+          >
+            Contact
+            <ArrowRight size={16} />
+          </Link>
 
           <Link
             href="/contact"
             className="mobile-nav-cta"
-            onClick={() => setMenuOpen(false)}
+            onClick={closeMobile}
           >
             Get Started
-            <ArrowUpRight size={17} />
+            <ArrowRight size={17} />
           </Link>
         </nav>
       )}
