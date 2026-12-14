@@ -1,6 +1,8 @@
 
 import type { Metadata } from 'next'
 import './globals.css'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
   title: {
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
     template: '%s | STACKPRISMA',
   },
   description:
-    'Premium digital templates, planners, productivity tools and practical insights for modern creators, professionals and businesses.',
+    'Premium digital templates, planners and practical insights for modern creators, professionals and businesses.',
   metadataBase: new URL('https://stackprisma.com'),
   openGraph: {
     title: 'STACKPRISMA | Build. Organise. Grow.',
@@ -26,7 +28,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+      </body>
     </html>
   )
 }
