@@ -1,8 +1,12 @@
 
 'use client'
 
-import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
+
+type ContactFormProps = {
+  selectedProduct?: string
+}
 
 const productOptions = [
   { value: 'notion', label: 'Notion Templates' },
@@ -11,7 +15,7 @@ const productOptions = [
   { value: 'planners', label: 'Planners & Trackers' },
   { value: 'social', label: 'Social Media Templates' },
   { value: 'finance', label: 'Budget & Finance Trackers' },
-  { value: 'other', label: 'Something else' },
+  { value: 'other', label: 'Other / Custom Project' },
 ]
 
 const budgetOptions = [
@@ -25,172 +29,187 @@ const budgetOptions = [
 
 const timelineOptions = [
   'As soon as possible',
-  'Within 2–4 weeks',
-  'Within 1–2 months',
+  'Within 2 weeks',
+  'Within a month',
   'Flexible',
 ]
 
 export default function ContactForm({
-  selectedProduct,
-}: {
-  selectedProduct: string
-}) {
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    business: '',
-    product: productOptions.some((item) => item.value === selectedProduct)
-      ? selectedProduct
-      : '',
-    details: '',
-    budget: '',
-    timeline: '',
-  })
+  selectedProduct = '',
+}: ContactFormProps) {
+  const [submitted, setSubmitted] = useState(false)
 
-  const [attempted, setAttempted] = useState(false)
+  const validProduct = productOptions.some(
+    (product) => product.value === selectedProduct,
+  )
 
-  function updateField(
-    field: keyof typeof form,
-    value: string
-  ) {
-    setForm((current) => ({
-      ...current,
-      [field]: value,
-    }))
-  }
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setAttempted(true)
+    setSubmitted(true)
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit}>
-      <div className="inquiry-form-grid">
-        <label className="inquiry-field">
-          <span>YOUR NAME *</span>
-          <input
-            type="text"
-            name="name"
-            placeholder="Your full name"
-            value={form.name}
-            onChange={(event) => updateField('name', event.target.value)}
-            required
-          />
-        </label>
+    <div className="contact-form-wrapper">
+      {submitted ? (
+        <div className="contact-form-success" role="status">
+          <CheckCircle2 size={34} strokeWidth={1.5} />
 
-        <label className="inquiry-field">
-          <span>EMAIL ADDRESS *</span>
-          <input
-            type="email"
-            name="email"
-            placeholder="you@example.com"
-            value={form.email}
-            onChange={(event) => updateField('email', event.target.value)}
-            required
-          />
-        </label>
-      </div>
+          <span className="section-label">ENQUIRY PREVIEW</span>
 
-      <label className="inquiry-field">
-        <span>BUSINESS OR PROJECT NAME</span>
-        <input
-          type="text"
-          name="business"
-          placeholder="Your business or project (optional)"
-          value={form.business}
-          onChange={(event) => updateField('business', event.target.value)}
-        />
-      </label>
+          <h3>Thank you for your interest.</h3>
 
-      <label className="inquiry-field">
-        <span>WHAT ARE YOU INTERESTED IN? *</span>
-        <select
-          name="product"
-          value={form.product}
-          onChange={(event) => updateField('product', event.target.value)}
-          required
-        >
-          <option value="">Select a product category</option>
-          {productOptions.map((option) => (
-            <option value={option.value} key={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
+          <p>
+            The enquiry form is currently being prepared for launch.
+            Your information has not been sent or stored. Please check
+            back once our enquiry service is available.
+          </p>
 
-      <label className="inquiry-field">
-        <span>TELL US ABOUT WHAT YOU NEED *</span>
-        <textarea
-          name="details"
-          placeholder="What are you looking to create, organise or improve? Include any requirements or ideas you already have."
-          rows={6}
-          value={form.details}
-          onChange={(event) => updateField('details', event.target.value)}
-          required
-        />
-      </label>
-
-      <div className="inquiry-form-grid">
-        <label className="inquiry-field">
-          <span>ESTIMATED BUDGET</span>
-          <select
-            name="budget"
-            value={form.budget}
-            onChange={(event) => updateField('budget', event.target.value)}
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={() => setSubmitted(false)}
           >
-            <option value="">Select a range</option>
-            {budgetOptions.map((option) => (
-              <option value={option} key={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="inquiry-field">
-          <span>IDEAL TIMELINE</span>
-          <select
-            name="timeline"
-            value={form.timeline}
-            onChange={(event) => updateField('timeline', event.target.value)}
-          >
-            <option value="">Select a timeline</option>
-            {timelineOptions.map((option) => (
-              <option value={option} key={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="inquiry-form-footer">
-        <p>
-          Submitting an inquiry does not commit you to a purchase. We will
-          review the requirements and establish the scope before providing
-          a quote.
-        </p>
-
-        <button type="submit" className="button button-primary">
-          Review Inquiry <ArrowUpRight size={16} />
-        </button>
-      </div>
-
-      {attempted && (
-        <div className="inquiry-form-notice" role="status">
-          <CheckCircle2 size={19} />
-          <div>
-            <strong>Your form is ready for connection.</strong>
+            Return to form
+          </button>
+        </div>
+      ) : (
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-intro">
+            <span className="section-label">PROJECT ENQUIRY</span>
+            <h2>Tell us what you're building.</h2>
             <p>
-              The inquiry service has not been connected yet, so your details
-              have not been sent or stored. We'll connect the submission
-              service before the website goes live.
+              Share a little about what you need. We'll use the details
+              to understand your project and prepare the next steps.
             </p>
           </div>
-        </div>
+
+          <div className="form-grid">
+            <div className="form-group">
+              <label htmlFor="contact-name">Your name *</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                placeholder="Enter your name"
+                autoComplete="name"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="contact-email">Email address *</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="contact-business">
+              Business or project name
+            </label>
+            <input
+              id="contact-business"
+              name="business"
+              type="text"
+              placeholder="Your business or project"
+              autoComplete="organization"
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="contact-product">What are you interested in? *</label>
+            <select
+              id="contact-product"
+              name="product"
+              defaultValue={validProduct ? selectedProduct : ''}
+              required
+            >
+              <option value="" disabled>
+                Select a product or service
+              </option>
+
+              {productOptions.map((product) => (
+                <option key={product.value} value={product.value}>
+                  {product.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="contact-details">
+              Tell us about your requirements *
+            </label>
+            <textarea
+              id="contact-details"
+              name="details"
+              rows={6}
+              placeholder="What would you like to create? What should it help you achieve?"
+              required
+            />
+          </div>
+
+          <div className="form-grid">
+            <div className="form-group">
+              <label htmlFor="contact-budget">Estimated budget</label>
+              <select
+                id="contact-budget"
+                name="budget"
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  Select a budget
+                </option>
+
+                {budgetOptions.map((budget) => (
+                  <option key={budget} value={budget}>
+                    {budget}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="contact-timeline">Preferred timeline</label>
+              <select
+                id="contact-timeline"
+                name="timeline"
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  Select a timeline
+                </option>
+
+                {timelineOptions.map((timeline) => (
+                  <option key={timeline} value={timeline}>
+                    {timeline}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <p className="contact-form-disclaimer">
+            Submitting this form will not currently send or store your
+            information. The enquiry service will be connected before
+            the website launches.
+          </p>
+
+          <button
+            type="submit"
+            className="button button-primary contact-submit"
+          >
+            Review enquiry
+            <ArrowRight size={17} />
+          </button>
+        </form>
       )}
-    </form>
+    </div>
   )
 }
