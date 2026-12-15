@@ -2684,3 +2684,52 @@
 }
 
 
+
+/* LEGAL PAGES */
+
+.legal-container {
+  max-width: 820px;
+}
+
+.legal-container > h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 24px 0 18px;
+}
+
+.legal-intro {
+  color: var(--grey);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 620px;
+}
+
+.legal-updated {
+  border-bottom: 1px solid var(--border, #e5e5e5);
+  color: var(--grey);
+  font-size: 0.8rem;
+  margin: 36px 0;
+  padding-bottom: 20px;
+}
+
+.legal-container section {
+  margin: 0 0 34px;
+}
+
+.legal-container section h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.legal-container section p {
+  color: var(--grey);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 12px;
+}
+
