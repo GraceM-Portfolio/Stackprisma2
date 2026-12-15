@@ -4,6 +4,7 @@ import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
 }
 
 initOpenNextCloudflareForDev()
