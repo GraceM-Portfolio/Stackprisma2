@@ -2733,3 +2733,35 @@
   margin-bottom: 12px;
 }
 
+/* NOT FOUND PAGE */
+
+.not-found-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0;
+  background: var(--white);
+}
+
+.not-found-content {
+  max-width: 900px;
+}
+
+.not-found-content h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+  margin: 28px 0;
+}
+
+.not-found-content p {
+  color: var(--grey);
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+
