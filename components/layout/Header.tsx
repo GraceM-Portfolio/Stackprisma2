@@ -36,10 +36,36 @@ export default function Header() {
     setInsightsOpen(false)
   }
 
-  const isActive = (href: string) =>
-    href === '/'
-      ? pathname === '/'
-      : pathname.startsWith(href)
+  const linkStyle = (href: string) => ({
+    color: pathname === href ? 'var(--blue)' : 'var(--white)',
+    textDecoration: 'none' as const,
+    fontSize: '13px',
+    fontWeight: 500,
+    transition: 'color 0.2s ease',
+  })
+
+  const dropdownStyle = {
+    position: 'absolute' as const,
+    top: 'calc(100% + 18px)',
+    left: '-18px',
+    minWidth: '220px',
+    padding: '10px',
+    backgroundColor: 'var(--black)',
+    border: '1px solid var(--dark-border)',
+    borderRadius: '10px',
+    boxShadow: '0 12px 35px rgba(0,0,0,0.35)',
+    display: 'flex',
+    flexDirection: 'column' as const,
+    gap: '4px',
+  }
+
+  const dropdownLinkStyle = {
+    color: 'var(--white)',
+    textDecoration: 'none',
+    padding: '11px 12px',
+    fontSize: '13px',
+    borderRadius: '6px',
+  }
 
   return (
     <header
@@ -50,20 +76,21 @@ export default function Header() {
         left: 0,
         width: '100%',
         zIndex: 100,
-        backgroundColor: 'transparent',
+        background: 'rgba(8,8,8,0.35)',
+        borderBottom: '1px solid rgba(255,255,255,0.08)',
+        backdropFilter: 'blur(10px)',
         color: 'var(--white)',
       }}
     >
       <div
-        className="header-inner"
         style={{
-          maxWidth: '1440px',
+          maxWidth: 'var(--container)',
           margin: '0 auto',
-          padding: '22px 5%',
+          padding: '18px 5%',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '30px',
+          gap: '28px',
         }}
       >
         <Link
@@ -81,26 +108,29 @@ export default function Header() {
         >
           <span
             style={{
-              width: '34px',
-              height: '34px',
-              border: '1px solid var(--lime)',
+              width: '35px',
+              height: '35px',
               display: 'grid',
               placeItems: 'center',
-              fontSize: '17px',
-              fontWeight: 700,
-              color: 'var(--lime)',
+              border: '1px solid var(--blue)',
+              borderRadius: '9px',
+              color: 'var(--blue)',
+              fontSize: '18px',
+              fontWeight: 800,
+              boxShadow: '0 0 14px var(--blue-glow)',
             }}
           >
             S
           </span>
+
           <span
             style={{
-              fontSize: '19px',
+              fontSize: '18px',
               fontWeight: 800,
-              letterSpacing: '1.5px',
+              letterSpacing: '1.4px',
             }}
           >
-            STACK<span style={{ color: 'var(--lime)' }}>PRISMA</span>
+            STACK<span style={{ color: 'var(--blue)' }}>PRISMA</span>
           </span>
         </Link>
 
@@ -110,22 +140,17 @@ export default function Header() {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '32px',
+            gap: '30px',
           }}
         >
-          <Link
-            href="/"
-            className="header-nav-link"
-            style={{ color: 'var(--white)', textDecoration: 'none' }}
-          >
+          <Link href="/" style={linkStyle('/')}>
             Home
           </Link>
 
           <div
-            className="header-dropdown"
+            style={{ position: 'relative' }}
             onMouseEnter={() => setProductsOpen(true)}
             onMouseLeave={() => setProductsOpen(false)}
-            style={{ position: 'relative' }}
           >
             <button
               type="button"
@@ -135,27 +160,31 @@ export default function Header() {
               }}
               aria-expanded={productsOpen}
               style={{
+                background: 'none',
+                border: 0,
+                padding: 0,
+                color: pathname.startsWith('/products')
+                  ? 'var(--blue)'
+                  : 'var(--white)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: 'none',
-                border: 0,
-                color: 'var(--white)',
                 cursor: 'pointer',
-                font: 'inherit',
+                fontSize: '13px',
               }}
             >
-              Products
-              <ChevronDown size={15} />
+              Products <ChevronDown size={14} />
             </button>
 
             {productsOpen && (
-              <div className="header-dropdown-menu">
+              <div style={dropdownStyle}>
                 {productLinks.map((item) => (
                   <Link
-                    href={item.href}
                     key={item.label}
+                    href={item.href}
                     onClick={closeMenus}
+                    style={dropdownLinkStyle}
+                    className="header-dropdown-link"
                   >
                     {item.label}
                   </Link>
@@ -165,10 +194,9 @@ export default function Header() {
           </div>
 
           <div
-            className="header-dropdown"
+            style={{ position: 'relative' }}
             onMouseEnter={() => setInsightsOpen(true)}
             onMouseLeave={() => setInsightsOpen(false)}
-            style={{ position: 'relative' }}
           >
             <button
               type="button"
@@ -178,27 +206,31 @@ export default function Header() {
               }}
               aria-expanded={insightsOpen}
               style={{
+                background: 'none',
+                border: 0,
+                padding: 0,
+                color: pathname.startsWith('/insights')
+                  ? 'var(--blue)'
+                  : 'var(--white)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: 'none',
-                border: 0,
-                color: 'var(--white)',
                 cursor: 'pointer',
-                font: 'inherit',
+                fontSize: '13px',
               }}
             >
-              Insights
-              <ChevronDown size={15} />
+              Insights <ChevronDown size={14} />
             </button>
 
             {insightsOpen && (
-              <div className="header-dropdown-menu">
+              <div style={dropdownStyle}>
                 {insightLinks.map((item) => (
                   <Link
-                    href={item.href}
                     key={item.label}
+                    href={item.href}
                     onClick={closeMenus}
+                    style={dropdownLinkStyle}
+                    className="header-dropdown-link"
                   >
                     {item.label}
                   </Link>
@@ -207,41 +239,34 @@ export default function Header() {
             )}
           </div>
 
-          <Link
-            href="/about"
-            className="header-nav-link"
-            style={{ color: 'var(--white)', textDecoration: 'none' }}
-          >
+          <Link href="/about" style={linkStyle('/about')}>
             About
           </Link>
 
-          <Link
-            href="/contact"
-            className="header-nav-link"
-            style={{ color: 'var(--white)', textDecoration: 'none' }}
-          >
+          <Link href="/contact" style={linkStyle('/contact')}>
             Contact
           </Link>
         </nav>
 
         <Link
           href="/contact"
-          className="header-cta"
+          className="header-project-button"
           style={{
-            backgroundColor: 'var(--lime)',
+            background: 'var(--blue)',
             color: 'var(--black)',
+            padding: '12px 19px',
+            borderRadius: '50px',
             textDecoration: 'none',
-            padding: '13px 20px',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '10px',
-            fontSize: '13px',
+            gap: '9px',
+            fontSize: '12px',
             fontWeight: 700,
+            boxShadow: '0 0 20px var(--blue-glow)',
             flexShrink: 0,
           }}
         >
-          Start a Project
-          <ArrowRight size={15} />
+          Start a Project <ArrowRight size={15} />
         </Link>
 
         <button
@@ -251,9 +276,10 @@ export default function Header() {
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen(!mobileOpen)}
           style={{
+            display: 'none',
             background: 'none',
             border: 0,
-            color: 'var(--white)',
+            color: 'var(--blue)',
             cursor: 'pointer',
           }}
         >
@@ -266,27 +292,40 @@ export default function Header() {
           className="mobile-nav"
           aria-label="Mobile navigation"
           style={{
-            backgroundColor: 'var(--black)',
-            color: 'var(--white)',
-            padding: '20px 6% 28px',
+            background: 'var(--black)',
+            borderTop: '1px solid var(--dark-border)',
+            padding: '22px 6% 28px',
             display: 'flex',
             flexDirection: 'column',
             gap: '20px',
           }}
         >
-          <Link href="/" onClick={closeMenus}>Home</Link>
-          <Link href="/products" onClick={closeMenus}>Products</Link>
-          <Link href="/insights" onClick={closeMenus}>Insights</Link>
-          <Link href="/about" onClick={closeMenus}>About</Link>
-          <Link href="/contact" onClick={closeMenus}>Contact</Link>
+          {[
+            { label: 'Home', href: '/' },
+            { label: 'Products', href: '/products' },
+            { label: 'Insights', href: '/insights' },
+            { label: 'About', href: '/about' },
+            { label: 'Contact', href: '/contact' },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={closeMenus}
+              style={linkStyle(item.href)}
+            >
+              {item.label}
+            </Link>
+          ))}
+
           <Link
             href="/contact"
             onClick={closeMenus}
             style={{
-              color: 'var(--lime)',
+              color: 'var(--blue)',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
+              fontWeight: 700,
             }}
           >
             Start a Project <ArrowRight size={16} />
