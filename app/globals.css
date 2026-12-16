@@ -479,10 +479,10 @@ img {
 ========================================= */
 
 .home-products {
-  padding: 78px max(4%, calc((100% - var(--container)) / 2)) 88px;
+  padding: 78px max(5%, calc((100% - var(--container)) / 2)) 88px;
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 30px;
+  grid-template-columns: 205px minmax(0, 1fr);
+  gap: 42px;
   align-items: center;
   background: var(--white);
   color: var(--black);
@@ -536,7 +536,7 @@ img {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
   align-items: stretch;
 }
 
@@ -562,10 +562,8 @@ img {
 .product-image-wrap {
   position: relative;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #e3e2df;
 }
 
 .product-image-wrap img {
