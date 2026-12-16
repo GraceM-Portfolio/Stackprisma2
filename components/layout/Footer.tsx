@@ -10,20 +10,20 @@ import {
 
 const footerGroups = [
   {
-    title: 'Explore',
+    title: 'Products',
     links: [
-      { label: 'Digital Products', href: '/products' },
-      { label: 'Custom Solutions', href: '/contact' },
-      { label: 'Our Process', href: '/#process' },
-      { label: 'Get Started', href: '/contact' },
+      { label: 'All Products', href: '/products' },
+      { label: 'SaaS Kits', href: '/products?category=saas-kits' },
+      { label: 'Business Systems', href: '/products?category=business-systems' },
+      { label: 'Templates & Tools', href: '/products?category=templates' },
     ],
   },
   {
-    title: 'Discover',
+    title: 'Explore',
     links: [
       { label: 'Insights', href: '/insights' },
-      { label: 'Technology', href: '/insights?category=technology' },
-      { label: 'Business', href: '/insights?category=business' },
+      { label: 'Our Services', href: '/#services' },
+      { label: 'Our Process', href: '/#process' },
     ],
   },
   {
@@ -44,33 +44,34 @@ export default function Footer() {
     <footer
       className="site-footer"
       style={{
-        backgroundColor: 'var(--black)',
+        background: 'var(--black)',
         color: 'var(--white)',
+        borderTop: '1px solid var(--dark-border)',
       }}
     >
       <div
         style={{
-          maxWidth: '1440px',
+          maxWidth: 'var(--container)',
           margin: '0 auto',
-          padding: '75px 5% 35px',
+          padding: '70px 5% 30px',
         }}
       >
         <div
           className="footer-cta"
           style={{
             display: 'flex',
-            justifyContent: 'space-between',
             alignItems: 'center',
+            justifyContent: 'space-between',
             gap: '30px',
-            paddingBottom: '55px',
-            borderBottom: '1px solid rgba(248,247,245,0.16)',
+            paddingBottom: '48px',
+            borderBottom: '1px solid var(--dark-border)',
           }}
         >
           <div>
             <span
               style={{
-                color: 'var(--lime)',
-                fontSize: '11px',
+                color: 'var(--blue)',
+                fontSize: '10px',
                 fontWeight: 700,
                 letterSpacing: '2px',
                 textTransform: 'uppercase',
@@ -78,33 +79,37 @@ export default function Footer() {
             >
               Have a project in mind?
             </span>
+
             <h2
               style={{
-                fontSize: 'clamp(30px, 4vw, 52px)',
-                lineHeight: 1.1,
-                fontWeight: 500,
-                marginTop: '14px',
-                maxWidth: '650px',
+                margin: '14px 0 0',
+                fontFamily: 'var(--font-serif)',
+                fontSize: 'clamp(32px, 4vw, 52px)',
+                fontWeight: 400,
+                lineHeight: 1.08,
               }}
             >
-              Better tools.
+              Build something
               <br />
-              Better possibilities.
+              <span style={{ color: 'var(--blue)' }}>exceptional.</span>
             </h2>
           </div>
 
           <Link
             href="/contact"
+            className="footer-cta-button"
             style={{
-              backgroundColor: 'var(--lime)',
+              background: 'var(--blue)',
               color: 'var(--black)',
-              padding: '16px 23px',
+              padding: '15px 23px',
+              borderRadius: '50px',
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '12px',
-              fontSize: '13px',
+              gap: '10px',
+              fontSize: '12px',
               fontWeight: 700,
+              boxShadow: '0 0 22px var(--blue-glow)',
               flexShrink: 0,
             }}
           >
@@ -116,9 +121,9 @@ export default function Footer() {
           className="footer-main"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.6fr repeat(3, 1fr)',
-            gap: '50px',
-            padding: '55px 0',
+            gridTemplateColumns: '1.5fr repeat(3, 1fr)',
+            gap: '45px',
+            padding: '50px 0',
           }}
         >
           <div>
@@ -126,50 +131,53 @@ export default function Footer() {
               href="/"
               aria-label="STACKPRISMA home"
               style={{
-                color: 'var(--white)',
-                textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '10px',
-                fontSize: '20px',
+                color: 'var(--white)',
+                textDecoration: 'none',
+                fontSize: '19px',
                 fontWeight: 800,
-                letterSpacing: '1.5px',
+                letterSpacing: '1.3px',
               }}
             >
               <span
                 style={{
-                  width: '34px',
-                  height: '34px',
-                  border: '1px solid var(--lime)',
-                  color: 'var(--lime)',
+                  width: '35px',
+                  height: '35px',
                   display: 'grid',
                   placeItems: 'center',
+                  border: '1px solid var(--blue)',
+                  borderRadius: '9px',
+                  color: 'var(--blue)',
+                  boxShadow: '0 0 12px var(--blue-glow)',
                 }}
               >
                 S
               </span>
-              STACK<span style={{ color: 'var(--lime)' }}>PRISMA</span>
+              STACK<span style={{ color: 'var(--blue)' }}>PRISMA</span>
             </Link>
 
             <p
               style={{
-                color: 'var(--grey)',
-                fontSize: '14px',
-                lineHeight: 1.9,
                 maxWidth: '310px',
-                marginTop: '22px',
+                margin: '20px 0 0',
+                color: 'var(--grey)',
+                fontSize: '13px',
+                lineHeight: 1.85,
               }}
             >
               Premium digital products and custom technology solutions
-              built to help businesses work smarter, operate better and grow.
+              designed to help businesses work smarter, operate better
+              and grow.
             </p>
 
             <p
               style={{
-                color: 'var(--lime)',
-                fontSize: '12px',
-                letterSpacing: '1.5px',
+                color: 'var(--blue)',
+                fontSize: '11px',
                 fontWeight: 700,
+                letterSpacing: '1.8px',
                 marginTop: '20px',
               }}
             >
@@ -179,8 +187,9 @@ export default function Footer() {
             <div
               style={{
                 display: 'flex',
+                alignItems: 'center',
                 gap: '17px',
-                marginTop: '25px',
+                marginTop: '24px',
               }}
             >
               <a
@@ -190,8 +199,9 @@ export default function Footer() {
                 aria-label="Instagram"
                 style={{ color: 'var(--white)' }}
               >
-                <Instagram size={19} />
+                <Instagram size={18} />
               </a>
+
               <a
                 href="https://www.linkedin.com/"
                 target="_blank"
@@ -199,8 +209,9 @@ export default function Footer() {
                 aria-label="LinkedIn"
                 style={{ color: 'var(--white)' }}
               >
-                <Linkedin size={19} />
+                <Linkedin size={18} />
               </a>
+
               <a
                 href="https://www.youtube.com/"
                 target="_blank"
@@ -208,7 +219,7 @@ export default function Footer() {
                 aria-label="YouTube"
                 style={{ color: 'var(--white)' }}
               >
-                <Youtube size={19} />
+                <Youtube size={18} />
               </a>
             </div>
           </div>
@@ -217,11 +228,12 @@ export default function Footer() {
             <div key={group.title}>
               <h3
                 style={{
-                  fontSize: '12px',
+                  margin: '0 0 22px',
                   color: 'var(--white)',
+                  fontSize: '11px',
+                  fontWeight: 700,
                   letterSpacing: '1.5px',
                   textTransform: 'uppercase',
-                  marginBottom: '23px',
                 }}
               >
                 {group.title}
@@ -234,16 +246,17 @@ export default function Footer() {
                   margin: 0,
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
+                  gap: '15px',
                 }}
               >
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
+                      className="footer-link"
                       style={{
                         color: 'var(--grey)',
-                        fontSize: '13px',
+                        fontSize: '12px',
                         textDecoration: 'none',
                         transition: 'color 0.2s ease',
                       }}
@@ -259,19 +272,20 @@ export default function Footer() {
 
         <div
           style={{
-            borderTop: '1px solid rgba(248,247,245,0.16)',
-            paddingTop: '25px',
+            borderTop: '1px solid var(--dark-border)',
+            paddingTop: '23px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: '18px',
+            gap: '16px',
           }}
         >
           <p
             style={{
+              margin: 0,
               color: 'var(--grey)',
-              fontSize: '12px',
+              fontSize: '11px',
             }}
           >
             © {year} STACKPRISMA. All rights reserved.
@@ -280,12 +294,12 @@ export default function Footer() {
           <Link
             href="/"
             style={{
-              color: 'var(--lime)',
-              fontSize: '12px',
+              color: 'var(--blue)',
+              fontSize: '11px',
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '7px',
+              gap: '6px',
             }}
           >
             Back to top <ArrowUpRight size={14} />
