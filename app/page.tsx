@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import {
   ArrowRight,
-  ArrowUpRight,
+  ShoppingBag,
+  ShoppingCart,
   Code2,
   BarChart3,
   Cloud,
@@ -14,52 +15,44 @@ import {
   Zap,
   ShieldCheck,
   Headset,
-  Layers3,
-  Lock,
-  History,
-  Users,
 } from 'lucide-react'
 
 const products = [
   {
-    number: '01',
-    category: 'SSO PLUG-IN',
-    title: 'SAML SSO Gateway',
-    description: 'Okta, Azure AD & Google Workspace auth.',
+    category: 'SSO Plug-in',
+    title: 'SAML SSO & Auth Gateway',
+    description: 'Okta, Azure AD & Google Workspace SSO.',
     price: '$349',
+    slug: 'saml-sso-auth-gateway',
     image:
-      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85',
-    icon: Lock,
+      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85',
   },
   {
-    number: '02',
-    category: 'SAAS KIT',
-    title: 'SaaS Boilerplate',
-    description: 'Multi-tenant, billing, teams & audit logs.',
+    category: 'SaaS Kit',
+    title: 'Production SaaS Boilerplate',
+    description: 'Multi-tenant, billing, teams & RBAC.',
     price: '$599',
+    slug: 'production-saas-boilerplate',
+    image:
+      'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=85',
+  },
+  {
+    category: 'Compliance',
+    title: 'Compliance Audit Ledger',
+    description: 'Tamper-resistant logs for SOC 2 audits.',
+    price: '$299',
+    slug: 'compliance-audit-ledger',
     image:
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
-    icon: Layers3,
   },
   {
-    number: '03',
-    category: 'COMPLIANCE',
-    title: 'Audit Ledger Module',
-    description: 'Tamper-resistant logs for security audits.',
-    price: '$299',
-    image:
-      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
-    icon: History,
-  },
-  {
-    number: '04',
-    category: 'PORTAL SYSTEM',
-    title: 'Client Portal Engine',
-    description: 'Files, milestones, billing & client delivery.',
+    category: 'Portal System',
+    title: 'Client Portal & Engine',
+    description: 'Files, milestones, billing & delivery.',
     price: '$649',
+    slug: 'client-portal-engine',
     image:
-      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=85',
-    icon: Users,
+      'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1000&q=85',
   },
 ]
 
@@ -67,7 +60,7 @@ const services = [
   {
     icon: Code2,
     title: 'Web Development',
-    description: 'Fast, scalable apps and custom platforms.',
+    description: 'Modern, fast and scalable web applications.',
   },
   {
     icon: BarChart3,
@@ -77,83 +70,62 @@ const services = [
   {
     icon: Cloud,
     title: 'Cloud Solutions',
-    description: 'Secure, reliable cloud infrastructure.',
+    description: 'Secure and reliable cloud infrastructure.',
   },
   {
     icon: Puzzle,
     title: 'Integrations',
-    description: 'Connect billing, auth, APIs and ops.',
+    description: 'Connect your tools and streamline operations.',
   },
 ]
 
 const process = [
   {
-    number: '01',
+    number: '1',
     icon: MessageCircle,
     title: 'Share Your Vision',
     description: 'Tell us what you need.',
   },
   {
-    number: '02',
+    number: '2',
     icon: FileText,
     title: 'Get a Plan',
-    description: 'Receive a clear scope and quote.',
+    description: 'Receive a tailored proposal.',
   },
   {
-    number: '03',
+    number: '3',
     icon: Monitor,
     title: 'We Build',
-    description: 'Watch your system take shape.',
+    description: 'Watch your idea come to life.',
   },
   {
-    number: '04',
+    number: '4',
     icon: Rocket,
-    title: 'Launch & Scale',
-    description: 'Ship to production with confidence.',
+    title: 'Launch & Grow',
+    description: 'Start using your solution.',
   },
 ]
 
 const reasons = [
   {
     icon: Gem,
-    title: 'Production Quality',
-    description: 'Clean, type-safe code built to ship.',
+    title: 'Premium Quality',
+    description: 'Build exceptional digital experiences.',
   },
   {
     icon: Zap,
-    title: 'Fast Implementation',
-    description: 'Save weeks of foundational setup.',
+    title: 'On-Time Delivery',
+    description: 'Meet your deadlines.',
   },
   {
     icon: ShieldCheck,
-    title: 'Built to Perform',
-    description: 'Structured for security and scale.',
+    title: 'Trusted Partner',
+    description: 'Your success is our priority.',
   },
   {
     icon: Headset,
-    title: 'Direct Support',
-    description: 'Real engineering help when needed.',
-  },
-]
-
-const insights = [
-  {
-    category: 'ENTERPRISE TECH',
-    title: 'Why B2B buyers ask for SSO early',
-    description: 'How drop-in authentication helps close larger accounts.',
-    slug: 'why-b2b-needs-sso',
-  },
-  {
-    category: 'SAAS ARCHITECTURE',
-    title: 'Skip months of boilerplate setup',
-    description: 'What teams actually spend time rebuilding on every launch.',
-    slug: 'cost-of-saas-boilerplate',
-  },
-  {
-    category: 'COMPLIANCE',
-    title: 'What makes audit logs audit-ready',
-    description: 'Practical tracking for permissions, access and changes.',
-    slug: 'preparing-logs-for-soc2',
+    title: 'Dedicated Support',
+    description: "We're here when you need us.",
   },
 ]
 
@@ -187,31 +159,41 @@ export default function HomePage() {
           </h1>
 
           <p className="hero-description">
-            Commercial plug-ins, foundational systems, and custom engineering
-            built to help teams ship faster and scale with less overhead.
+            Premium digital products and expert development services to help you
+            work smarter, create better and scale faster.
           </p>
 
           <div className="hero-actions">
             <Link href="/products" className="button button-blue">
+              <ShoppingBag size={16} />
               <span>Shop Products</span>
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </Link>
             <Link href="/contact" className="button button-outline">
               <span>Start a Project</span>
-              <ArrowRight size={17} />
+              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
 
         <div className="hero-delivery-card">
-          <Zap size={23} className="blue-icon" />
+          <Zap size={22} className="blue-icon" fill="currentColor" />
           <strong>Fast Delivery</strong>
-          <span>Ready-to-ship kits and clear build milestones.</span>
+          <span>Get your products instantly.</span>
         </div>
 
-        <div className="hero-bottom-note">
-          DIGITAL PRODUCTS STUDIO <span>—</span> EST. 2026
-        </div>
+        {/* Bottom curved wave transition into light section */}
+        <svg
+          className="hero-wave"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M0,45 Q360,5 720,42 T1440,35 L1440,70 L0,70 Z"
+            fill="var(--white)"
+          />
+        </svg>
       </section>
 
       {/* PRODUCTS */}
@@ -226,53 +208,46 @@ export default function HomePage() {
             Teams
           </h2>
           <p>
-            High-utility plug-ins and core systems designed to save serious
-            engineering time.
+            Four production-ready systems to kickstart your next project.
           </p>
           <Link href="/products" className="button button-dark">
-            Browse All Products <ArrowRight size={16} />
+            <span>Browse All Products</span>
+            <ArrowRight size={15} />
           </Link>
         </div>
 
         <div className="product-grid">
-          {products.map((product) => {
-            const Icon = product.icon
+          {products.map((product) => (
+            <Link
+              href={`/products/${product.slug}`}
+              className="product-card"
+              key={product.slug}
+            >
+              <div className="product-image-wrap">
+                <img src={product.image} alt={product.title} />
+                <span className="product-category">{product.category}</span>
+              </div>
 
-            return (
-              <Link
-                href={`/products/${product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                className="product-card"
-                key={product.number}
-              >
-                <div className="product-image-wrap">
-                  <img src={product.image} alt={product.title} />
-                  <span className="product-category">{product.category}</span>
-                  <span className="product-number">{product.number}</span>
-                </div>
+              <div className="product-card-body">
+                <h3>{product.title}</h3>
+                <p>{product.description}</p>
+              </div>
 
-                <div className="product-card-content">
-                  <div>
-                    <h3>{product.title}</h3>
-                    <p>{product.description}</p>
-                  </div>
-                  <span className="product-card-icon">
-                    <Icon size={17} />
-                  </span>
-                </div>
-
-                <div className="product-card-footer">
-                  <span className="product-price">{product.price}</span>
-                  <ArrowUpRight size={17} />
-                </div>
-              </Link>
-            )
-          })}
+              <div className="product-card-footer">
+                <span className="product-price">{product.price}</span>
+                <span className="product-cart-btn" aria-hidden="true">
+                  <ShoppingCart size={15} />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
       {/* SERVICES */}
       <section className="home-services">
         <div className="services-background" />
+        <div className="services-accent-orbit" />
 
         <div className="services-copy">
           <SectionEyebrow>Custom Services</SectionEyebrow>
@@ -282,11 +257,12 @@ export default function HomePage() {
             Into <em>Reality.</em>
           </h2>
           <p>
-            From websites and web applications to business systems, we build
-            scalable, high-performance solutions tailored to your needs.
+            From websites and web apps to business systems, we build scalable,
+            high-performance solutions tailored to your needs.
           </p>
           <Link href="/contact" className="button button-blue">
-            Discuss Your Project <ArrowRight size={17} />
+            <span>Discuss Your Project</span>
+            <ArrowRight size={16} />
           </Link>
         </div>
 
@@ -297,11 +273,10 @@ export default function HomePage() {
             return (
               <Link href="/contact" className="service-item" key={service.title}>
                 <span className="service-icon">
-                  <Icon size={25} strokeWidth={1.5} />
+                  <Icon size={22} strokeWidth={1.6} />
                 </span>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
-                <ArrowUpRight className="service-arrow" size={16} />
               </Link>
             )
           })}
@@ -328,7 +303,7 @@ export default function HomePage() {
               <div className="process-step" key={step.number}>
                 <span className="process-number">{step.number}</span>
                 <span className="process-icon">
-                  <Icon size={23} strokeWidth={1.7} />
+                  <Icon size={24} strokeWidth={1.7} />
                 </span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
@@ -347,7 +322,7 @@ export default function HomePage() {
             <br />
             <em>Reliability.</em>
           </h2>
-          <p>Modern technologies. Clean execution. Solutions that work.</p>
+          <p>Modern technologies. Clean code. On-time delivery.</p>
         </div>
 
         <div className="reasons-grid">
@@ -356,7 +331,7 @@ export default function HomePage() {
 
             return (
               <div className="reason-item" key={reason.title}>
-                <Icon size={30} strokeWidth={1.5} />
+                <Icon size={28} strokeWidth={1.5} />
                 <h3>{reason.title}</h3>
                 <p>{reason.description}</p>
               </div>
@@ -365,50 +340,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* INSIGHTS */}
-      <section className="home-insights section-light">
-        <div className="insights-heading">
-          <div>
-            <SectionEyebrow>Ideas & Perspectives</SectionEyebrow>
-            <h2>Insights for what&apos;s next.</h2>
-          </div>
-          <Link href="/insights" className="text-link">
-            Explore Insights <ArrowUpRight size={17} />
-          </Link>
-        </div>
-
-        <div className="insights-grid">
-          {insights.map((article, index) => (
-            <Link
-              href={`/insights/${article.slug}`}
-              className="insight-card"
-              key={article.slug}
-            >
-              <span className="insight-number">0{index + 1}</span>
-              <span className="insight-category">{article.category}</span>
-              <h3>{article.title}</h3>
-              <p>{article.description}</p>
-              <span className="insight-read">
-                Read Article <ArrowUpRight size={16} />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* FINAL CTA */}
-      <section className="home-final-cta">
-        <div className="cta-background" />
-        <div className="cta-content">
-          <div>
-            <span className="cta-eyebrow">HAVE A PROJECT IN MIND?</span>
-            <h2>Ready to start your next project?</h2>
-            <p>Let&apos;s build something exceptional together.</p>
-          </div>
+      <section className="home-final-cta-wrap">
+        <div className="home-final-cta">
+          <div className="cta-background" />
+          <div className="cta-content">
+            <div>
+              <h2>Ready to start your next project?</h2>
+              <p>Let&apos;s build something exceptional together.</p>
+            </div>
 
-          <Link href="/contact" className="button button-blue">
-            Get in Touch <ArrowRight size={18} />
-          </Link>
+            <Link href="/contact" className="button button-blue">
+              <span>Get in Touch</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
     </div>
