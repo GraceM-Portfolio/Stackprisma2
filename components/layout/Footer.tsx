@@ -12,187 +12,285 @@ const footerGroups = [
   {
     title: 'Explore',
     links: [
-      { label: 'All Products', href: '/products' },
-      { label: 'Notion Templates', href: '/products#notion-templates' },
-      { label: 'Business Templates', href: '/products#business-templates' },
-      { label: 'Website Templates', href: '/products#website-templates' },
-      { label: 'Planners & Trackers', href: '/products#planners' },
+      { label: 'Digital Products', href: '/products' },
+      { label: 'Custom Solutions', href: '/contact' },
+      { label: 'Our Process', href: '/#process' },
+      { label: 'Get Started', href: '/contact' },
     ],
   },
   {
     title: 'Discover',
     links: [
       { label: 'Insights', href: '/insights' },
+      { label: 'Technology', href: '/insights?category=technology' },
       { label: 'Business', href: '/insights?category=business' },
-      { label: 'Productivity', href: '/insights?category=productivity' },
-      { label: 'Finance', href: '/insights?category=finance' },
-      { label: 'Guides', href: '/insights?category=guides' },
     ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About Us', href: '/about' },
-      { label: 'Start a Project', href: '/contact' },
+      { label: 'Contact', href: '/contact' },
       { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms of Service', href: '/terms' },
+      { label: 'Terms & Conditions', href: '/terms' },
     ],
   },
 ]
 
 export default function Footer() {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="bg-[#080808] text-white">
-      {/* TOP BRAND STATEMENT */}
-      <div className="mx-auto w-[90%] max-w-[1440px] border-b border-white/15 py-14 md:py-20">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+    <footer
+      className="site-footer"
+      style={{
+        backgroundColor: 'var(--black)',
+        color: 'var(--white)',
+      }}
+    >
+      <div
+        style={{
+          maxWidth: '1440px',
+          margin: '0 auto',
+          padding: '75px 5% 35px',
+        }}
+      >
+        <div
+          className="footer-cta"
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '30px',
+            paddingBottom: '55px',
+            borderBottom: '1px solid rgba(248,247,245,0.16)',
+          }}
+        >
           <div>
-            <span className="mb-4 block text-[10px] font-bold tracking-[0.22em] text-[#D5FF27]">
-              STACKPRISMA DIGITAL STUDIO
+            <span
+              style={{
+                color: 'var(--lime)',
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '2px',
+                textTransform: 'uppercase',
+              }}
+            >
+              Have a project in mind?
             </span>
-            <h2 className="max-w-[700px] font-serif text-4xl font-normal leading-[1.05] tracking-tight md:text-6xl">
+            <h2
+              style={{
+                fontSize: 'clamp(30px, 4vw, 52px)',
+                lineHeight: 1.1,
+                fontWeight: 500,
+                marginTop: '14px',
+                maxWidth: '650px',
+              }}
+            >
               Better tools.
               <br />
-              <span className="text-[#D5FF27]">Better possibilities.</span>
+              Better possibilities.
             </h2>
           </div>
 
           <Link
             href="/contact"
-            className="inline-flex min-h-[46px] w-fit items-center gap-4 rounded-full bg-[#D5FF27] px-6 text-xs font-bold text-black transition-all hover:-translate-y-1 hover:bg-[#E4FF72]"
+            style={{
+              backgroundColor: 'var(--lime)',
+              color: 'var(--black)',
+              padding: '16px 23px',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '12px',
+              fontSize: '13px',
+              fontWeight: 700,
+              flexShrink: 0,
+            }}
           >
-            Start a Project
-            <ArrowUpRight size={17} />
+            Start a Project <ArrowRight size={16} />
           </Link>
         </div>
-      </div>
 
-      {/* FOOTER MAIN */}
-      <div className="mx-auto grid w-[90%] max-w-[1440px] grid-cols-2 gap-x-8 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12">
-        {/* BRAND */}
-        <div className="col-span-2 max-w-[330px] lg:col-span-1">
-          <Link href="/" className="mb-5 inline-flex items-center gap-3">
-            <svg
-              viewBox="0 0 48 48"
-              fill="none"
-              className="h-9 w-9"
-              aria-hidden="true"
-            >
-              <path d="M24 2L46 43H2L24 2Z" fill="#F8F7F5" />
-              <path d="M24 2L29 32L46 43H2L24 2Z" fill="#A9A9A9" />
-              <path d="M24 2L29 32L17 43H2L24 2Z" fill="#FFFFFF" />
-              <path d="M29 32L46 43H17L29 32Z" fill="#777777" />
-            </svg>
-
-            <span className="text-sm font-bold tracking-[0.16em]">
-              STACK<span className="font-normal text-white/60">PRISMA</span>
-            </span>
-          </Link>
-
-          <p className="mb-3 font-serif text-2xl text-[#D5FF27]">
-            Build. Organise. Grow.
-          </p>
-
-          <p className="max-w-[290px] text-xs leading-7 text-white/50">
-            Premium digital products and custom digital solutions
-            designed to help individuals and businesses work smarter.
-          </p>
-
-          <div className="mt-7 flex items-center gap-3">
-            <Link
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/60 transition-colors hover:border-[#D5FF27] hover:text-[#D5FF27]"
-            >
-              <Instagram size={16} />
-            </Link>
-
-            <Link
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/60 transition-colors hover:border-[#D5FF27] hover:text-[#D5FF27]"
-            >
-              <Linkedin size={16} />
-            </Link>
-
-            <Link
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="YouTube"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/60 transition-colors hover:border-[#D5FF27] hover:text-[#D5FF27]"
-            >
-              <Youtube size={16} />
-            </Link>
-          </div>
-        </div>
-
-        {/* LINK GROUPS */}
-        {footerGroups.map((group) => (
-          <div key={group.title}>
-            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.18em] text-[#D5FF27]">
-              {group.title}
-            </h3>
-
-            <ul className="space-y-4">
-              {group.links.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-xs text-white/55 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      {/* CONTACT STRIP */}
-      <div className="border-y border-white/10">
-        <div className="mx-auto flex w-[90%] max-w-[1440px] flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          className="footer-main"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1.6fr repeat(3, 1fr)',
+            gap: '50px',
+            padding: '55px 0',
+          }}
+        >
           <div>
-            <span className="mb-1 block text-[9px] font-bold tracking-[0.18em] text-white/40">
-              HAVE A QUESTION?
-            </span>
-            <p className="text-sm text-white/80">
-              Let's create something that moves you forward.
+            <Link
+              href="/"
+              aria-label="STACKPRISMA home"
+              style={{
+                color: 'var(--white)',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px',
+                fontSize: '20px',
+                fontWeight: 800,
+                letterSpacing: '1.5px',
+              }}
+            >
+              <span
+                style={{
+                  width: '34px',
+                  height: '34px',
+                  border: '1px solid var(--lime)',
+                  color: 'var(--lime)',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                S
+              </span>
+              STACK<span style={{ color: 'var(--lime)' }}>PRISMA</span>
+            </Link>
+
+            <p
+              style={{
+                color: 'var(--grey)',
+                fontSize: '14px',
+                lineHeight: 1.9,
+                maxWidth: '310px',
+                marginTop: '22px',
+              }}
+            >
+              Premium digital products and custom technology solutions
+              built to help businesses work smarter, operate better and grow.
             </p>
+
+            <p
+              style={{
+                color: 'var(--lime)',
+                fontSize: '12px',
+                letterSpacing: '1.5px',
+                fontWeight: 700,
+                marginTop: '20px',
+              }}
+            >
+              BUILD. ORGANISE. GROW.
+            </p>
+
+            <div
+              style={{
+                display: 'flex',
+                gap: '17px',
+                marginTop: '25px',
+              }}
+            >
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                style={{ color: 'var(--white)' }}
+              >
+                <Instagram size={19} />
+              </a>
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                style={{ color: 'var(--white)' }}
+              >
+                <Linkedin size={19} />
+              </a>
+              <a
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                style={{ color: 'var(--white)' }}
+              >
+                <Youtube size={19} />
+              </a>
+            </div>
           </div>
+
+          {footerGroups.map((group) => (
+            <div key={group.title}>
+              <h3
+                style={{
+                  fontSize: '12px',
+                  color: 'var(--white)',
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
+                  marginBottom: '23px',
+                }}
+              >
+                {group.title}
+              </h3>
+
+              <ul
+                style={{
+                  listStyle: 'none',
+                  padding: 0,
+                  margin: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '16px',
+                }}
+              >
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      style={{
+                        color: 'var(--grey)',
+                        fontSize: '13px',
+                        textDecoration: 'none',
+                        transition: 'color 0.2s ease',
+                      }}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div
+          style={{
+            borderTop: '1px solid rgba(248,247,245,0.16)',
+            paddingTop: '25px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '18px',
+          }}
+        >
+          <p
+            style={{
+              color: 'var(--grey)',
+              fontSize: '12px',
+            }}
+          >
+            © {year} STACKPRISMA. All rights reserved.
+          </p>
 
           <Link
-            href="/contact"
-            className="inline-flex w-fit items-center gap-3 text-xs font-bold text-[#D5FF27] transition-colors hover:text-white"
+            href="/"
+            style={{
+              color: 'var(--lime)',
+              fontSize: '12px',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+            }}
           >
-            Get in touch
-            <ArrowRight size={16} />
+            Back to top <ArrowUpRight size={14} />
           </Link>
         </div>
-      </div>
-
-      {/* FOOTER BOTTOM */}
-      <div className="mx-auto flex w-[90%] max-w-[1440px] flex-col gap-4 py-6 text-[10px] text-white/40 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} STACKPRISMA. All rights reserved.
-        </p>
-
-        <p className="tracking-[0.12em]">
-          BUILD. ORGANISE. GROW.
-        </p>
-
-        <Link
-          href="#top"
-          className="inline-flex w-fit items-center gap-2 transition-colors hover:text-[#D5FF27]"
-        >
-          Back to top
-          <ArrowUpRight size={14} />
-        </Link>
       </div>
     </footer>
   )
