@@ -15,57 +15,59 @@ import {
   ShieldCheck,
   Headset,
   Layers3,
-  ChartNoAxesCombined,
   Lock,
   History,
   Users,
 } from 'lucide-react'
 
-// Realistic, high-converting B2B products in the $299 - $649 sweet spot
 const products = [
   {
     number: '01',
-    category: 'ENTERPRISE PLUG-IN • $349',
+    category: 'ENTERPRISE PLUG-IN',
     title: 'SAML SSO & Auth Gateway',
-    description: 'Plug-and-play Okta, Azure AD & Google Workspace SSO with RBAC. SOC 2 ready.',
+    description: 'Plug-and-play Okta, Azure AD & Google Workspace SSO with RBAC.',
     badge: 'Best Seller',
     price: '$349',
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85',
+    image:
+      'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85',
     icon: Lock,
-    benefits: ['Drop-in Next.js / Node', 'RBAC & Session Audits', 'Commercial License']
+    benefits: ['Drop-in Next.js / Node', 'RBAC & Session Audits', 'Commercial License'],
   },
   {
     number: '02',
-    category: 'FULL SAAS ARCHITECTURE • $599',
+    category: 'SAAS ARCHITECTURE',
     title: 'Production SaaS Boilerplate',
-    description: 'Multi-tenant foundation with Stripe billing, teams, audit trails & workspace UI.',
+    description: 'Multi-tenant foundation with Stripe billing, teams & audit trails.',
     badge: 'Popular',
     price: '$599',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
+    image:
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
     icon: Layers3,
-    benefits: ['Save 100+ Dev Hours', 'Multi-tenant RBAC', 'TypeScript & Next.js']
+    benefits: ['Save 100+ Dev Hours', 'Multi-tenant RBAC', 'TypeScript & Next.js'],
   },
   {
     number: '03',
-    category: 'COMPLIANCE PLUG-IN • $299',
+    category: 'COMPLIANCE PLUG-IN',
     title: 'Compliance Audit Ledger',
-    description: 'Tamper-resistant audit trails & activity logging for B2B security audits.',
-    badge: 'Security',
+    description: 'Tamper-resistant audit trails & activity logging for security audits.',
+    badge: 'SOC 2 Ready',
     price: '$299',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
+    image:
+      'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
     icon: History,
-    benefits: ['SOC 2 / HIPAA Ready', 'Exportable Logs', 'Real-time Event Hook']
+    benefits: ['SOC 2 / HIPAA Ready', 'Exportable Logs', 'Real-time Event Hook'],
   },
   {
     number: '04',
-    category: 'COMPLETE PLATFORM • $649',
+    category: 'COMPLETE PLATFORM',
     title: 'Client Portal & Project Engine',
-    description: 'White-label workspace for agency delivery, shared files, invoicing & client sign-off.',
-    badge: 'Complete System',
+    description: 'White-label workspace for agency delivery, shared files & invoicing.',
+    badge: 'Turnkey',
     price: '$649',
-    image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=85',
+    image:
+      'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=85',
     icon: Users,
-    benefits: ['Stripe & Contract Sync', 'Team Collaborator Seats', 'Full Source Code']
+    benefits: ['Stripe & Contract Sync', 'Team Collaborator Seats', 'Full Source Code'],
   },
 ]
 
@@ -73,22 +75,22 @@ const services = [
   {
     icon: Code2,
     title: 'Custom Product Development',
-    description: 'Turn your MVP or internal tool into a fast, scalable, production-grade application.',
+    description: 'Turn your MVP or internal tool into a fast, scalable application.',
   },
   {
     icon: BarChart3,
     title: 'B2B & Enterprise Systems',
-    description: 'Custom dashboards, CRM workflows, billing pipelines, and internal tools.',
+    description: 'Custom dashboards, CRM workflows, and billing pipelines.',
   },
   {
     icon: Cloud,
     title: 'Cloud Architecture & DevOps',
-    description: 'Secure AWS/Vercel setups, CI/CD pipelines, and database optimization.',
+    description: 'Secure cloud setups, CI/CD pipelines, and database optimization.',
   },
   {
     icon: Puzzle,
     title: 'Enterprise Integrations',
-    description: 'Connect internal tools, payment gateways, and third-party APIs seamlessly.',
+    description: 'Connect internal tools, payment gateways, and third-party APIs.',
   },
 ]
 
@@ -113,31 +115,27 @@ const process = [
   },
   {
     number: '04',
-    icon: LaunchAndHandoff,
+    icon: Rocket,
     title: 'Deployment & Support',
     description: 'Launch with confidence and 30 days of post-launch care.',
   },
 ]
 
-function LaunchAndHandoff(props: any) {
-  return <Rocket {...props} />
-}
-
 const reasons = [
   {
     icon: Gem,
     title: 'Production-Grade Quality',
-    description: 'Clean, type-safe, tested code built to modern engineering standards.',
+    description: 'Clean, type-safe, tested code built to engineering standards.',
   },
   {
     icon: Zap,
     title: 'Speed to Market',
-    description: 'Skip months of foundational boilerplate and ship to customers in days.',
+    description: 'Skip months of foundational boilerplate and ship in days.',
   },
   {
     icon: ShieldCheck,
     title: 'Enterprise-Ready Security',
-    description: 'Built with compliance, RBAC, and data best practices from day one.',
+    description: 'Built with compliance, RBAC, and best practices from day one.',
   },
   {
     icon: Headset,
@@ -186,7 +184,9 @@ export default function HomePage() {
         <div className="hero-accent-orbit" />
 
         <div className="hero-content">
-          <SectionEyebrow>Production Ready Products <span className="eyebrow-dot">•</span> Custom Development</SectionEyebrow>
+          <SectionEyebrow>
+            Production Ready Products <span className="eyebrow-dot">•</span> Custom Development
+          </SectionEyebrow>
 
           <h1>
             Build. Organise.
@@ -241,48 +241,43 @@ export default function HomePage() {
         </div>
 
         <div className="product-grid">
-          {products.map((product) => {
-            const Icon = product.icon
+          {products.map((product) => (
+            <Link
+              href={`/products/${product.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+              className="product-card"
+              key={product.number}
+            >
+              <div className="product-image-wrap">
+                <img src={product.image} alt={product.title} />
+                <span className="product-category">{product.category}</span>
+                {product.badge && <span className="product-badge">{product.badge}</span>}
+                <span className="product-number">{product.number}</span>
+              </div>
 
-            return (
-              <Link
-                href={`/products/${product.title.toLowerCase().replace(/\s+/g, '-')}`}
-                className="product-card"
-                key={product.number}
-              >
-                <div className="product-image-wrap">
-                  <img src={product.image} alt={product.title} />
-                  <span className="product-category">{product.category}</span>
-                  {product.badge && <span className="product-badge">{product.badge}</span>}
-                  <span className="product-number">{product.number}</span>
-                </div>
-
-                <div className="product-card-content">
-                  <div>
-                    <div className="product-card-header-row">
-                      <h3>{product.title}</h3>
-                      <span className="product-price">{product.price}</span>
-                    </div>
-                    <p>{product.description}</p>
-                    
-                    <ul className="product-bullets">
-                      {product.benefits.map((b) => (
-                        <li key={b}>✔ {b}</li>
-                      ))}
-                    </ul>
+              <div className="product-card-content">
+                <div>
+                  <div className="product-card-header-row">
+                    <h3>{product.title}</h3>
+                    <span className="product-price">{product.price}</span>
                   </div>
-                  <span className="product-card-icon">
-                    <Icon size={17} />
-                  </span>
-                </div>
+                  <p>{product.description}</p>
 
-                <div className="product-card-footer">
-                  <span>View Technical Specs</span>
-                  <ArrowUpRight size={17} />
+                  <ul className="product-bullets">
+                    {product.benefits.map((benefit) => (
+                      <li key={benefit}>
+                        <span>✓</span> {benefit}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </Link>
-            )
-          })}
+              </div>
+
+              <div className="product-card-footer">
+                <span>View Technical Specs</span>
+                <ArrowUpRight size={17} />
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
