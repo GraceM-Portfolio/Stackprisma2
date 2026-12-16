@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next'
 import './globals.css'
 import Header from '@/components/layout/Header'
@@ -10,12 +9,12 @@ export const metadata: Metadata = {
     template: '%s | STACKPRISMA',
   },
   description:
-    'Premium digital templates, planners and practical insights for modern creators, professionals and businesses.',
+    'Commercial software plug-ins, SaaS foundations, and custom engineering built to help technical teams ship faster.',
   metadataBase: new URL('https://stackprisma.com'),
   openGraph: {
     title: 'STACKPRISMA | Build. Organise. Grow.',
     description:
-      'Premium digital products and practical insights to help you work smarter and grow.',
+      'Commercial software plug-ins, SaaS foundations, and custom engineering for modern teams.',
     siteName: 'STACKPRISMA',
     type: 'website',
   },
