@@ -1,16 +1,18 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* =========================================
-   STACKPRISMA — DESIGN SYSTEM
+   STACKPRISMA — DESIGN SYSTEM (NEON BLUE)
 ========================================= */
 
 :root {
   --black: #080808;
   --white: #f8f7f5;
-  --lime: #d5ff27;
+  --blue: #00d2ff;
+  --blue-hover: #47e0ff;
+  --blue-deep: #007a99;
+  --blue-glow: rgba(0, 210, 255, 0.35);
   --grey: #777777;
   --light-grey: #e9e8e5;
   --border: #e5e4e1;
@@ -64,7 +66,7 @@ img {
 
 ::selection {
   color: var(--black);
-  background: var(--lime);
+  background: var(--blue);
 }
 
 /* =========================================
@@ -102,7 +104,7 @@ img {
 }
 
 .eyebrow-dot {
-  color: var(--lime);
+  color: var(--blue);
   margin: 0 4px;
 }
 
@@ -121,6 +123,7 @@ img {
     background 0.25s ease,
     color 0.25s ease,
     border-color 0.25s ease,
+    box-shadow 0.25s ease,
     transform 0.25s ease;
 }
 
@@ -128,13 +131,15 @@ img {
   transform: translateY(-3px);
 }
 
-.button-lime {
-  background: var(--lime);
+.button-blue {
+  background: var(--blue);
   color: var(--black);
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.28);
 }
 
-.button-lime:hover {
-  background: #e4ff72;
+.button-blue:hover {
+  background: var(--blue-hover);
+  box-shadow: 0 6px 26px rgba(0, 210, 255, 0.45);
 }
 
 .button-dark {
@@ -205,7 +210,8 @@ img {
   height: 500px;
   right: -250px;
   top: 40px;
-  border: 1px solid rgba(213, 255, 39, 0.65);
+  border: 1px solid rgba(0, 210, 255, 0.65);
+  box-shadow: 0 0 35px rgba(0, 210, 255, 0.18);
   border-radius: 50%;
   transform: rotate(-25deg);
   pointer-events: none;
@@ -234,12 +240,13 @@ img {
 }
 
 .hero-content h1 em {
-  color: var(--lime);
+  color: var(--blue);
   font-weight: 400;
+  text-shadow: 0 0 30px rgba(0, 210, 255, 0.35);
 }
 
 .hero-description {
-  max-width: 430px;
+  max-width: 440px;
   margin: 28px 0 24px;
   color: rgba(255, 255, 255, 0.86);
   font-size: 15px;
@@ -256,19 +263,19 @@ img {
   position: absolute;
   right: max(5%, calc((100% - var(--container)) / 2));
   bottom: 75px;
-  width: 185px;
+  width: 195px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   background: rgba(9, 9, 9, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(0, 210, 255, 0.32);
   border-radius: 14px;
   backdrop-filter: blur(14px);
 }
 
-.lime-icon {
-  color: var(--lime);
+.blue-icon {
+  color: var(--blue);
 }
 
 .hero-delivery-card strong {
@@ -291,18 +298,18 @@ img {
 }
 
 .hero-bottom-note span {
-  color: var(--lime);
+  color: var(--blue);
   margin: 0 7px;
 }
 
 /* =========================================
-   PRODUCTS
+   PRODUCTS (B2B HIGH-TICKET CARDS)
 ========================================= */
 
 .home-products {
   padding: 72px max(5%, calc((100% - var(--container)) / 2));
   display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
+  grid-template-columns: 215px minmax(0, 1fr);
   gap: 30px;
   align-items: center;
 }
@@ -354,19 +361,21 @@ img {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
   transition:
     transform 0.3s ease,
+    border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
 .product-card:hover {
   transform: translateY(-7px);
+  border-color: var(--blue);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
 }
 
 .product-image-wrap {
   position: relative;
-  height: 170px;
+  height: 165px;
   overflow: hidden;
-  background: #dededb;
+  background: #141414;
 }
 
 .product-image-wrap img {
@@ -384,13 +393,28 @@ img {
   position: absolute;
   top: 12px;
   left: 11px;
-  padding: 6px 10px;
+  padding: 5px 9px;
   border-radius: 20px;
   background: white;
   color: var(--black);
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
+}
+
+.product-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 11px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: var(--black);
+  color: var(--blue);
+  border: 1px solid rgba(0, 210, 255, 0.45);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .product-number {
@@ -404,47 +428,86 @@ img {
 }
 
 .product-card-content {
-  min-height: 90px;
-  padding: 13px 13px 9px;
+  flex: 1;
+  padding: 14px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-card-header-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
+  margin-bottom: 5px;
 }
 
 .product-card-content h3 {
-  margin: 0 0 5px;
+  margin: 0;
   font-size: 14px;
   font-weight: 700;
+  line-height: 1.25;
+}
+
+.product-price {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+  background: #f0f9fc;
+  border: 1px solid #cceef7;
+  padding: 2px 7px;
+  border-radius: 6px;
 }
 
 .product-card-content p {
-  margin: 0;
-  color: #777;
-  font-size: 10px;
+  margin: 0 0 10px;
+  color: #666;
+  font-size: 11px;
   line-height: 1.45;
 }
 
-.product-card-icon {
-  flex: 0 0 30px;
-  width: 30px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--black);
-  color: white;
+.product-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed #ecebe8;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: #444;
+  font-weight: 600;
+}
+
+.product-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.product-bullets li span {
+  color: var(--blue-deep);
+  font-weight: 700;
 }
 
 .product-card-footer {
-  margin: 0 13px;
+  margin: 0 14px;
   padding: 10px 0 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid #ededeb;
-  color: #555;
-  font-size: 10px;
+  color: var(--black);
+  font-size: 10.5px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.product-card:hover .product-card-footer {
+  color: var(--blue-deep);
 }
 
 /* =========================================
@@ -504,7 +567,7 @@ img {
 
 .services-copy h2 em,
 .reasons-intro h2 em {
-  color: var(--lime);
+  color: var(--blue);
   font-weight: 400;
 }
 
@@ -543,8 +606,9 @@ img {
 
 .service-item:hover .service-icon {
   color: var(--black);
-  background: var(--lime);
-  border-color: var(--lime);
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 18px var(--blue-glow);
 }
 
 .service-item h3 {
@@ -553,7 +617,7 @@ img {
 }
 
 .service-item p {
-  max-width: 180px;
+  max-width: 195px;
   margin: 0;
   color: #b7b7b7;
   font-size: 11px;
@@ -564,7 +628,7 @@ img {
   position: absolute;
   top: 8px;
   right: 0;
-  color: var(--lime);
+  color: var(--blue);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -642,7 +706,7 @@ img {
 }
 
 .process-step p {
-  max-width: 145px;
+  max-width: 155px;
   margin: 0;
   color: #777;
   font-size: 10px;
@@ -695,6 +759,7 @@ img {
 
 .reason-item svg {
   margin-bottom: 12px;
+  color: var(--blue);
 }
 
 .reason-item h3 {
@@ -703,7 +768,7 @@ img {
 }
 
 .reason-item p {
-  max-width: 150px;
+  max-width: 155px;
   margin: 0;
   color: #aaa;
   font-size: 10px;
@@ -740,10 +805,11 @@ img {
   gap: 8px;
   font-size: 12px;
   font-weight: 700;
+  transition: color 0.2s ease;
 }
 
 .text-link:hover {
-  color: #718b00;
+  color: var(--blue-deep);
 }
 
 .insights-grid {
@@ -766,7 +832,7 @@ img {
 
 .insight-card:hover {
   transform: translateY(-5px);
-  border-color: #b8c879;
+  border-color: var(--blue);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
 }
 
@@ -791,9 +857,9 @@ img {
   max-width: 280px;
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .insight-card p {
@@ -862,7 +928,7 @@ img {
 .cta-eyebrow {
   display: block;
   margin-bottom: 10px;
-  color: var(--lime);
+  color: var(--blue);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -973,7 +1039,7 @@ img {
   .hero-delivery-card {
     right: 5%;
     bottom: 32px;
-    width: 155px;
+    width: 165px;
     padding: 12px;
   }
 
@@ -1012,8 +1078,12 @@ img {
   }
 
   .product-card-content {
-    min-height: 100px;
     padding: 11px;
+  }
+
+  .product-card-header-row {
+    flex-direction: column;
+    gap: 4px;
   }
 
   .product-card-content h3 {
@@ -1021,16 +1091,12 @@ img {
   }
 
   .product-card-content p {
-    font-size: 9px;
-  }
-
-  .product-card-icon {
-    display: none;
+    font-size: 9.5px;
   }
 
   .product-card-footer {
     margin: 0 11px;
-    font-size: 9px;
+    font-size: 9.5px;
   }
 
   .home-services {
