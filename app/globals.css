@@ -20,10 +20,8 @@
   --light-grey: #e9e8e5;
   --border: #e5e4e1;
   --dark-border: #292929;
-
   --font-sans: Arial, Helvetica, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
-
   --container: 1440px;
   --section-space: 88px;
 }
@@ -481,10 +479,10 @@ img {
 ========================================= */
 
 .home-products {
-  padding: 78px max(5%, calc((100% - var(--container)) / 2)) 88px;
+  padding: 78px max(4%, calc((100% - var(--container)) / 2)) 88px;
   display: grid;
-  grid-template-columns: 205px minmax(0, 1fr);
-  gap: 42px;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 30px;
   align-items: center;
   background: var(--white);
   color: var(--black);
@@ -513,6 +511,13 @@ img {
   letter-spacing: -1.7px;
 }
 
+.products-intro h2 {
+  font-size: clamp(30px, 2.7vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -1.4px;
+  white-space: nowrap;
+}
+
 .products-intro p,
 .process-intro p {
   max-width: 230px;
@@ -531,7 +536,7 @@ img {
 .product-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 20px;
   align-items: stretch;
 }
 
@@ -558,7 +563,7 @@ img {
   position: relative;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #e3e2df;
 }
@@ -1164,7 +1169,6 @@ img {
 
 /* =========================================
    GLOBAL HEADING WEIGHTS
-   Major section headings stay editorial.
 ========================================= */
 
 .products-intro h2,
@@ -1212,6 +1216,7 @@ img {
   .products-intro h2 {
     max-width: 700px;
     font-size: clamp(38px, 5vw, 48px);
+    white-space: normal;
   }
 
   .products-intro p {
@@ -1219,8 +1224,8 @@ img {
   }
 
   .product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .home-services {
@@ -1415,6 +1420,7 @@ img {
   .products-intro h2 {
     max-width: 520px;
     font-size: clamp(36px, 8vw, 46px);
+    white-space: normal;
   }
 
   .product-grid {
@@ -1423,7 +1429,7 @@ img {
   }
 
   .product-image-wrap {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 3;
     height: auto;
   }
 
