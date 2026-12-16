@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronDown,
   Menu,
   X,
@@ -14,204 +13,283 @@ import {
 
 const productLinks = [
   { label: 'All Products', href: '/products' },
-  { label: 'Notion Templates', href: '/products#notion-templates' },
-  { label: 'Business Templates', href: '/products#business-templates' },
-  { label: 'Website Templates', href: '/products#website-templates' },
-  { label: 'Planners & Trackers', href: '/products#planners' },
-  { label: 'Social Media Templates', href: '/products#social-media' },
+  { label: 'SaaS Kits', href: '/products?category=saas-kits' },
+  { label: 'Business Systems', href: '/products?category=business-systems' },
+  { label: 'Templates & Tools', href: '/products?category=templates' },
 ]
 
 const insightLinks = [
-  { label: 'All Articles', href: '/insights' },
+  { label: 'All Insights', href: '/insights' },
+  { label: 'Technology', href: '/insights?category=technology' },
   { label: 'Business', href: '/insights?category=business' },
-  { label: 'Productivity', href: '/insights?category=productivity' },
-  { label: 'Finance', href: '/insights?category=finance' },
-  { label: 'Guides', href: '/insights?category=guides' },
 ]
 
 export default function Header() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [productsOpen, setProductsOpen] = useState(false)
+  const [insightsOpen, setInsightsOpen] = useState(false)
 
-  const isProducts = pathname.startsWith('/products')
-  const isInsights = pathname.startsWith('/insights')
-  const isAbout = pathname.startsWith('/about')
-  const isContact = pathname.startsWith('/contact')
+  const closeMenus = () => {
+    setMobileOpen(false)
+    setProductsOpen(false)
+    setInsightsOpen(false)
+  }
 
-  const closeMobile = () => setMobileOpen(false)
-
-  const navClass = (active: boolean) =>
-    `group inline-flex items-center gap-1.5 py-3 text-[11px] font-semibold tracking-[0.04em] transition-colors duration-200 ${
-      active ? 'text-[#D5FF27]' : 'text-white/75 hover:text-white'
-    }`
+  const isActive = (href: string) =>
+    href === '/'
+      ? pathname === '/'
+      : pathname.startsWith(href)
 
   return (
     <header
-      id="top"
-      className="absolute inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080808]/55 text-white backdrop-blur-md"
+      className="site-header"
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        zIndex: 100,
+        backgroundColor: 'transparent',
+        color: 'var(--white)',
+      }}
     >
-      <div className="mx-auto flex h-[76px] w-[90%] max-w-[1440px] items-center justify-between">
-        {/* BRAND */}
+      <div
+        className="header-inner"
+        style={{
+          maxWidth: '1440px',
+          margin: '0 auto',
+          padding: '22px 5%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '30px',
+        }}
+      >
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5"
-          aria-label="STACKPRISMA Home"
-          onClick={closeMobile}
+          onClick={closeMenus}
+          aria-label="STACKPRISMA home"
+          style={{
+            color: 'var(--white)',
+            textDecoration: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '10px',
+            flexShrink: 0,
+          }}
         >
-          <svg
-            className="h-8 w-8"
-            viewBox="0 0 48 48"
-            fill="none"
-            aria-hidden="true"
+          <span
+            style={{
+              width: '34px',
+              height: '34px',
+              border: '1px solid var(--lime)',
+              display: 'grid',
+              placeItems: 'center',
+              fontSize: '17px',
+              fontWeight: 700,
+              color: 'var(--lime)',
+            }}
           >
-            <path d="M24 2L46 43H2L24 2Z" fill="#F8F7F5" />
-            <path d="M24 2L29 32L46 43H2L24 2Z" fill="#A9A9A9" />
-            <path d="M24 2L29 32L17 43H2L24 2Z" fill="#FFFFFF" />
-            <path d="M29 32L46 43H17L29 32Z" fill="#777777" />
-          </svg>
-          <span className="text-[15px] font-bold tracking-[0.16em]">
-            STACK<span className="font-normal text-white/65">PRISMA</span>
+            S
+          </span>
+          <span
+            style={{
+              fontSize: '19px',
+              fontWeight: 800,
+              letterSpacing: '1.5px',
+            }}
+          >
+            STACK<span style={{ color: 'var(--lime)' }}>PRISMA</span>
           </span>
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
         <nav
-          className="hidden items-center gap-8 lg:flex"
+          className="desktop-nav"
           aria-label="Main navigation"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '32px',
+          }}
         >
-          <Link href="/" className={navClass(pathname === '/')}>
+          <Link
+            href="/"
+            className="header-nav-link"
+            style={{ color: 'var(--white)', textDecoration: 'none' }}
+          >
             Home
           </Link>
 
-          {/* PRODUCTS DROPDOWN */}
-          <div className="group relative">
-            <Link
-              href="/products"
-              className={navClass(isProducts)}
-              aria-haspopup="true"
+          <div
+            className="header-dropdown"
+            onMouseEnter={() => setProductsOpen(true)}
+            onMouseLeave={() => setProductsOpen(false)}
+            style={{ position: 'relative' }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setProductsOpen(!productsOpen)
+                setInsightsOpen(false)
+              }}
+              aria-expanded={productsOpen}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: 'none',
+                border: 0,
+                color: 'var(--white)',
+                cursor: 'pointer',
+                font: 'inherit',
+              }}
             >
               Products
-              <ChevronDown
-                size={13}
-                className="transition-transform duration-200 group-hover:rotate-180"
-              />
-            </Link>
+              <ChevronDown size={15} />
+            </button>
 
-            <div className="invisible absolute left-0 top-full z-50 w-[245px] translate-y-2 border border-white/10 bg-[#101010] p-2 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              {productLinks.map((item, index) => (
-                <Link
-                  href={item.href}
-                  key={item.label}
-                  className={`flex items-center justify-between px-3 py-3 text-[11px] transition-colors hover:bg-white/[0.06] hover:text-[#D5FF27] ${
-                    index === 0
-                      ? 'mb-1 border-b border-white/10 font-bold text-white'
-                      : 'text-white/65'
-                  }`}
-                >
-                  {item.label}
-                  <ArrowUpRight size={13} />
-                </Link>
-              ))}
-            </div>
+            {productsOpen && (
+              <div className="header-dropdown-menu">
+                {productLinks.map((item) => (
+                  <Link
+                    href={item.href}
+                    key={item.label}
+                    onClick={closeMenus}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* INSIGHTS DROPDOWN */}
-          <div className="group relative">
-            <Link
-              href="/insights"
-              className={navClass(isInsights)}
-              aria-haspopup="true"
+          <div
+            className="header-dropdown"
+            onMouseEnter={() => setInsightsOpen(true)}
+            onMouseLeave={() => setInsightsOpen(false)}
+            style={{ position: 'relative' }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setInsightsOpen(!insightsOpen)
+                setProductsOpen(false)
+              }}
+              aria-expanded={insightsOpen}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: 'none',
+                border: 0,
+                color: 'var(--white)',
+                cursor: 'pointer',
+                font: 'inherit',
+              }}
             >
               Insights
-              <ChevronDown
-                size={13}
-                className="transition-transform duration-200 group-hover:rotate-180"
-              />
-            </Link>
+              <ChevronDown size={15} />
+            </button>
 
-            <div className="invisible absolute left-0 top-full z-50 w-[205px] translate-y-2 border border-white/10 bg-[#101010] p-2 opacity-0 shadow-2xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-              {insightLinks.map((item, index) => (
-                <Link
-                  href={item.href}
-                  key={item.label}
-                  className={`flex items-center justify-between px-3 py-3 text-[11px] transition-colors hover:bg-white/[0.06] hover:text-[#D5FF27] ${
-                    index === 0
-                      ? 'mb-1 border-b border-white/10 font-bold text-white'
-                      : 'text-white/65'
-                  }`}
-                >
-                  {item.label}
-                  <ArrowUpRight size={13} />
-                </Link>
-              ))}
-            </div>
+            {insightsOpen && (
+              <div className="header-dropdown-menu">
+                {insightLinks.map((item) => (
+                  <Link
+                    href={item.href}
+                    key={item.label}
+                    onClick={closeMenus}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
-          <Link href="/about" className={navClass(isAbout)}>
+          <Link
+            href="/about"
+            className="header-nav-link"
+            style={{ color: 'var(--white)', textDecoration: 'none' }}
+          >
             About
           </Link>
 
-          <Link href="/contact" className={navClass(isContact)}>
+          <Link
+            href="/contact"
+            className="header-nav-link"
+            style={{ color: 'var(--white)', textDecoration: 'none' }}
+          >
             Contact
           </Link>
         </nav>
 
-        {/* DESKTOP CTA */}
         <Link
           href="/contact"
-          className="hidden min-h-[41px] items-center gap-3 rounded-full bg-[#D5FF27] px-5 text-[11px] font-bold text-black transition-all hover:-translate-y-0.5 hover:bg-[#E4FF72] lg:inline-flex"
+          className="header-cta"
+          style={{
+            backgroundColor: 'var(--lime)',
+            color: 'var(--black)',
+            textDecoration: 'none',
+            padding: '13px 20px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '10px',
+            fontSize: '13px',
+            fontWeight: 700,
+            flexShrink: 0,
+          }}
         >
           Start a Project
           <ArrowRight size={15} />
         </Link>
 
-        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#D5FF27] hover:text-[#D5FF27] lg:hidden"
+          className="mobile-menu-toggle"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          style={{
+            background: 'none',
+            border: 0,
+            color: 'var(--white)',
+            cursor: 'pointer',
+          }}
         >
-          {mobileOpen ? <X size={21} /> : <Menu size={21} />}
+          {mobileOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
       </div>
 
-      {/* MOBILE NAVIGATION */}
       {mobileOpen && (
         <nav
-          id="mobile-navigation"
-          className="border-t border-white/10 bg-[#080808] px-[5%] pb-7 pt-3 shadow-2xl lg:hidden"
+          className="mobile-nav"
           aria-label="Mobile navigation"
+          style={{
+            backgroundColor: 'var(--black)',
+            color: 'var(--white)',
+            padding: '20px 6% 28px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '20px',
+          }}
         >
-          {[
-            { label: 'Home', href: '/', active: pathname === '/' },
-            { label: 'Products', href: '/products', active: isProducts },
-            { label: 'Insights', href: '/insights', active: isInsights },
-            { label: 'About', href: '/about', active: isAbout },
-            { label: 'Contact', href: '/contact', active: isContact },
-          ].map((item) => (
-            <Link
-              href={item.href}
-              key={item.label}
-              onClick={closeMobile}
-              className={`flex items-center justify-between border-b border-white/10 py-4 text-sm transition-colors hover:text-[#D5FF27] ${
-                item.active ? 'text-[#D5FF27]' : 'text-white/80'
-              }`}
-            >
-              {item.label}
-              <ArrowUpRight size={16} />
-            </Link>
-          ))}
-
+          <Link href="/" onClick={closeMenus}>Home</Link>
+          <Link href="/products" onClick={closeMenus}>Products</Link>
+          <Link href="/insights" onClick={closeMenus}>Insights</Link>
+          <Link href="/about" onClick={closeMenus}>About</Link>
+          <Link href="/contact" onClick={closeMenus}>Contact</Link>
           <Link
             href="/contact"
-            onClick={closeMobile}
-            className="mt-6 flex min-h-[48px] items-center justify-center gap-3 bg-[#D5FF27] px-5 text-xs font-bold text-black"
+            onClick={closeMenus}
+            style={{
+              color: 'var(--lime)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+            }}
           >
-            Start a Project
-            <ArrowRight size={16} />
+            Start a Project <ArrowRight size={16} />
           </Link>
         </nav>
       )}
