@@ -1,4 +1,3 @@
-
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -16,70 +15,80 @@ import {
   ShieldCheck,
   Headset,
   Layers3,
-  LayoutTemplate,
   ChartNoAxesCombined,
-  Palette,
+  Lock,
+  History,
+  Users,
 } from 'lucide-react'
 
+// Realistic, high-converting B2B products in the $299 - $649 sweet spot
 const products = [
   {
     number: '01',
-    category: 'WEBSITE TEMPLATE',
-    title: 'Modern Website',
-    description: 'Clean. Professional. Conversion-focused.',
-    image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85',
-    icon: Monitor,
+    category: 'ENTERPRISE PLUG-IN • $349',
+    title: 'SAML SSO & Auth Gateway',
+    description: 'Plug-and-play Okta, Azure AD & Google Workspace SSO with RBAC. SOC 2 ready.',
+    badge: 'Best Seller',
+    price: '$349',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85',
+    icon: Lock,
+    benefits: ['Drop-in Next.js / Node', 'RBAC & Session Audits', 'Commercial License']
   },
   {
     number: '02',
-    category: 'UI KIT',
-    title: 'Premium UI Kit',
-    description: 'Design faster. Build better.',
-    image:
-      'https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=85',
+    category: 'FULL SAAS ARCHITECTURE • $599',
+    title: 'Production SaaS Boilerplate',
+    description: 'Multi-tenant foundation with Stripe billing, teams, audit trails & workspace UI.',
+    badge: 'Popular',
+    price: '$599',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
     icon: Layers3,
+    benefits: ['Save 100+ Dev Hours', 'Multi-tenant RBAC', 'TypeScript & Next.js']
   },
   {
     number: '03',
-    category: 'BUSINESS SYSTEM',
-    title: 'Business Dashboard',
-    description: 'Track. Analyse. Grow.',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85',
-    icon: ChartNoAxesCombined,
+    category: 'COMPLIANCE PLUG-IN • $299',
+    title: 'Compliance Audit Ledger',
+    description: 'Tamper-resistant audit trails & activity logging for B2B security audits.',
+    badge: 'Security',
+    price: '$299',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85',
+    icon: History,
+    benefits: ['SOC 2 / HIPAA Ready', 'Exportable Logs', 'Real-time Event Hook']
   },
   {
     number: '04',
-    category: 'SOCIAL MEDIA',
-    title: 'Social Media Kit',
-    description: 'Create. Engage. Grow.',
-    image:
-      'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1000&q=85',
-    icon: Palette,
+    category: 'COMPLETE PLATFORM • $649',
+    title: 'Client Portal & Project Engine',
+    description: 'White-label workspace for agency delivery, shared files, invoicing & client sign-off.',
+    badge: 'Complete System',
+    price: '$649',
+    image: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=1000&q=85',
+    icon: Users,
+    benefits: ['Stripe & Contract Sync', 'Team Collaborator Seats', 'Full Source Code']
   },
 ]
 
 const services = [
   {
     icon: Code2,
-    title: 'Web Development',
-    description: 'Modern, fast and scalable web applications.',
+    title: 'Custom Product Development',
+    description: 'Turn your MVP or internal tool into a fast, scalable, production-grade application.',
   },
   {
     icon: BarChart3,
-    title: 'Business Systems',
-    description: 'Dashboards, CRMs and workflow tools.',
+    title: 'B2B & Enterprise Systems',
+    description: 'Custom dashboards, CRM workflows, billing pipelines, and internal tools.',
   },
   {
     icon: Cloud,
-    title: 'Cloud Solutions',
-    description: 'Secure and reliable cloud infrastructure.',
+    title: 'Cloud Architecture & DevOps',
+    description: 'Secure AWS/Vercel setups, CI/CD pipelines, and database optimization.',
   },
   {
     icon: Puzzle,
-    title: 'Integrations',
-    description: 'Connect your tools and streamline operations.',
+    title: 'Enterprise Integrations',
+    description: 'Connect internal tools, payment gateways, and third-party APIs seamlessly.',
   },
 ]
 
@@ -87,70 +96,74 @@ const process = [
   {
     number: '01',
     icon: MessageCircle,
-    title: 'Share Your Vision',
-    description: 'Tell us what you need.',
+    title: 'Scope & Architecture',
+    description: 'Define technical requirements, data models, and milestones.',
   },
   {
     number: '02',
     icon: FileText,
-    title: 'Get a Plan',
-    description: 'Receive a tailored proposal.',
+    title: 'Clear Execution Plan',
+    description: 'Transparent pricing, sprint deliverables, and fixed scope.',
   },
   {
     number: '03',
     icon: Monitor,
-    title: 'We Build',
-    description: 'Watch your idea come to life.',
+    title: 'Iterative Engineering',
+    description: 'Frequent builds, live staging reviews, and clean source code.',
   },
   {
     number: '04',
-    icon: Rocket,
-    title: 'Launch & Grow',
-    description: 'Start using your solution.',
+    icon: LaunchAndHandoff,
+    title: 'Deployment & Support',
+    description: 'Launch with confidence and 30 days of post-launch care.',
   },
 ]
+
+function LaunchAndHandoff(props: any) {
+  return <Rocket {...props} />
+}
 
 const reasons = [
   {
     icon: Gem,
-    title: 'Premium Quality',
-    description: 'Thoughtful, exceptional digital experiences.',
+    title: 'Production-Grade Quality',
+    description: 'Clean, type-safe, tested code built to modern engineering standards.',
   },
   {
     icon: Zap,
-    title: 'Reliable Delivery',
-    description: 'Clear timelines. Consistent communication.',
+    title: 'Speed to Market',
+    description: 'Skip months of foundational boilerplate and ship to customers in days.',
   },
   {
     icon: ShieldCheck,
-    title: 'Built to Perform',
-    description: 'Solutions designed around your goals.',
+    title: 'Enterprise-Ready Security',
+    description: 'Built with compliance, RBAC, and data best practices from day one.',
   },
   {
     icon: Headset,
-    title: 'Dedicated Support',
-    description: 'Guidance when you need it.',
+    title: 'Dedicated Developer Support',
+    description: 'Direct Slack communication and clear technical documentation.',
   },
 ]
 
 const insights = [
   {
-    category: 'DIGITAL STRATEGY',
-    title: 'Building a stronger digital foundation',
-    description: 'The systems and decisions that help modern businesses grow.',
-    slug: 'digital-foundation',
+    category: 'ENTERPRISE TECH',
+    title: 'Why B2B Startups Need SAML SSO Before Closing Enterprise Deals',
+    description: 'How pre-built authentication gateways unlock five-figure corporate contracts.',
+    slug: 'why-b2b-needs-sso',
   },
   {
-    category: 'BUSINESS SYSTEMS',
-    title: 'Work smarter with better systems',
-    description: 'How structured workflows can simplify everyday operations.',
-    slug: 'better-business-systems',
+    category: 'SAAS ARCHITECTURE',
+    title: 'The Real Cost of Building SaaS Boilerplate from Scratch',
+    description: 'Breaking down dev hours on auth, billing, and teams vs. off-the-shelf solutions.',
+    slug: 'cost-of-saas-boilerplate',
   },
   {
-    category: 'WEB DEVELOPMENT',
-    title: 'What makes a website work harder?',
-    description: 'Beyond appearance: performance, clarity and conversion.',
-    slug: 'websites-that-work',
+    category: 'COMPLIANCE',
+    title: 'What Auditors Look for in Your System Activity and Audit Logs',
+    description: 'A practical checklist for preparing your database and workflows for SOC 2.',
+    slug: 'preparing-logs-for-soc2',
   },
 ]
 
@@ -173,7 +186,7 @@ export default function HomePage() {
         <div className="hero-accent-orbit" />
 
         <div className="hero-content">
-          <SectionEyebrow>Digital Products <span className="eyebrow-dot">•</span> Custom Solutions</SectionEyebrow>
+          <SectionEyebrow>Production Ready Products <span className="eyebrow-dot">•</span> Custom Development</SectionEyebrow>
 
           <h1>
             Build. Organise.
@@ -182,47 +195,45 @@ export default function HomePage() {
           </h1>
 
           <p className="hero-description">
-            Premium digital products and expert development services to
-            help you work smarter, create better and scale faster.
+            Commercial-grade software kits, enterprise plug-ins, and dedicated engineering services to help technical teams ship faster and save weeks of custom development.
           </p>
 
           <div className="hero-actions">
-            <Link href="/products" className="button button-lime">
-              <span>Shop Products</span>
+            <Link href="/products" className="button button-blue">
+              <span>Explore Products</span>
               <ArrowRight size={17} />
             </Link>
             <Link href="/contact" className="button button-outline">
-              <span>Start a Project</span>
+              <span>Talk to an Architect</span>
               <ArrowRight size={17} />
             </Link>
           </div>
         </div>
 
         <div className="hero-delivery-card">
-          <Zap size={23} className="lime-icon" />
-          <strong>Thoughtful Delivery</strong>
-          <span>Quality solutions, built around your needs.</span>
+          <Zap size={23} className="blue-icon" />
+          <strong>Save 100+ Dev Hours</strong>
+          <span>Battle-tested code, commercial licensing, and priority developer support.</span>
         </div>
 
         <div className="hero-bottom-note">
-          DIGITAL PRODUCTS STUDIO <span>—</span> EST. 2026
+          STACKPRISMA B2B SOFTWARE STUDIO <span>—</span> EST. 2026
         </div>
       </section>
 
       {/* PRODUCTS */}
       <section className="home-products section-light">
         <div className="products-intro">
-          <SectionEyebrow>Our Digital Products</SectionEyebrow>
+          <SectionEyebrow>Commercial Code & Systems</SectionEyebrow>
           <h2>
-            Essential
+            Production
             <br />
-            Tools for
+            Kits for
             <br />
-            Creators
+            Dev Teams
           </h2>
           <p>
-            Carefully curated digital tools to help you organise,
-            create and move your next project forward.
+            Drop-in enterprise plug-ins and foundational platforms built with clean, type-safe code to accelerate your roadmap.
           </p>
           <Link href="/products" className="button button-dark">
             Browse All Products <ArrowRight size={16} />
@@ -235,20 +246,30 @@ export default function HomePage() {
 
             return (
               <Link
-                href="/products"
+                href={`/products/${product.title.toLowerCase().replace(/\s+/g, '-')}`}
                 className="product-card"
                 key={product.number}
               >
                 <div className="product-image-wrap">
                   <img src={product.image} alt={product.title} />
                   <span className="product-category">{product.category}</span>
+                  {product.badge && <span className="product-badge">{product.badge}</span>}
                   <span className="product-number">{product.number}</span>
                 </div>
 
                 <div className="product-card-content">
                   <div>
-                    <h3>{product.title}</h3>
+                    <div className="product-card-header-row">
+                      <h3>{product.title}</h3>
+                      <span className="product-price">{product.price}</span>
+                    </div>
                     <p>{product.description}</p>
+                    
+                    <ul className="product-bullets">
+                      {product.benefits.map((b) => (
+                        <li key={b}>✔ {b}</li>
+                      ))}
+                    </ul>
                   </div>
                   <span className="product-card-icon">
                     <Icon size={17} />
@@ -256,7 +277,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="product-card-footer">
-                  <span>Explore Product</span>
+                  <span>View Technical Specs</span>
                   <ArrowUpRight size={17} />
                 </div>
               </Link>
@@ -270,18 +291,16 @@ export default function HomePage() {
         <div className="services-background" />
 
         <div className="services-copy">
-          <SectionEyebrow>Custom Services</SectionEyebrow>
+          <SectionEyebrow>Custom Solutions</SectionEyebrow>
           <h2>
             Turn Your Ideas
             <br />
             Into <em>Reality.</em>
           </h2>
           <p>
-            From websites and web applications to business systems,
-            we build scalable, high-performance solutions tailored
-            to your needs.
+            From custom web applications to dedicated business infrastructure, we build secure, high-performance systems with clear deliverables and fixed timelines.
           </p>
-          <Link href="/contact" className="button button-lime">
+          <Link href="/contact" className="button button-blue">
             Discuss Your Project <ArrowRight size={17} />
           </Link>
         </div>
@@ -307,14 +326,16 @@ export default function HomePage() {
       {/* PROCESS */}
       <section className="home-process section-light">
         <div className="process-intro">
-          <SectionEyebrow>How It Works</SectionEyebrow>
+          <SectionEyebrow>How We Deliver</SectionEyebrow>
           <h2>
-            A Simple
+            A Clear,
+            <br />
+            Predictable
             <br />
             Process
           </h2>
           <p>
-            Get from idea to launch with clarity and confidence.
+            From architectural scoping to production deployment, work with dedicated engineers who prioritize certainty and clean execution.
           </p>
         </div>
 
@@ -345,7 +366,7 @@ export default function HomePage() {
             <br />
             <em>Reliability.</em>
           </h2>
-          <p>Modern technologies. Clean execution. Solutions that work.</p>
+          <p>Modern architecture. Transparent delivery. Code built to scale.</p>
         </div>
 
         <div className="reasons-grid">
@@ -367,8 +388,8 @@ export default function HomePage() {
       <section className="home-insights section-light">
         <div className="insights-heading">
           <div>
-            <SectionEyebrow>Ideas & Perspectives</SectionEyebrow>
-            <h2>Insights for what&apos;s next.</h2>
+            <SectionEyebrow>Engineering & Strategy</SectionEyebrow>
+            <h2>Insights for modern dev teams.</h2>
           </div>
           <Link href="/insights" className="text-link">
             Explore Insights <ArrowUpRight size={17} />
@@ -399,12 +420,12 @@ export default function HomePage() {
         <div className="cta-background" />
         <div className="cta-content">
           <div>
-            <span className="cta-eyebrow">HAVE A PROJECT IN MIND?</span>
+            <span className="cta-eyebrow">READY TO SHIP?</span>
             <h2>Ready to start your next project?</h2>
-            <p>Let&apos;s build something exceptional together.</p>
+            <p>Let&apos;s build something exceptional together. Schedule a technical discovery call.</p>
           </div>
 
-          <Link href="/contact" className="button button-lime">
+          <Link href="/contact" className="button button-blue">
             Get in Touch <ArrowRight size={18} />
           </Link>
         </div>
