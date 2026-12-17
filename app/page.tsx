@@ -1,4 +1,6 @@
 
+'use client'
+
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -21,6 +23,7 @@ import {
   Boxes,
   Truck,
 } from 'lucide-react'
+import { useLocale } from '@/components/providers/LocaleProvider'
 
 const products = [
   {
@@ -30,6 +33,7 @@ const products = [
     description:
       'Manage client relationships, employee records and everyday company administration in one organised system.',
     slug: 'companypro',
+    price: 269,
     image:
       'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=85',
     icon: Building2,
@@ -41,6 +45,7 @@ const products = [
     description:
       'Track products, stock movements, suppliers, purchasing activity and inventory performance.',
     slug: 'stockpilot',
+    price: 349,
     image:
       'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85',
     icon: Boxes,
@@ -52,6 +57,7 @@ const products = [
     description:
       'Organise quotes, invoices, payments, expenses and outstanding business bills.',
     slug: 'billflow',
+    price: 219,
     image:
       'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85',
     icon: Receipt,
@@ -63,6 +69,7 @@ const products = [
     description:
       'Coordinate projects, tasks, deadlines, team responsibilities and client deliverables.',
     slug: 'projectdesk',
+    price: 299,
     image:
       'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85',
     icon: FolderKanban,
@@ -74,11 +81,27 @@ const products = [
     description:
       'Structure purchase requests, supplier records, approval workflows and purchase orders.',
     slug: 'procurepro',
+    price: 299,
     image:
       'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=85',
     icon: Truck,
   },
 ]
+
+const regionalPrices: Record<string, Record<number, number>> = {
+  KES: { 219: 28500, 269: 34900, 299: 38900, 349: 45500 },
+  NGN: { 219: 305000, 269: 379000, 299: 419000, 349: 489000 },
+  ZAR: { 219: 3899, 269: 4799, 299: 5299, 349: 6199 },
+  GHS: { 219: 2699, 269: 3199, 299: 3599, 349: 4199 },
+  UGX: { 219: 929000, 269: 1129000, 299: 1259000, 349: 1469000 },
+  TZS: { 219: 599000, 269: 729000, 299: 819000, 349: 949000 },
+  GBP: { 219: 179, 269: 219, 299: 239, 349: 279 },
+  EUR: { 219: 209, 269: 249, 299: 279, 349: 329 },
+  CAD: { 219: 319, 269: 389, 299: 439, 349: 509 },
+  AUD: { 219: 349, 269: 419, 299: 469, 349: 549 },
+  AED: { 219: 799, 269: 999, 299: 1099, 349: 1299 },
+  SGD: { 219: 289, 269: 359, 299: 399, 349: 459 },
+}
 
 const services = [
   {
@@ -120,7 +143,7 @@ const process = [
     icon: FileText,
     title: 'Review the Scope',
     description:
-      'We discuss the right system, required configuration and project scope.',
+      'We discuss the right system, included configuration and any additional requirements.',
   },
   {
     number: '3',
@@ -174,7 +197,35 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
   )
 }
 
+function formatPrice(price: number, currency: string) {
+  const regionalPrice = regionalPrices[currency]?.[price]
+
+  if (regionalPrice !== undefined) {
+    return new Intl.NumberFormat('en', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 0,
+    }).format(regionalPrice)
+  }
+
+  if (currency === 'USD') {
+    return new Intl.NumberFormat('en', {
+      style: 'currency',
+      currency: 'USD',
+      maximumFractionDigits: 0,
+    }).format(price)
+  }
+
+  return new Intl.NumberFormat('en', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(price)
+}
+
 export default function HomePage() {
+  const { currency } = useLocale()
+
   return (
     <main className="home-page">
       <section className="home-hero">
@@ -242,8 +293,8 @@ export default function HomePage() {
             </h2>
             <p>
               Explore five management systems designed around different
-              areas of business operations. Choose a starting point and
-              discuss how it can be configured for your requirements.
+              areas of business operations. Each has a defined standard
+              package, with room to discuss additional requirements.
             </p>
           </div>
 
@@ -286,6 +337,12 @@ export default function HomePage() {
 
                   <h3>{product.title}</h3>
                   <p>{product.description}</p>
+
+                  <p>
+                    <strong>
+                      Standard price: {formatPrice(product.price, currency)}
+                    </strong>
+                  </p>
                 </div>
 
                 <div className="product-card-footer">
@@ -304,9 +361,10 @@ export default function HomePage() {
         </div>
 
         <p className="products-note">
-          Project pricing is confirmed after requirements and scope are
-          reviewed. Additional development beyond the agreed system scope
-          is quoted separately.
+          Standard pricing includes the system, initial setup and basic
+          customisation of existing features. Additional modules,
+          substantial changes and requirements outside the standard
+          package are scoped and quoted separately.
         </p>
       </section>
 
