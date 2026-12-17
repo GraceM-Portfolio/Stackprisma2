@@ -1,7 +1,9 @@
+
 import type { Metadata } from 'next'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import { LocaleProvider } from '@/components/providers/LocaleProvider'
 
 export const metadata: Metadata = {
   title: {
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
   },
   description:
     'Commercial software plug-ins, SaaS foundations, and custom engineering built to help technical teams ship faster.',
-  metadataBase: new URL('https://stackprisma.com'),
+  metadataBase: new URL('https://YOUR-ACTUAL-DOMAIN.com'),
   openGraph: {
     title: 'STACKPRISMA | Build. Organise. Grow.',
     description:
@@ -28,9 +30,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <LocaleProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </LocaleProvider>
       </body>
     </html>
   )
