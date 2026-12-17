@@ -10,12 +10,14 @@ import {
 
 const footerGroups = [
   {
-    title: 'Products',
+    title: 'Systems',
     links: [
-      { label: 'All Products', href: '/products' },
-      { label: 'SaaS Kits', href: '/products?category=saas-kits' },
-      { label: 'Business Systems', href: '/products?category=business-systems' },
-      { label: 'Templates & Tools', href: '/products?category=templates' },
+      { label: 'All Systems', href: '/products' },
+      { label: 'Company Management', href: '/products/companypro' },
+      { label: 'Inventory Management', href: '/products/stockpilot' },
+      { label: 'Billing & Finance', href: '/products/billflow' },
+      { label: 'Project Management', href: '/products/projectdesk' },
+      { label: 'Procurement', href: '/products/procurepro' },
     ],
   },
   {
@@ -32,7 +34,7 @@ const footerGroups = [
       { label: 'About Us', href: '/about' },
       { label: 'Contact', href: '/contact' },
       { label: 'Privacy Policy', href: '/privacy' },
-      { label: 'Terms & Conditions', href: '/terms' },
+      { label: 'Terms of Use', href: '/terms' },
     ],
   },
 ]
@@ -57,7 +59,7 @@ export default function Footer() {
           </div>
 
           <Link href="/contact" className="footer-cta-button">
-            Start a Project
+            Start Your Project Today
             <ArrowRight size={16} />
           </Link>
         </div>
@@ -76,9 +78,9 @@ export default function Footer() {
             </Link>
 
             <p className="footer-description">
-              Premium digital products and custom technology solutions
-              designed to help businesses work smarter, operate better
-              and grow.
+              Business management systems, custom software and practical
+              digital solutions designed to help businesses organise
+              operations, work more effectively and grow.
             </p>
 
             <p className="footer-tagline">
