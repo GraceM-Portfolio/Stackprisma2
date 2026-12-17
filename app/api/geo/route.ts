@@ -2,12 +2,11 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare'
 import { NextResponse } from 'next/server'
 
-export const runtime = 'edge'
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
-    const { cf } = getCloudflareContext()
+    const { cf } = await getCloudflareContext()
 
     const country =
       (cf as { country?: string } | undefined)?.country ?? 'US'
