@@ -15,28 +15,28 @@ const principles = [
     icon: Compass,
     title: 'Clarity before complexity.',
     description:
-      'We believe useful digital solutions begin with understanding the problem, not adding unnecessary features.',
+      'Useful digital solutions begin with understanding the problem, the people involved and the work that needs to be done.',
   },
   {
     number: '02',
     icon: Target,
     title: 'Purpose in every detail.',
     description:
-      'Every resource should have a reason to exist. We value thoughtful structure, practical decisions and considered design.',
+      'Every feature and process should serve a purpose. We value thoughtful architecture, practical decisions and considered design.',
   },
   {
     number: '03',
     icon: Layers3,
     title: 'Structure that supports growth.',
     description:
-      'Good tools should make everyday work easier to manage and leave room for what comes next.',
+      'Good business systems make everyday operations easier to manage while leaving room for changing needs and future growth.',
   },
   {
     number: '04',
     icon: Lightbulb,
     title: 'Ideas made practical.',
     description:
-      'We turn useful ideas into digital resources people can apply to their work, projects and ambitions.',
+      'We turn business requirements and useful ideas into digital solutions designed for real-world application.',
   },
 ]
 
@@ -60,16 +60,16 @@ export default function AboutPage() {
             </h1>
             <div className="about-hero-aside">
               <p>
-                STACKPRISMA is a digital products studio focused on creating
-                useful tools, thoughtful resources and practical ideas for
-                modern work.
+                STACKPRISMA develops practical business management systems,
+                custom software and digital solutions that help businesses
+                bring structure to their operations.
               </p>
               <span>BUILD. ORGANISE. GROW.</span>
             </div>
           </div>
 
           <div className="about-hero-bottom">
-            <span>INDEPENDENT DIGITAL PRODUCTS STUDIO</span>
+            <span>BUSINESS SYSTEMS / CUSTOM SOFTWARE</span>
             <span>IDEAS / STRUCTURE / EXECUTION</span>
           </div>
         </div>
@@ -79,7 +79,9 @@ export default function AboutPage() {
         <div className="container about-intro-grid">
           <div>
             <span className="section-label">01 / THE IDEA</span>
-            <span className="about-side-note">A MORE INTENTIONAL WAY OF WORKING.</span>
+            <span className="about-side-note">
+              TECHNOLOGY SHOULD MAKE WORK MORE MANAGEABLE.
+            </span>
           </div>
 
           <div className="about-intro-copy">
@@ -89,15 +91,16 @@ export default function AboutPage() {
               with <span>clear thinking.</span>
             </h2>
             <p>
-              The digital world offers no shortage of tools. But having more
-              tools does not automatically make work easier, businesses more
-              organised or ideas more achievable.
+              Running a business involves more than the work customers see.
+              Information, people, finances, inventory, projects and
+              responsibilities all need to work together.
             </p>
             <p>
-              STACKPRISMA exists to make the practical side of progress feel
-              more manageable. We develop digital products and share ideas
-              that help people bring structure to their work and move with
-              greater intention.
+              When these activities are scattered across disconnected
+              processes, everyday operations become harder to manage.
+              STACKPRISMA exists to help make that work more organised through
+              practical software and digital solutions built around real
+              business needs.
             </p>
           </div>
         </div>
@@ -114,8 +117,8 @@ export default function AboutPage() {
               More <em>meaningful progress.</em>
             </h2>
             <p>
-              We focus on what helps people think clearly, work effectively
-              and build something that lasts.
+              We focus on solutions that make processes clearer, information
+              easier to manage and everyday work more effective.
             </p>
           </div>
           <span className="about-statement-mark">SP.</span>
@@ -130,8 +133,8 @@ export default function AboutPage() {
               <h2>Our working principles.</h2>
             </div>
             <p>
-              The thinking behind the resources we create and the ideas we
-              share.
+              The thinking behind the systems we develop and the solutions we
+              deliver.
             </p>
           </div>
 
@@ -159,24 +162,26 @@ export default function AboutPage() {
           <div>
             <span className="section-label">04 / WHAT WE DO</span>
             <h2>
-              Practical resources.
+              Business systems.
               <br />
-              <span>Thoughtful perspectives.</span>
+              <span>Custom solutions.</span>
             </h2>
           </div>
 
           <div className="about-offering-content">
             <p>
-              Our work brings together two complementary areas: digital
-              products designed to support everyday work, and editorial
-              content that explores how to work, organise and build better.
+              Our work centres on practical software for business operations.
+              We develop systems for areas such as customer and employee
+              management, inventory, billing, project delivery and
+              procurement. We also take on custom software requirements
+              where a business needs a solution beyond an existing system.
             </p>
 
             <Link href="/products" className="about-offering-link">
-              Explore digital products <ArrowRight size={15} />
+              Explore our systems <ArrowRight size={15} />
             </Link>
             <Link href="/insights" className="about-offering-link">
-              Read the journal <ArrowRight size={15} />
+              Explore insights <ArrowRight size={15} />
             </Link>
           </div>
         </div>
@@ -191,11 +196,12 @@ export default function AboutPage() {
             worth <span>building?</span>
           </h2>
           <p>
-            Tell us what you're working on and where you need a little more
-            structure. Let's find a useful starting point.
+            Tell us what your business needs, what you want to improve and
+            where you would like to go next. Let's find a practical starting
+            point.
           </p>
           <Link href="/contact" className="button button-primary">
-            Get in Touch <ArrowUpRight size={16} />
+            Start Your Project Today <ArrowUpRight size={16} />
           </Link>
         </div>
       </section>
