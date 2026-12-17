@@ -48,6 +48,14 @@ const countryCurrencies: Record<string, string> = {
   QA: 'QAR',
 }
 
+const supportedCountries = new Set(Object.keys(countryCurrencies))
+
+const supportedCurrencies = new Set([
+  'KES', 'UGX', 'TZS', 'RWF', 'NGN', 'GHS', 'ZAR', 'EGP',
+  'MAD', 'USD', 'CAD', 'GBP', 'EUR', 'JPY', 'SGD', 'KRW',
+  'INR', 'HKD', 'MYR', 'AUD', 'AED', 'SAR', 'QAR',
+])
+
 const LocaleContext = createContext<LocaleContextType | null>(null)
 
 function savePreference(country: string, currency: string) {
@@ -65,13 +73,28 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       .find((cookie) => cookie.startsWith('sp_locale='))
 
     if (saved) {
-      const value = decodeURIComponent(saved.split('=').slice(1).join('='))
-      const [savedCountry, savedCurrency] = value.split('.')
+      try {
+        const value = decodeURIComponent(
+          saved.split('=').slice(1).join('='),
+        )
 
-      if (savedCountry && savedCurrency) {
-        setCountryState(savedCountry)
-        setCurrencyState(savedCurrency)
-        return
+        const [savedCountry, savedCurrency] = value.split('.')
+
+        const validCountry = savedCountry?.toUpperCase()
+        const validCurrency = savedCurrency?.toUpperCase()
+
+        if (
+          validCountry &&
+          validCurrency &&
+          supportedCountries.has(validCountry) &&
+          supportedCurrencies.has(validCurrency)
+        ) {
+          setCountryState(validCountry)
+          setCurrencyState(validCurrency)
+          return
+        }
+      } catch {
+        // Continue with automatic country detection.
       }
     }
 
@@ -88,9 +111,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
         const data: { country?: string } = await response.json()
         const detectedCountry = data.country?.toUpperCase()
 
-        if (!cancelled && detectedCountry && /^[A-Z]{2}$/.test(detectedCountry)) {
+        if (
+          !cancelled &&
+          detectedCountry &&
+          supportedCountries.has(detectedCountry)
+        ) {
           const detectedCurrency =
-            countryCurrencies[detectedCountry] ?? 'USD'
+            countryCurrencies[detectedCountry]
 
           setCountryState(detectedCountry)
           setCurrencyState(detectedCurrency)
@@ -109,16 +136,24 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const setCountry = useCallback((nextCountry: string) => {
-    const nextCurrency = countryCurrencies[nextCountry] ?? 'USD'
+    const normalizedCountry = nextCountry.toUpperCase()
 
-    setCountryState(nextCountry)
+    if (!supportedCountries.has(normalizedCountry)) return
+
+    const nextCurrency = countryCurrencies[normalizedCountry]
+
+    setCountryState(normalizedCountry)
     setCurrencyState(nextCurrency)
-    savePreference(nextCountry, nextCurrency)
+    savePreference(normalizedCountry, nextCurrency)
   }, [])
 
   const setCurrency = useCallback((nextCurrency: string) => {
-    setCurrencyState(nextCurrency)
-    savePreference(country, nextCurrency)
+    const normalizedCurrency = nextCurrency.toUpperCase()
+
+    if (!supportedCurrencies.has(normalizedCurrency)) return
+
+    setCurrencyState(normalizedCurrency)
+    savePreference(country, normalizedCurrency)
   }, [country])
 
   return (
