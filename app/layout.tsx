@@ -11,12 +11,12 @@ export const metadata: Metadata = {
     template: '%s | STACKPRISMA',
   },
   description:
-    'Commercial software plug-ins, SaaS foundations, and custom engineering built to help technical teams ship faster.',
+    'STACKPRISMA develops practical business management systems, custom software and digital solutions that help businesses organise operations and work more effectively.',
   metadataBase: new URL('https://stackprisma.gracemmutile.workers.dev'),
   openGraph: {
     title: 'STACKPRISMA | Build. Organise. Grow.',
     description:
-      'Commercial software plug-ins, SaaS foundations, and custom engineering for modern teams.',
+      'Practical business management systems, custom software and digital solutions for businesses.',
     siteName: 'STACKPRISMA',
     type: 'website',
   },
@@ -32,7 +32,7 @@ export default function RootLayout({
       <body>
         <LocaleProvider>
           <Header />
-          <main>{children}</main>
+          {children}
           <Footer />
         </LocaleProvider>
       </body>
