@@ -5,9 +5,9 @@ import { ArrowLeft, ArrowUpRight, Mail } from 'lucide-react'
 import ContactForm from './ContactForm'
 
 export const metadata: Metadata = {
-  title: 'Start an Inquiry',
+  title: 'Start Your Project',
   description:
-    'Tell STACKPRISMA about your project, digital product requirements or customisation request.',
+    'Tell STACKPRISMA about your business, management system requirements or custom software project.',
 }
 
 type ContactPageProps = {
@@ -29,7 +29,7 @@ export default async function ContactPage({
           <div className="contact-breadcrumb">
             <Link href="/">HOME</Link>
             <span>/</span>
-            <span>CONTACT</span>
+            <span>START A PROJECT</span>
           </div>
 
           <div className="contact-hero-content">
@@ -40,14 +40,15 @@ export default async function ContactPage({
               you're <span>building.</span>
             </h1>
             <p>
-              Have a project in mind or looking for a digital resource that
-              fits the way you work? Share a little about it.
+              Looking for a business management system or a custom
+              software solution? Tell us what you need and what
+              you're looking to achieve.
             </p>
           </div>
 
           <div className="contact-hero-bottom">
-            <span>NEW PROJECTS / PRODUCT INQUIRIES</span>
-            <span>WE'D LIKE TO HEAR FROM YOU.</span>
+            <span>BUSINESS SYSTEMS / CUSTOM SOFTWARE</span>
+            <span>LET'S BUILD SOMETHING THAT WORKS.</span>
           </div>
         </div>
       </section>
@@ -62,16 +63,18 @@ export default async function ContactPage({
               goes a long way.
             </h2>
             <p>
-              Tell us what you need, what you're trying to achieve and any
-              details that could help us understand your request.
+              Tell us about your business, the challenges you're
+              trying to solve and the workflows you'd like to improve.
+              The more context you provide, the better we can
+              understand your requirements.
             </p>
 
             <div className="contact-sidebar-divider" />
 
             <div className="contact-sidebar-note">
-              <span>01 / SUBMIT YOUR REQUEST</span>
-              <span>02 / WE REVIEW THE SCOPE</span>
-              <span>03 / YOU RECEIVE A QUOTE</span>
+              <span>01 / SUBMIT YOUR ENQUIRY</span>
+              <span>02 / WE REVIEW YOUR REQUIREMENTS</span>
+              <span>03 / SCOPE & PRICING AGREED</span>
             </div>
 
             <div className="contact-sidebar-divider" />
@@ -80,18 +83,18 @@ export default async function ContactPage({
               <span>GENERAL ENQUIRIES</span>
               <p>
                 <Mail size={15} />
-                Use the inquiry form to share your details.
+                Use the enquiry form to share your details.
               </p>
             </div>
 
             <Link href="/products" className="contact-back-link">
-              <ArrowLeft size={14} /> EXPLORE PRODUCTS
+              <ArrowLeft size={14} /> EXPLORE OUR SYSTEMS
             </Link>
           </aside>
 
           <div className="contact-form-panel">
             <div className="contact-form-heading">
-              <span className="section-label">PROJECT INQUIRY</span>
+              <span className="section-label">PROJECT ENQUIRY</span>
               <span>ALL FIELDS MARKED * ARE REQUIRED</span>
             </div>
 
