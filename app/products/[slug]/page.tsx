@@ -1,4 +1,6 @@
+
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import {
   ArrowLeft,
@@ -47,6 +49,7 @@ const products = {
     note:
       'CompanyPro covers client relationship management and employee administration. Statutory payroll calculations, tax compliance and salary disbursement are not included unless separately specified and developed for the relevant market.',
   },
+
   stockpilot: {
     number: '02',
     name: 'StockPilot',
@@ -79,6 +82,7 @@ const products = {
     note:
       'StockPilot focuses on inventory operations and stock performance. Advanced point-of-sale, accounting, barcode hardware and external platform integrations may require separate configuration or development. Procurement approvals and purchasing workflows can be handled through ProcurePro.',
   },
+
   billflow: {
     number: '03',
     name: 'BillFlow',
@@ -87,8 +91,7 @@ const products = {
     tagline: 'Keep your business finances organised.',
     description:
       'A practical financial operations workspace for preparing quotes and invoices, tracking payments, recording expenses and monitoring business bills. Understand what has been invoiced, what has been paid and what still needs attention.',
-    image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1800&q=90',
+    image: '/images/products/billflow/billflow-main.png',
     overview:
       'BillFlow brings everyday billing and financial records into one organised workspace. Keep track of customer invoices, outstanding balances, supplier bills and operating expenses without treating disconnected records as your financial management system.',
     features: [
@@ -98,6 +101,14 @@ const products = {
       ['Bills & payables', 'Organise supplier bills, due dates and payment records.'],
       ['Expense management', 'Record operating expenses and categorise business spending.'],
       ['Financial summaries', 'Review invoiced income, recorded payments, expenses and outstanding balances.'],
+    ],
+    featureImages: [
+      '/images/products/billflow/quotes-estimates.png',
+      '/images/products/billflow/invoice-management.png',
+      '/images/products/billflow/payment-tracking.png',
+      '/images/products/billflow/bills-payables.png',
+      '/images/products/billflow/expense-management.png',
+      '/images/products/billflow/financial-summaries.png',
     ],
     includes: [
       'BillFlow system project and source files',
@@ -111,6 +122,7 @@ const products = {
     note:
       'BillFlow supports operational billing and financial record management. It is not a substitute for a full accounting system, statutory tax filing or regulated financial services. Payment gateway, banking and accounting integrations may require third-party accounts and additional development.',
   },
+
   projectdesk: {
     number: '04',
     name: 'ProjectDesk',
@@ -143,6 +155,7 @@ const products = {
     note:
       'ProjectDesk focuses on project execution and delivery. Client relationship records are managed through CompanyPro, while advanced external integrations, storage requirements and specialised reporting may require additional configuration or development.',
   },
+
   procurepro: {
     number: '05',
     name: 'ProcurePro',
@@ -193,12 +206,15 @@ export default async function ProductDetailPage({
 
   if (!product) notFound()
 
+  const featureImages =
+    'featureImages' in product ? product.featureImages : undefined
+
   return (
     <main className="product-detail-page">
       <section className="product-detail-hero">
         <div
           className="product-detail-hero-image"
-          style={{ backgroundImage: `url(${product.image})` }}
+          style={{ backgroundImage: `url("${product.image}")` }}
         />
         <div className="product-detail-hero-shade" />
 
@@ -307,6 +323,27 @@ export default async function ProductDetailPage({
           <div className="product-feature-grid">
             {product.features.map(([title, description], index) => (
               <article className="product-feature-card" key={title}>
+                {featureImages && (
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: '100%',
+                      aspectRatio: '4 / 3',
+                      overflow: 'hidden',
+                      borderRadius: '8px',
+                      marginBottom: '20px',
+                    }}
+                  >
+                    <Image
+                      src={featureImages[index]}
+                      alt={`${title} – BillFlow feature`}
+                      fill
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                      style={{ objectFit: 'cover' }}
+                    />
+                  </div>
+                )}
+
                 <span className="product-feature-number">
                   0{index + 1}
                 </span>
