@@ -1,5 +1,6 @@
 
-import type { Metadata } from 'next'
+'use client'
+
 import Link from 'next/link'
 import {
   ArrowDownRight,
@@ -11,12 +12,14 @@ import {
   FolderKanban,
   Truck,
 } from 'lucide-react'
+import { useLocale } from '@/components/providers/LocaleProvider'
 
 const products = [
   {
     number: '01',
     slug: 'companypro',
     name: 'CompanyPro',
+    price: 269,
     category: 'CLIENT, EMPLOYEE & COMPANY MANAGEMENT',
     description:
       'Bring customer relationships, employee records and everyday company administration into one organised system. Manage the people, information and responsibilities behind your business.',
@@ -31,6 +34,7 @@ const products = [
     number: '02',
     slug: 'stockpilot',
     name: 'StockPilot',
+    price: 349,
     category: 'INVENTORY, PURCHASING & PROFIT MANAGEMENT',
     description:
       'Manage products, stock movements, suppliers and purchasing activity. Get a clearer view of inventory levels, product costs and stock performance.',
@@ -45,6 +49,7 @@ const products = [
     number: '03',
     slug: 'billflow',
     name: 'BillFlow',
+    price: 219,
     category: 'BILLING, INVOICING & FINANCIAL MANAGEMENT',
     description:
       'Organise quotes, invoices, payments, expenses and business bills. Keep track of financial activity and outstanding balances in one place.',
@@ -59,6 +64,7 @@ const products = [
     number: '04',
     slug: 'projectdesk',
     name: 'ProjectDesk',
+    price: 299,
     category: 'PROJECT, TEAM & CLIENT DELIVERY MANAGEMENT',
     description:
       'Coordinate projects, tasks, deadlines, team responsibilities and client deliverables. Keep work organised from initial planning through to final handover.',
@@ -73,6 +79,7 @@ const products = [
     number: '05',
     slug: 'procurepro',
     name: 'ProcurePro',
+    price: 299,
     category: 'PROCUREMENT & SUPPLIER MANAGEMENT',
     description:
       'Bring purchase requests, supplier information, approvals and purchase orders into a structured workflow. Improve visibility over purchasing decisions and business spending.',
@@ -85,13 +92,48 @@ const products = [
   },
 ]
 
-export const metadata: Metadata = {
+const regionalPrices: Record<string, Record<number, number>> = {
+  KES: { 219: 28500, 269: 34900, 299: 38900, 349: 45500 },
+  NGN: { 219: 305000, 269: 379000, 299: 419000, 349: 489000 },
+  ZAR: { 219: 3899, 269: 4799, 299: 5299, 349: 6199 },
+  GHS: { 219: 2699, 269: 3199, 299: 3599, 349: 4199 },
+  UGX: { 219: 929000, 269: 1129000, 299: 1259000, 349: 1469000 },
+  TZS: { 219: 599000, 269: 729000, 299: 819000, 349: 949000 },
+  GBP: { 219: 179, 269: 219, 299: 239, 349: 279 },
+  EUR: { 219: 209, 269: 249, 299: 279, 349: 329 },
+  CAD: { 219: 319, 269: 389, 299: 439, 349: 509 },
+  AUD: { 219: 349, 269: 419, 299: 469, 349: 549 },
+  AED: { 219: 799, 269: 999, 299: 1099, 349: 1299 },
+  SGD: { 219: 289, 269: 359, 299: 399, 349: 459 },
+}
+
+export const metadata = {
   title: 'Business Systems',
   description:
     'Explore STACKPRISMA business management systems for company administration, inventory, billing, project delivery and procurement.',
 }
 
+function formatPrice(price: number, currency: string) {
+  const regionalPrice = regionalPrices[currency]?.[price]
+
+  if (regionalPrice !== undefined) {
+    return new Intl.NumberFormat('en', {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 0,
+    }).format(regionalPrice)
+  }
+
+  return new Intl.NumberFormat('en', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0,
+  }).format(price)
+}
+
 export default function ProductsPage() {
+  const { currency } = useLocale()
+
   return (
     <main className="sp-products-page">
       <section className="sp-products-hero">
@@ -148,8 +190,8 @@ export default function ProductsPage() {
             <p>
               Different parts of a business need different tools. Explore
               our systems to identify the areas you want to organise and
-              improve. Each enquiry gives us an opportunity to understand
-              your requirements and discuss the right setup.
+              improve. Each system has a standard one-time price that
+              includes setup and basic customisation.
             </p>
           </div>
         </div>
@@ -178,7 +220,7 @@ export default function ProductsPage() {
                   href={`/products/${product.slug}`}
                   className="sp-product-row"
                   key={product.slug}
-                  aria-label={`Explore ${product.name}`}
+                  aria-label={`Explore ${product.name}, standard price ${formatPrice(product.price, currency)}`}
                 >
                   <span className="sp-product-row-number">
                     {product.number}
@@ -202,6 +244,12 @@ export default function ProductsPage() {
                       {product.description}
                     </span>
 
+                    <span className="sp-product-row-description">
+                      <strong>
+                        Standard one-time price: {formatPrice(product.price, currency)}
+                      </strong>
+                    </span>
+
                     <span className="sp-product-row-tags">
                       {product.capabilities.map((capability) => (
                         <span key={capability}>{capability}</span>
@@ -221,10 +269,10 @@ export default function ProductsPage() {
           </div>
 
           <p className="sp-products-list-note">
-            Each system starts with an established scope of functionality.
-            Configuration and setup can be discussed as part of your
-            project. Requirements beyond the existing system are scoped
-            and quoted separately.
+            Standard pricing includes the agreed system, initial setup
+            and basic customisation of existing features. Additional
+            modules, substantial workflow changes and requirements
+            outside the standard package are scoped and quoted separately.
           </p>
         </div>
       </section>
@@ -245,9 +293,10 @@ export default function ProductsPage() {
           <div className="sp-products-global-copy">
             <p>
               STACKPRISMA works with businesses in different markets.
-              Tell us where your business operates and what you need
-              your system to do. We can then discuss the appropriate
-              configuration and any market-specific requirements.
+              Your displayed price reflects the selected regional
+              currency where regional pricing is available. Tell us
+              where your business operates and whether you have any
+              additional market-specific requirements.
             </p>
 
             <Link
