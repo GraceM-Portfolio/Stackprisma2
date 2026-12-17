@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   },
   description:
     'Commercial software plug-ins, SaaS foundations, and custom engineering built to help technical teams ship faster.',
-  metadataBase: new URL('stackprisma.gracemmutile.workers.dev'),
+  metadataBase: new URL('https://stackprisma.gracemmutile.workers.dev'),
   openGraph: {
     title: 'STACKPRISMA | Build. Organise. Grow.',
     description:
