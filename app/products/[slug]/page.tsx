@@ -1,4 +1,3 @@
-
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
@@ -13,11 +12,13 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
+import RegionalPrice from '@/components/products/RegionalPrice'
 
 const products = {
   companypro: {
     number: '01',
     name: 'CompanyPro',
+    price: 269,
     category: 'Client, Employee & Company Management',
     tagline: 'Bring your people, relationships and operations together.',
     description:
@@ -49,6 +50,7 @@ const products = {
   stockpilot: {
     number: '02',
     name: 'StockPilot',
+    price: 349,
     category: 'Inventory, Purchasing & Profit Management',
     tagline: 'Know what you have. Understand what it costs.',
     description:
@@ -80,6 +82,7 @@ const products = {
   billflow: {
     number: '03',
     name: 'BillFlow',
+    price: 219,
     category: 'Billing, Invoicing & Financial Management',
     tagline: 'Keep your business finances organised.',
     description:
@@ -111,6 +114,7 @@ const products = {
   projectdesk: {
     number: '04',
     name: 'ProjectDesk',
+    price: 299,
     category: 'Project, Team & Client Delivery Management',
     tagline: 'Keep the work moving. Keep everyone in the loop.',
     description:
@@ -142,6 +146,7 @@ const products = {
   procurepro: {
     number: '05',
     name: 'ProcurePro',
+    price: 299,
     category: 'Procurement & Supplier Management',
     tagline: 'Make purchasing more structured and accountable.',
     description:
@@ -239,12 +244,10 @@ export default async function ProductDetailPage({
 
           <div className="product-detail-price-panel">
             <span className="product-detail-price-label">
-              PROJECT PRICING
+              ONE-TIME SYSTEM PRICE
             </span>
-            <strong>Let's discuss your requirements.</strong>
-            <span className="product-detail-price-note">
-              Pricing is confirmed after reviewing your scope and configuration needs.
-            </span>
+
+            <RegionalPrice basePrice={product.price} />
           </div>
         </div>
       </section>
@@ -332,8 +335,11 @@ export default async function ProductDetailPage({
             </h2>
 
             <p>
-              We begin with the system's agreed scope, then discuss the
-              configuration, branding and setup needed for your business.
+              The one-time standard price includes the system's agreed
+              scope, initial setup and configuration, and basic
+              customisation of supported existing features. Additional
+              modules, substantial workflow changes and new functionality
+              are scoped and quoted separately.
             </p>
           </div>
 
@@ -367,7 +373,7 @@ export default async function ProductDetailPage({
               Tell us about your business, the people who will use the
               system and the workflows you want to organise. We review
               your requirements, agree on the project scope and confirm
-              the price before work begins.
+              any additional costs before work begins.
             </p>
 
             <div className="product-customisation-points">
