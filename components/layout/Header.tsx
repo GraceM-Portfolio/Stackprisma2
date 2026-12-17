@@ -18,8 +18,8 @@ const productLinks = [
 
 const insightLinks = [
   { label: 'All Insights', href: '/insights' },
-  { label: 'Technology', href: '/insights?category=technology' },
   { label: 'Business', href: '/insights?category=business' },
+  { label: 'Productivity', href: '/insights?category=productivity' },
 ]
 
 const countries = [
@@ -153,6 +153,7 @@ export default function Header() {
               className={`nav-link nav-dropdown-trigger ${
                 pathname.startsWith('/products') ? 'active' : ''
               }`}
+              aria-label="Open systems menu"
               aria-expanded={productsOpen}
               onClick={() => {
                 setProductsOpen(!productsOpen)
@@ -188,6 +189,7 @@ export default function Header() {
               className={`nav-link nav-dropdown-trigger ${
                 pathname.startsWith('/insights') ? 'active' : ''
               }`}
+              aria-label="Open insights menu"
               aria-expanded={insightsOpen}
               onClick={() => {
                 setInsightsOpen(!insightsOpen)
@@ -265,6 +267,7 @@ export default function Header() {
         className={`mobile-nav ${mobileOpen ? 'is-open' : ''}`}
         aria-label="Mobile navigation"
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="mobile-nav-heading">
           <span>MENU</span>
@@ -287,6 +290,7 @@ export default function Header() {
           href="/"
           onClick={closeMenus}
           className={`mobile-nav-link ${isActive('/') ? 'active' : ''}`}
+          tabIndex={mobileOpen ? 0 : -1}
         >
           Home
         </Link>
@@ -314,6 +318,7 @@ export default function Header() {
             className={`mobile-submenu ${
               productsOpen ? 'is-expanded' : ''
             }`}
+            inert={!productsOpen}
           >
             {productLinks.map((item) => (
               <Link
@@ -350,6 +355,7 @@ export default function Header() {
             className={`mobile-submenu ${
               insightsOpen ? 'is-expanded' : ''
             }`}
+            inert={!insightsOpen}
           >
             {insightLinks.map((item) => (
               <Link
@@ -369,6 +375,7 @@ export default function Header() {
           className={`mobile-nav-link ${
             isActive('/about') ? 'active' : ''
           }`}
+          tabIndex={mobileOpen ? 0 : -1}
         >
           About
         </Link>
@@ -379,6 +386,7 @@ export default function Header() {
           className={`mobile-nav-link ${
             isActive('/contact') ? 'active' : ''
           }`}
+          tabIndex={mobileOpen ? 0 : -1}
         >
           Contact
         </Link>
@@ -387,6 +395,7 @@ export default function Header() {
           href="/contact"
           onClick={closeMenus}
           className="mobile-nav-cta"
+          tabIndex={mobileOpen ? 0 : -1}
         >
           Start Your Project Today <ArrowRight size={16} />
         </Link>
