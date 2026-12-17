@@ -8,12 +8,12 @@ import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { useLocale } from '@/components/providers/LocaleProvider'
 
 const productLinks = [
-  { label: 'All Products', href: '/products' },
-  { label: 'ClientFlow', href: '/products/clientflow' },
-  { label: 'CollectOS', href: '/products/collectos' },
-  { label: 'ProjectDesk', href: '/products/projectdesk' },
-  { label: 'BookFlow', href: '/products/bookflow' },
+  { label: 'All Systems', href: '/products' },
+  { label: 'CompanyPro', href: '/products/companypro' },
   { label: 'StockPilot', href: '/products/stockpilot' },
+  { label: 'BillFlow', href: '/products/billflow' },
+  { label: 'ProjectDesk', href: '/products/projectdesk' },
+  { label: 'ProcurePro', href: '/products/procurepro' },
 ]
 
 const insightLinks = [
@@ -111,7 +111,10 @@ export default function Header() {
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', mobileOpen)
-    return () => document.body.classList.remove('menu-open')
+
+    return () => {
+      document.body.classList.remove('menu-open')
+    }
   }, [mobileOpen])
 
   useEffect(() => {
@@ -137,7 +140,10 @@ export default function Header() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/" className={`nav-link ${isActive('/') ? 'active' : ''}`}>
+          <Link
+            href="/"
+            className={`nav-link ${isActive('/') ? 'active' : ''}`}
+          >
             Home
           </Link>
 
@@ -153,7 +159,7 @@ export default function Header() {
                 setInsightsOpen(false)
               }}
             >
-              Products
+              Systems
               <ChevronDown
                 size={14}
                 className={productsOpen ? 'chevron-open' : ''}
@@ -230,7 +236,7 @@ export default function Header() {
           <LocaleControls />
 
           <Link href="/contact" className="header-cta">
-            Start a Project <ArrowRight size={15} />
+            Start Your Project Today <ArrowRight size={15} />
           </Link>
         </div>
 
@@ -262,7 +268,12 @@ export default function Header() {
       >
         <div className="mobile-nav-heading">
           <span>MENU</span>
-          <button type="button" onClick={closeMenus} aria-label="Close menu">
+
+          <button
+            type="button"
+            onClick={closeMenus}
+            aria-label="Close menu"
+          >
             <X size={21} />
           </button>
         </div>
@@ -286,19 +297,30 @@ export default function Header() {
             className={`mobile-nav-link mobile-nav-trigger ${
               pathname.startsWith('/products') ? 'active' : ''
             }`}
-            onClick={() => setProductsOpen(!productsOpen)}
+            onClick={() => {
+              setProductsOpen(!productsOpen)
+              setInsightsOpen(false)
+            }}
             aria-expanded={productsOpen}
           >
-            Products
+            Systems
             <ChevronDown
               size={17}
               className={productsOpen ? 'chevron-open' : ''}
             />
           </button>
 
-          <div className={`mobile-submenu ${productsOpen ? 'is-expanded' : ''}`}>
+          <div
+            className={`mobile-submenu ${
+              productsOpen ? 'is-expanded' : ''
+            }`}
+          >
             {productLinks.map((item) => (
-              <Link key={item.label} href={item.href} onClick={closeMenus}>
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={closeMenus}
+              >
                 {item.label}
               </Link>
             ))}
@@ -311,7 +333,10 @@ export default function Header() {
             className={`mobile-nav-link mobile-nav-trigger ${
               pathname.startsWith('/insights') ? 'active' : ''
             }`}
-            onClick={() => setInsightsOpen(!insightsOpen)}
+            onClick={() => {
+              setInsightsOpen(!insightsOpen)
+              setProductsOpen(false)
+            }}
             aria-expanded={insightsOpen}
           >
             Insights
@@ -321,9 +346,17 @@ export default function Header() {
             />
           </button>
 
-          <div className={`mobile-submenu ${insightsOpen ? 'is-expanded' : ''}`}>
+          <div
+            className={`mobile-submenu ${
+              insightsOpen ? 'is-expanded' : ''
+            }`}
+          >
             {insightLinks.map((item) => (
-              <Link key={item.label} href={item.href} onClick={closeMenus}>
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={closeMenus}
+              >
                 {item.label}
               </Link>
             ))}
@@ -333,7 +366,9 @@ export default function Header() {
         <Link
           href="/about"
           onClick={closeMenus}
-          className={`mobile-nav-link ${isActive('/about') ? 'active' : ''}`}
+          className={`mobile-nav-link ${
+            isActive('/about') ? 'active' : ''
+          }`}
         >
           About
         </Link>
@@ -341,13 +376,19 @@ export default function Header() {
         <Link
           href="/contact"
           onClick={closeMenus}
-          className={`mobile-nav-link ${isActive('/contact') ? 'active' : ''}`}
+          className={`mobile-nav-link ${
+            isActive('/contact') ? 'active' : ''
+          }`}
         >
           Contact
         </Link>
 
-        <Link href="/contact" onClick={closeMenus} className="mobile-nav-cta">
-          Start a Project <ArrowRight size={16} />
+        <Link
+          href="/contact"
+          onClick={closeMenus}
+          className="mobile-nav-cta"
+        >
+          Start Your Project Today <ArrowRight size={16} />
         </Link>
       </nav>
     </header>
