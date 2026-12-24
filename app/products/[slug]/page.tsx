@@ -3,20 +3,19 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
-  CheckCircle2,
   ChevronRight,
-  MessageSquareText,
-  Settings2,
+  Users,
+  Paintbrush,
+  Download,
+  Building2,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react'
 import RegionalPrice from '@/components/products/RegionalPrice'
 
-type Feature = [string, string]
+type Preview = [title: string, description: string, image: string]
 
 type Product = {
   name: string
@@ -24,247 +23,539 @@ type Product = {
   category: string
   tagline: string
   description: string
+  image: string
   overview: string
   idealFor: string
   note: string
   seats: number
   themes: number
-  attachments: boolean
-  features: Feature[]
-  previews: Feature[]
+  features: Preview[]
+  previews: Preview[]
+  includes: string[]
 }
 
 const products: Record<string, Product> = {
-  companycore: {
-    name: 'CompanyCore',
-    price: 1299,
-    category: 'Integrated Business Management',
-    tagline: 'One business. One connected workspace.',
-    description:
-      'Bring inventory, procurement, bookings, staff, customer relationships and financial operations together in one connected business system.',
-    overview:
-      'CompanyCore is one integrated application, not a bundle of separate apps. A single login, company profile and permission system connect six specialist workspaces. Confirmed cross-department transfers connect business records while protecting confidential information.',
-    idealFor:
-      'Growing businesses that need several departments to work within one managed company environment.',
-    seats: 30,
-    themes: 8,
-    attachments: true,
-    features: [
-      ['Inventory & assets', 'Manage stock movements, equipment custody, maintenance and inventory controls.'],
-      ['Procurement', 'Organize supplier quotations, approvals, purchase orders and delivery receipts.'],
-      ['Bookings & services', 'Coordinate customers, bookings, service teams, job costs and delivery.'],
-      ['Staff & payroll', 'Organize employee records, attendance, leave, payroll preparation and payslips.'],
-      ['Customer relationships', 'Manage prospects, sales opportunities, human-led support and feedback.'],
-      ['Billing & finance', 'Prepare billing documents, record payments, manage supplier bills, expenses and renewals.'],
+  "companycore": {
+    "name": "CompanyCore",
+    "price": 1299,
+    "category": "Integrated Business Management",
+    "tagline": "One business. One connected workspace.",
+    "description": "Bring inventory, procurement, bookings, staff, customer relationships and financial operations together in one connected business system.",
+    "overview": "CompanyCore is one integrated application, not a bundle of six separate apps. A single login, company profile and permission system connect specialist workspaces. Confirmed cross-department handoffs link records and preserve their original source, helping teams work together without automatically exposing confidential information.",
+    "idealFor": "Growing businesses that need several departments to work within one managed company environment.",
+    "note": "Explicit, permission-controlled transfers connect the departments rather than automatically mirroring every record. CompanyCore is not a statutory payroll or accounting platform, a payment processor or a fully offline application.",
+    "seats": 30,
+    "themes": 8,
+    "features": [
+      [
+        "Inventory & assets",
+        "Manage stock movements, equipment custody, maintenance and inventory controls.",
+        "/images/products/companycore/feature-01.png"
+      ],
+      [
+        "Procurement",
+        "Organize supplier quotations, approval requests, purchase orders and delivery receipts.",
+        "/images/products/companycore/feature-02.png"
+      ],
+      [
+        "Bookings & services",
+        "Coordinate customers, bookings, service teams, job costs and confirmed delivery.",
+        "/images/products/companycore/feature-03.png"
+      ],
+      [
+        "Staff & payroll",
+        "Organize employee records, attendance, leave, payroll preparation and payslips.",
+        "/images/products/companycore/feature-04.png"
+      ],
+      [
+        "Customer relationships",
+        "Manage prospects, sales opportunities, human-led support and feedback.",
+        "/images/products/companycore/feature-05.png"
+      ],
+      [
+        "Billing & finance",
+        "Prepare billing documents, record payments, manage supplier bills, expenses and renewals.",
+        "/images/products/companycore/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Connected workflows', 'Confirmed, permission-controlled transfers connect departmental records.'],
-      ['Department permissions', 'Assign different department access to authorized users.'],
-      ['Asset manager workspace', 'See the tools relevant to inventory and assets.'],
-      ['Sidebar personalization', 'Choose from eight visibly distinct sidebar palettes.'],
+    "previews": [
+      [
+        "Connected workflows",
+        "Confirmed, permission-controlled transfers connect source and destination records.",
+        "/images/products/companycore/preview-01.png"
+      ],
+      [
+        "Department permissions",
+        "Give one user different access across authorized departments.",
+        "/images/products/companycore/preview-02.png"
+      ],
+      [
+        "Asset manager workspace",
+        "See the tools relevant to inventory and assets.",
+        "/images/products/companycore/preview-03.png"
+      ],
+      [
+        "Sidebar personalization",
+        "Eight visibly distinct sidebar palettes.",
+        "/images/products/companycore/preview-04.png"
+      ]
     ],
-    note:
-      'CompanyCore connects departments through explicit, permission-controlled transfers rather than automatically mirroring every record. It is not a statutory payroll or accounting platform, a payment processor or a fully offline application.',
+    "image": "/images/products/companycore/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "30 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 8 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "5 GB configured private attachment allowance",
+      "Setup guidance and product documentation"
+    ]
   },
-
-  assetnexus: {
-    name: 'AssetNexus',
-    price: 449,
-    category: 'Inventory & Asset Management',
-    tagline: 'Know what you own. Control what you use.',
-    description:
-      'Manage stock, equipment, purchasing, maintenance and resource costs from one organized workspace.',
-    overview:
-      'AssetNexus connects multi-location inventory with physical asset custody and maintenance. Monitor available stock, incoming purchases and equipment costs, and document maintenance parts and asset custodians.',
-    idealFor:
-      'Distributors, warehouses, facilities teams, contractors and product businesses managing valuable physical resources.',
-    seats: 10,
-    themes: 6,
-    attachments: true,
-    features: [
-      ['Inventory catalogue', 'Organize item records, SKU information and standard costs.'],
-      ['Stock control', 'Monitor stock balances across locations and record incoming, outgoing and transfer movements.'],
-      ['Asset register', 'Track individual assets, custodians, acquisition costs and printable QR profiles.'],
-      ['Maintenance & spare parts', 'Manage recurring maintenance and linked spare parts that reduce stock when issued.'],
-      ['Purchasing & replenishment', 'Prepare purchase orders, receive stock and review replenishment requirements.'],
-      ['Count approvals', 'Submit stock counts and review independent approvals with stale-balance safeguards.'],
+  "assetnexus": {
+    "name": "AssetNexus",
+    "price": 449,
+    "category": "Inventory & Asset Management",
+    "tagline": "Know what you own. Control what you use.",
+    "description": "Manage stock, equipment, purchasing, maintenance and resource costs from one organized workspace.",
+    "overview": "AssetNexus links multi-location stock control with physical asset custody and maintenance. Monitor available stock, incoming purchases and equipment costs, and document maintenance parts and custodians without relying on disconnected spreadsheets.",
+    "idealFor": "Distributors, warehouses, facilities teams, contractors, service operations and product businesses managing valuable physical resources.",
+    "note": "AssetNexus uses whole-unit stock quantities, standard-cost valuation and one company currency. It is not a full accounting or statutory inspection system; printed QR labels require a compatible scanning workflow.",
+    "seats": 10,
+    "themes": 6,
+    "features": [
+      [
+        "Inventory catalogue",
+        "Organize item records, SKU information and standard costs.",
+        "/images/products/assetnexus/feature-01.png"
+      ],
+      [
+        "Stock control",
+        "Monitor stock balances across locations and record incoming, outgoing and transfer movements.",
+        "/images/products/assetnexus/feature-02.png"
+      ],
+      [
+        "Asset register",
+        "Track individual assets, custodians, acquisition and printable QR profiles.",
+        "/images/products/assetnexus/feature-03.png"
+      ],
+      [
+        "Maintenance & spare parts",
+        "Manage recurring service and linked spare parts that reduce stock when issued.",
+        "/images/products/assetnexus/feature-04.png"
+      ],
+      [
+        "Purchasing & replenishment",
+        "Prepare multi-line purchase orders, receive stock and review inbound-aware reorder planning.",
+        "/images/products/assetnexus/feature-05.png"
+      ],
+      [
+        "Count approvals",
+        "Submit stock counts and review independent approvals with stale-balance safeguards.",
+        "/images/products/assetnexus/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Asset manager dashboard', 'Role-focused visibility into physical resources.'],
-      ['Analyst dashboard', 'Read-only reporting and operational visibility.'],
-      ['Evergreen sidebar', 'Personalize the workspace with a distinct sidebar palette.'],
-      ['Mulberry sidebar', 'Choose a different palette whenever needed.'],
+    "previews": [
+      [
+        "Asset manager dashboard",
+        "Role-focused visibility into physical resources.",
+        "/images/products/assetnexus/preview-01.png"
+      ],
+      [
+        "Analyst dashboard",
+        "Read-only reporting and operational visibility.",
+        "/images/products/assetnexus/preview-02.png"
+      ],
+      [
+        "Evergreen sidebar",
+        "Personalize the workspace with a distinct sidebar palette.",
+        "/images/products/assetnexus/preview-03.png"
+      ],
+      [
+        "Mulberry sidebar",
+        "Choose a different palette whenever needed.",
+        "/images/products/assetnexus/preview-04.png"
+      ]
     ],
-    note:
-      'AssetNexus uses whole-unit stock quantities, standard-cost valuation and one company currency. It is not a full accounting or statutory inspection system. Printed QR labels require a compatible scanning workflow.',
+    "image": "/images/products/assetnexus/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "10 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 6 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "5 GB configured private attachment allowance",
+      "Setup guidance and product documentation"
+    ]
   },
-
-  procurepro: {
-    name: 'ProcurePro',
-    price: 349,
-    category: 'Procurement & Supplier Management',
-    tagline: 'Buy smarter. Deliver with confidence.',
-    description:
-      'Control buying decisions, supplier quotations, approvals, purchase orders and deliveries.',
-    overview:
-      'ProcurePro brings the purchasing journey together, from requests and independent approvals to supplier quotations, documented orders and receiving. See approved budgets, commitments and purchasing progress in one workspace.',
-    idealFor:
-      'Businesses, operations teams, facilities managers and procurement teams regularly purchasing goods, materials and services.',
-    seats: 10,
-    themes: 8,
-    attachments: true,
-    features: [
-      ['Purchase requests', 'Record requirements, estimated costs, priorities and required delivery dates.'],
-      ['Supplier directory', 'Maintain supplier details and purchasing context.'],
-      ['Quote comparison', 'Compare eligible quotations at equivalent quantities, including costs and delivery lead times.'],
-      ['Approval controls', 'Separate request preparation and authorized review with approval history.'],
-      ['Purchase orders', 'Prepare authorized printable orders and track commitments.'],
-      ['Delivery receipts', 'Track partial and final deliveries and preserve correction history.'],
+  "procurepro": {
+    "name": "ProcurePro",
+    "price": 349,
+    "category": "Procurement & Supplier Management",
+    "tagline": "Buy smarter. Deliver with confidence.",
+    "description": "Control buying decisions, supplier quotations, approvals, purchase orders and deliveries.",
+    "overview": "ProcurePro brings the purchasing journey together, from requests and independently reviewed approvals to supplier quotations, documented orders and receiving. See approved budgets, commitments and purchasing progress without scattered spreadsheets.",
+    "idealFor": "Small and growing companies, operations teams, facilities managers and procurement teams buying goods, materials and services.",
+    "note": "ProcurePro manages purchasing operations and receiving records. The standalone product does not automatically synchronize inventory, initiate supplier payments or calculate statutory taxes.",
+    "seats": 10,
+    "themes": 8,
+    "features": [
+      [
+        "Purchase requests",
+        "Record requirements, estimated costs, priority and required delivery dates.",
+        "/images/products/procurepro/feature-01.png"
+      ],
+      [
+        "Supplier directory",
+        "Maintain supplier details and purchasing context.",
+        "/images/products/procurepro/feature-02.png"
+      ],
+      [
+        "Quote comparison",
+        "Compare eligible quotations at equivalent quantities, including all-in costs and delivery lead times.",
+        "/images/products/procurepro/feature-03.png"
+      ],
+      [
+        "Approval controls",
+        "Separate request preparation and authorized review with approval history.",
+        "/images/products/procurepro/feature-04.png"
+      ],
+      [
+        "Purchase orders",
+        "Prepare authorized printable orders and track commitments.",
+        "/images/products/procurepro/feature-05.png"
+      ],
+      [
+        "Delivery receipts",
+        "Track partial and final deliveries and preserve correction history.",
+        "/images/products/procurepro/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Procurement manager', 'Manage approved purchasing workflows and orders.'],
-      ['Department requester', 'Create and track permitted requests.'],
-      ['Evergreen sidebar', 'Select a clearly different sidebar palette.'],
-      ['Warm ivory sidebar', 'Use a light palette for a different environment.'],
+    "previews": [
+      [
+        "Procurement manager",
+        "Manage approved purchasing workflows and orders.",
+        "/images/products/procurepro/preview-01.png"
+      ],
+      [
+        "Department requester",
+        "Create and track permitted requests.",
+        "/images/products/procurepro/preview-02.png"
+      ],
+      [
+        "Evergreen sidebar",
+        "Select a clearly different sidebar palette.",
+        "/images/products/procurepro/preview-03.png"
+      ],
+      [
+        "Warm ivory sidebar",
+        "Use a light palette for a different environment.",
+        "/images/products/procurepro/preview-04.png"
+      ]
     ],
-    note:
-      'ProcurePro manages purchasing operations and receiving records. The standalone product does not automatically synchronize inventory, initiate supplier payments or calculate statutory taxes.',
+    "image": "/images/products/procurepro/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "10 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 8 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "5 GB configured private attachment allowance",
+      "Setup guidance and product documentation"
+    ]
   },
-
-  scheduleone: {
-    name: 'ScheduleOne',
-    price: 399,
-    category: 'Booking & Service Management',
-    tagline: 'Every booking. Every customer. One organized workspace.',
-    description:
-      'Organize customer records, bookings, service teams, delivery costs and job profitability.',
-    overview:
-      'ScheduleOne is designed for businesses delivering scheduled services and day-based appointments. Maintain customer history, assign technicians, monitor bookings, record delivery costs and confirm completed work before reviewing gross job profitability.',
-    idealFor:
-      'Maintenance, installation, field service, repair, cleaning, facilities and professional service teams.',
-    seats: 10,
-    themes: 8,
-    attachments: true,
-    features: [
-      ['Booking calendar', 'Schedule work, view appointments and identify booking conflicts.'],
-      ['Customer records', 'Organize customer contact data and recent job history.'],
-      ['Service catalogue', 'Manage service rates, expected duration and estimated direct costs.'],
-      ['Service team & jobs', 'Assign staff, manage job progression and review delivery history.'],
-      ['Labour & cost tracking', 'Record actual labour, materials and other direct costs.'],
-      ['Job profitability', 'Confirm completed work and review resulting gross job profit.'],
+  "scheduleone": {
+    "name": "ScheduleOne",
+    "price": 399,
+    "category": "Booking & Service Management",
+    "tagline": "Every booking. Every customer. One organized workspace.",
+    "description": "Organize customer records, bookings, service teams, delivery costs and job profitability.",
+    "overview": "ScheduleOne is designed for businesses delivering scheduled services and day-based appointments. Maintain a customer history, assign technicians, monitor the booking calendar, record delivery costs and confirm completed work before reviewing gross job profitability.",
+    "idealFor": "Maintenance, installation, field service, repair, cleaning, facilities and professional service teams coordinating appointments and jobs.",
+    "note": "Bookings are entered by authorized staff, not through a public customer booking portal. Gross job profit is based on recorded direct costs; it is not net profit, payroll or statutory accounting. No automatic reminders or GPS tracking are included.",
+    "seats": 10,
+    "themes": 8,
+    "features": [
+      [
+        "Booking calendar",
+        "Schedule work, see day-based appointments and identify booking conflicts.",
+        "/images/products/scheduleone/feature-01.png"
+      ],
+      [
+        "Customer records",
+        "Organize customer contact data and recent job history.",
+        "/images/products/scheduleone/feature-02.png"
+      ],
+      [
+        "Service catalogue",
+        "Manage service rates, expected time and estimated direct costs.",
+        "/images/products/scheduleone/feature-03.png"
+      ],
+      [
+        "Service team & jobs",
+        "Assign service staff, manage job progression and review delivery history.",
+        "/images/products/scheduleone/feature-04.png"
+      ],
+      [
+        "Labour & cost tracking",
+        "Record actual labour, materials and other direct costs under authorized roles.",
+        "/images/products/scheduleone/feature-05.png"
+      ],
+      [
+        "Job profitability",
+        "Confirm completed work and review the resulting gross job profit.",
+        "/images/products/scheduleone/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Service manager dashboard', 'Review scheduling and delivery operations.'],
-      ['Service technician workspace', 'View assigned jobs and record permitted time entries.'],
-      ['Midnight blue sidebar', 'Change the visual environment from settings.'],
-      ['Warm ivory sidebar', 'Select a distinct light sidebar.'],
+    "previews": [
+      [
+        "Service manager dashboard",
+        "Review scheduling and delivery operations.",
+        "/images/products/scheduleone/preview-01.png"
+      ],
+      [
+        "Service technician workspace",
+        "View assigned jobs and record permitted time entries.",
+        "/images/products/scheduleone/preview-02.png"
+      ],
+      [
+        "Midnight blue sidebar",
+        "Change the visual environment from settings.",
+        "/images/products/scheduleone/preview-03.png"
+      ],
+      [
+        "Warm ivory sidebar",
+        "Select a distinct light sidebar.",
+        "/images/products/scheduleone/preview-04.png"
+      ]
     ],
-    note:
-      'Bookings are entered by authorized staff, not through a public customer booking portal. Gross job profit is based on recorded direct costs and is not net profit. Automatic reminders, GPS tracking and payroll are not included.',
+    "image": "/images/products/scheduleone/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "10 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 8 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "5 GB configured private attachment allowance",
+      "Setup guidance and product documentation"
+    ]
   },
-
-  staffco: {
-    name: 'StaffCo.',
-    price: 349,
-    category: 'Staff & Payroll Operations',
-    tagline: 'People in focus. Payroll in control.',
-    description:
-      'Manage employee records, attendance, leave, compensation, payroll preparation and payslips.',
-    overview:
-      'StaffCo. brings personnel administration and payroll recordkeeping together. Prepare periodic pay records using verified inputs, calculate gross pay, deductions and net pay, separate review from preparation and maintain a clear history of externally completed payments.',
-    idealFor:
-      'Businesses, HR administrators, business owners and payroll managers requiring structured employee and payroll records.',
-    seats: 10,
-    themes: 8,
-    attachments: false,
-    features: [
-      ['Employee register', 'Maintain staff records, departments, status and authorized compensation details.'],
-      ['Attendance', 'Record daily working, absent and off-day information and authorized corrections.'],
-      ['Leave management', 'Record employee leave requests and owner approval or rejection.'],
-      ['Payroll preparation', 'Prepare periodic payroll using verified allowances, bonuses, deductions and net pay calculations.'],
-      ['Independent payroll review', 'Separate preparation from approval and protect reviewed records.'],
-      ['Payslips & payment records', 'Release approved individual payslips and record payments completed externally.'],
+  "staffco": {
+    "name": "StaffCo.",
+    "price": 349,
+    "category": "Staff & Payroll Operations",
+    "tagline": "People in focus. Payroll in control.",
+    "description": "Manage employee records, attendance, leave, compensation, payroll preparation and payslips.",
+    "overview": "StaffCo. brings personnel administration and payroll recordkeeping together. Prepare periodic pay records using verified inputs, calculate gross pay, deductions and net pay, separate review from preparation and keep a clear history of externally completed payroll payments.",
+    "idealFor": "Small and growing businesses, HR administrators, business owners and payroll managers requiring structured employee and payroll records.",
+    "note": "StaffCo. is not a statutory payroll tax engine, bank payment initiator or tax-filing system. Withholding, contributions and local obligations must be verified independently. Attendance does not automatically adjust pay. Employees can be represented as records without login accounts.",
+    "seats": 10,
+    "themes": 8,
+    "features": [
+      [
+        "Employee register",
+        "Maintain staff records, departments, status and authorized compensation details.",
+        "/images/products/staffco/feature-01.png"
+      ],
+      [
+        "Attendance",
+        "Record daily working, absent and off-day information and authorized corrections.",
+        "/images/products/staffco/feature-02.png"
+      ],
+      [
+        "Leave management",
+        "Record leave requests and owner approval or rejection.",
+        "/images/products/staffco/feature-03.png"
+      ],
+      [
+        "Payroll preparation",
+        "Prepare periodic payroll with verified allowances, bonuses, deductions and net pay calculations.",
+        "/images/products/staffco/feature-04.png"
+      ],
+      [
+        "Independent payroll review",
+        "Separate preparation and approval, with locked reviewed records and corrections through controlled drafts.",
+        "/images/products/staffco/feature-05.png"
+      ],
+      [
+        "Payslips & payment records",
+        "Release approved individual payslips and record payments completed externally.",
+        "/images/products/staffco/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Payroll manager dashboard', 'Manage payroll preparation and authorized compensation information.'],
-      ['HR administrator dashboard', 'Access personnel workflows without restricted payroll amounts.'],
-      ['Sidebar personalization', 'Choose from eight visually distinct sidebar palettes.'],
+    "previews": [
+      [
+        "Payroll manager dashboard",
+        "Manage payroll preparation and authorized compensation information.",
+        "/images/products/staffco/preview-01.png"
+      ],
+      [
+        "HR administrator dashboard",
+        "Access personnel workflows without restricted payroll amounts.",
+        "/images/products/staffco/preview-02.png"
+      ],
+      [
+        "Sidebar personalization",
+        "Choose from eight visually distinct palettes.",
+        "/images/products/staffco/preview-03.png"
+      ]
     ],
-    note:
-      'StaffCo. is not a statutory payroll tax engine, bank payment initiator or tax-filing system. Withholding, contributions and local obligations must be verified independently. Attendance does not automatically adjust pay. Employee records do not require individual login accounts.',
+    "image": "/images/products/staffco/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "10 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 8 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "Setup guidance and product documentation"
+    ]
   },
-
-  clientcore: {
-    name: 'ClientCore',
-    price: 399,
-    category: 'Client Relationships & Customer Experience',
-    tagline: 'Every relationship. Room to grow.',
-    description:
-      'Manage customers, sales opportunities, human-led support, follow-ups and customer feedback.',
-    overview:
-      'ClientCore brings prospect and customer profiles, sales opportunities, human-led support cases and feedback into a structured workspace. Rule-based customer health signals help teams identify relationships requiring attention.',
-    idealFor:
-      'Service businesses, agencies, professional firms, account managers and customer support teams.',
-    seats: 10,
-    themes: 8,
-    attachments: false,
-    features: [
-      ['Client & prospect directory', 'Store customer records, contact details and relationship history.'],
-      ['Sales pipeline', 'Track sales stages, recorded values, probabilities and follow-up activities.'],
-      ['Human-led support desk', 'Assign service cases, set priorities and deadlines, and track resolutions.'],
-      ['Relationship health', 'Use red, orange and green rule-based indicators to identify relationships needing attention.'],
-      ['Customer feedback', 'Record complaints, compliments, suggestions, ratings and staff-entered commercial signals.'],
-      ['Interaction history & reporting', 'Maintain an accountable conversation record and export supported reports.'],
+  "clientcore": {
+    "name": "ClientCore",
+    "price": 399,
+    "category": "Client Relationships & Customer Experience",
+    "tagline": "Every relationship. Room to grow.",
+    "description": "Manage customers, sales opportunities, human-led support, follow-ups and customer feedback.",
+    "overview": "ClientCore brings prospect and customer profiles, sales opportunities, human-led service cases and relationship feedback into a structured customer workspace. Rule-based health signals help teams identify records that require attention, while authorized users can record commercial opportunities and retention risks.",
+    "idealFor": "Service businesses, agencies, professional firms, account managers and teams seeking organized sales follow-up and human-led customer support.",
+    "note": "Health signals follow transparent rules based on recorded information; commercial estimates are entered by authorized staff, not predicted by AI. No chatbot, automated emailing, telephony or live customer messaging is included.",
+    "seats": 10,
+    "themes": 8,
+    "features": [
+      [
+        "Client & prospect directory",
+        "Store customer records, contact details and linked relationship history.",
+        "/images/products/clientcore/feature-01.png"
+      ],
+      [
+        "Sales pipeline",
+        "Track sales stages, recorded values, probabilities and follow-up activities.",
+        "/images/products/clientcore/feature-02.png"
+      ],
+      [
+        "Human-led support desk",
+        "Assign service cases, set priorities and deadlines, and track resolutions.",
+        "/images/products/clientcore/feature-03.png"
+      ],
+      [
+        "Relationship health",
+        "Use red, orange and green rule-based indicators to identify relationships needing attention.",
+        "/images/products/clientcore/feature-04.png"
+      ],
+      [
+        "Customer feedback",
+        "Record complaints, compliments, suggestions, ratings and staff-entered commercial signals.",
+        "/images/products/clientcore/feature-05.png"
+      ],
+      [
+        "Interaction history & reporting",
+        "Maintain an accountable conversation record and export supported reports.",
+        "/images/products/clientcore/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Relationship manager', 'Review customer relationships, sales and commercial signals.'],
-      ['Support specialist', 'Manage authorized human-led customer service cases.'],
-      ['Sidebar personalization', 'Choose from eight distinct sidebar palettes.'],
+    "previews": [
+      [
+        "Relationship manager",
+        "Review customer relationships, sales and commercial signals.",
+        "/images/products/clientcore/preview-01.png"
+      ],
+      [
+        "Support specialist",
+        "Manage authorized human-led service cases.",
+        "/images/products/clientcore/preview-02.png"
+      ],
+      [
+        "Sidebar personalization",
+        "Eight distinct sidebar palettes.",
+        "/images/products/clientcore/preview-03.png"
+      ]
     ],
-    note:
-      'Health signals follow transparent rules based on recorded information. Commercial estimates are entered by authorized staff, not predicted by AI. No chatbot, automated email, telephony or live customer messaging is included.',
+    "image": "/images/products/clientcore/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "10 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 8 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "Setup guidance and product documentation"
+    ]
   },
-
-  billsledger: {
-    name: 'BillsLedger',
-    price: 249,
-    category: 'Billing & Financial Operations',
-    tagline: 'Plan commitments. Record costs. Stay in control.',
-    description:
-      'Prepare quotes and invoices, track payments and expenses, and manage supplier commitments and renewals.',
-    overview:
-      'BillsLedger gives businesses a clear operational record of customer billing, supplier obligations, recorded payments, expenses and upcoming commitments. Create branded documents, review outstanding balances and maintain a traceable renewal history.',
-    idealFor:
-      'Small businesses, service providers, finance administrators and business owners who need practical billing and financial records.',
-    seats: 10,
-    themes: 8,
-    attachments: true,
-    features: [
-      ['Quotes & estimates', 'Prepare professional line-item quotations and convert accepted quotes to invoice drafts.'],
-      ['Invoice management', 'Issue branded invoices, track balances and print or save documents as PDF.'],
-      ['Payment tracking', 'Record full and partial payments, overdue amounts and correction history.'],
-      ['Supplier bills', 'Organize supplier obligations, dates and recorded payments.'],
-      ['Expense management', 'Categorize operating spending and maintain private supporting records.'],
-      ['Agreements & renewals', 'Track commitments, renewals and occurrences, and generate linked draft supplier bills.'],
+  "billsledger": {
+    "name": "BillsLedger",
+    "price": 249,
+    "category": "Billing & Financial Operations",
+    "tagline": "Plan commitments. Record costs. Stay in control.",
+    "description": "Prepare quotes and invoices, track payments and expenses, and manage supplier commitments and renewals.",
+    "overview": "BillsLedger gives businesses a clear operational record of customer billing, supplier obligations, recorded payments, expenses and upcoming commitments. Create branded documents, review outstanding balances and track renewals with draft billing occurrences and clear history.",
+    "idealFor": "Small businesses, service providers, finance administrators and business owners who need practical billing, expense and supplier-commitment records.",
+    "note": "BillsLedger is a billing and financial operations workspace, not a statutory accounting system, bank feed, credit or loan provider, or payment processor. Payments are recorded after completion elsewhere; linked recurring supplier bills are generated as drafts.",
+    "seats": 10,
+    "themes": 8,
+    "features": [
+      [
+        "Quotes & estimates",
+        "Prepare professional line-item quotations and convert accepted quotes to invoice drafts.",
+        "/images/products/billsledger/feature-01.png"
+      ],
+      [
+        "Invoice management",
+        "Issue branded invoices, track balances and print or save documents as PDF.",
+        "/images/products/billsledger/feature-02.png"
+      ],
+      [
+        "Payment tracking",
+        "Record full and partial payments, overdue amounts and correction history.",
+        "/images/products/billsledger/feature-03.png"
+      ],
+      [
+        "Supplier bills",
+        "Organize supplier obligations, dates and recorded payments.",
+        "/images/products/billsledger/feature-04.png"
+      ],
+      [
+        "Expense management",
+        "Categorize operating spending and maintain private supporting records.",
+        "/images/products/billsledger/feature-05.png"
+      ],
+      [
+        "Agreements & renewals",
+        "Track commitments and renewals, review occurrences and explicitly generate linked draft supplier bills.",
+        "/images/products/billsledger/feature-06.png"
+      ]
     ],
-    previews: [
-      ['Finance manager dashboard', 'Review financial operations and upcoming commitments.'],
-      ['Financial reviewer dashboard', 'Read authorized financial records and reports.'],
-      ['Sidebar personalization', 'Choose from eight saved sidebar palettes.'],
+    "previews": [
+      [
+        "Finance manager dashboard",
+        "Review financial operations and upcoming commitments.",
+        "/images/products/billsledger/preview-01.png"
+      ],
+      [
+        "Financial reviewer dashboard",
+        "Read authorized financial records and reports.",
+        "/images/products/billsledger/preview-02.png"
+      ],
+      [
+        "Sidebar personalization",
+        "Eight saved palettes to suit the company environment.",
+        "/images/products/billsledger/preview-03.png"
+      ]
     ],
-    note:
-      'BillsLedger is a billing and financial operations workspace, not a statutory accounting system, bank feed, credit provider or payment processor. Payments are recorded after completion elsewhere; recurring supplier bills are generated as drafts.',
-  },
+    "image": "/images/products/billsledger/homepage-hero.png",
+    "includes": [
+      "One-business software licence and access to the deployed workspace",
+      "10 authorized user accounts by default (operator-configurable)",
+      "Self-service branding, regional preferences and 8 sidebar palettes",
+      "Role-specific access and supported data export options",
+      "500 MB configured structured database threshold",
+      "5 GB configured private attachment allowance",
+      "Setup guidance and product documentation"
+    ]
+  }
 }
 
 function getProduct(slug: string) {
   return Object.prototype.hasOwnProperty.call(products, slug)
     ? products[slug]
     : undefined
-}
-
-function imagePath(slug: string, kind: 'feature' | 'preview', index: number) {
-  return `/images/products/${slug}/${kind}-${String(index + 1).padStart(2, '0')}.png`
 }
 
 export function generateStaticParams() {
@@ -287,8 +578,39 @@ export async function generateMetadata({
     openGraph: {
       title: `${product.name} | STACKPRISMA`,
       description: product.description,
+      images: [product.image],
     },
   }
+}
+
+function ScreenshotCard({ product, preview }: { product: Product; preview: Preview }) {
+  const [title, description, image] = preview
+
+  return (
+    <article className="sp-detail-screen-card">
+      <a
+        className="sp-detail-screen-link"
+        href={image}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`View full screenshot: ${product.name} — ${title} (opens in a new tab)`}
+      >
+        <div className="sp-detail-screen-media">
+          <Image
+            src={image}
+            alt={`${product.name} — ${title}`}
+            fill
+            unoptimized
+            sizes="(max-width: 620px) 90vw, (max-width: 1000px) 45vw, 30vw"
+          />
+        </div>
+        <div className="sp-detail-screen-body">
+          <h3>{title}<ArrowUpRight size={16} aria-hidden="true" /></h3>
+          <p>{description}</p>
+        </div>
+      </a>
+    </article>
+  )
 }
 
 export default async function ProductDetailPage({
@@ -301,360 +623,175 @@ export default async function ProductDetailPage({
 
   if (!product) notFound()
 
-  const heroImage = `/images/products/${slug}/homepage-hero.png`
-
-  const includes = [
-    'One-business software licence and access to the deployed workspace',
-    `${product.seats} authorized user accounts by default (operator-configurable)`,
-    `Self-service branding, regional preferences and ${product.themes} sidebar palettes`,
-    'Role-specific access and supported data export options',
-    '500 MB configured structured database threshold',
-    ...(product.attachments
-      ? ['5 GB configured private attachment allowance']
-      : []),
-    'Setup guidance and product documentation',
-  ]
-
   return (
-    <main className="product-detail-page">
+    <main className="sp-sales-page sp-sales-detail">
+      <section className="sp-sales-hero sp-detail-hero">
+        <div className="sp-sales-container">
+          <nav className="sp-sales-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><ChevronRight size={14} aria-hidden="true" />
+            <Link href="/products">Business systems</Link><ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">{product.name}</span>
+          </nav>
+          <div className="sp-sales-hero-grid sp-detail-hero-grid">
+            <div className="sp-sales-hero-copy">
+              <p className="sp-sales-kicker">{product.category}</p>
+              <h1>{product.name}</h1>
+              <p className="sp-detail-tagline">{product.tagline}</p>
+              <p className="sp-sales-hero-desc">{product.description}</p>
 
-      <section className="product-detail-hero">
-        <div
-          className="product-detail-hero-image"
-          style={{ backgroundImage: `url("${heroImage}")` }}
-        />
-        <div className="product-detail-hero-shade" />
+              <div className="sp-detail-price">
+                <div>
+                  <span className="sp-detail-price-label">Planned one-time licence</span>
+                  <div className="sp-detail-regional-price"><RegionalPrice basePrice={product.price} /></div>
+                </div>
+                <div className="sp-detail-price-meta">
+                  <span><Check size={14} aria-hidden="true" /> One business licence</span>
+                  <span><Check size={14} aria-hidden="true" /> {product.seats} accounts by default</span>
+                </div>
+              </div>
 
-        <div className="product-detail-hero-inner">
-          <Link href="/products" className="product-back-link">
-            <ArrowLeft size={15} /> Back to systems
-          </Link>
-
-          <div className="product-detail-heading">
-            <span className="product-detail-eyebrow">
-              STACKPRISMA / BUSINESS SOFTWARE
-            </span>
-
-            <span className="product-detail-category">
-              {product.category}
-            </span>
-
-            <h1>{product.name}</h1>
-
-            <p className="product-detail-tagline">
-              {product.tagline}
-            </p>
-
-            <p className="product-detail-description">
-              {product.description}
-            </p>
-
-            <div className="product-detail-actions">
-              <Link
-                href={`/contact?product=${slug}`}
-                className="button button-blue"
-              >
-                <span>Enquire about availability</span>
-                <ArrowUpRight size={16} />
-              </Link>
-
-              <a href="#features" className="button button-outline">
-                <span>Explore features</span>
-                <ArrowRight size={16} />
-              </a>
+              <div className="sp-sales-actions">
+                <Link href={`/contact?product=${slug}`} className="sp-sales-button sp-sales-button-primary">
+                  Enquire about availability <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+                <a href="#features" className="sp-sales-button sp-sales-button-outline">
+                  Explore features <ArrowRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+              <p className="sp-sales-hero-note">Hosting and optional services are separate. Checkout is not yet open.</p>
             </div>
-          </div>
 
-          <div className="product-detail-price-panel">
-            <span className="product-detail-price-label">
-              PLANNED ONE-TIME LICENCE
-            </span>
-            <RegionalPrice basePrice={product.price} />
-            <p style={{ marginTop: '10px', fontSize: '0.85rem' }}>
-              Hosting and optional services are separate.
-            </p>
+            <a
+              href={product.image}
+              target="_blank"
+              rel="noreferrer"
+              className="sp-sales-hero-preview sp-detail-hero-preview"
+              aria-label={`View the full ${product.name} dashboard screenshot (opens in a new tab)`}
+            >
+              <div className="sp-sales-preview-top">
+                <span><span className="sp-sales-dot" /> {product.name}</span>
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </div>
+              <Image
+                src={product.image}
+                alt={`${product.name} main dashboard with fictional demonstration data`}
+                width={1440}
+                height={slug === 'assetnexus' || slug === 'scheduleone' ? 850 : 900}
+                unoptimized
+                priority
+              />
+              <div className="sp-sales-preview-bottom">
+                <span>Actual software preview · Demo data in USD</span>
+                <span>View full size <ArrowUpRight size={14} aria-hidden="true" /></span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
-      <div className="product-detail-content">
-
-        <div className="product-detail-breadcrumb">
-          <Link href="/">Home</Link>
-          <ChevronRight size={13} />
-          <Link href="/products">Systems</Link>
-          <ChevronRight size={13} />
-          <span>{product.name}</span>
+      <div className="sp-sales-value-strip">
+        <div className="sp-sales-container sp-sales-values">
+          <div className="sp-sales-value"><Building2 size={23} aria-hidden="true" /><div><strong>One business licence</strong><p>One dedicated workspace.</p></div></div>
+          <div className="sp-sales-value"><Users size={23} aria-hidden="true" /><div><strong>{product.seats} authorized accounts</strong><p>Included by default.</p></div></div>
+          <div className="sp-sales-value"><Paintbrush size={23} aria-hidden="true" /><div><strong>{product.themes} sidebar palettes</strong><p>Personalize your workspace.</p></div></div>
+          <div className="sp-sales-value"><Download size={23} aria-hidden="true" /><div><strong>Supported data exports</strong><p>Retain control of your records.</p></div></div>
         </div>
-
-        <figure
-          style={{
-            margin: '0 0 clamp(28px, 5vw, 56px)',
-            overflow: 'hidden',
-            border: '1px solid #e5e4e1',
-            borderRadius: '10px',
-            background: '#eef1f1',
-          }}
-        >
-          <Image
-            src={heroImage}
-            alt={`${product.name} main business dashboard`}
-            width={1440}
-            height={slug === 'assetnexus' || slug === 'scheduleone' ? 850 : 900}
-            unoptimized
-            style={{ display: 'block', width: '100%', height: 'auto' }}
-          />
-          <figcaption
-            style={{
-              padding: '12px 16px',
-              fontSize: '0.85rem',
-              color: '#4c5658',
-            }}
-          >
-            Actual application screenshot · Fictional USD demonstration data
-          </figcaption>
-        </figure>
-
-        <section className="product-overview-section">
-          <div className="product-section-label">THE SYSTEM</div>
-
-          <div className="product-overview-copy">
-            <h2>
-              Designed to make everyday work <em>clearer.</em>
-            </h2>
-
-            <p>{product.overview}</p>
-
-            <div className="product-ideal-for">
-              <Sparkles size={17} />
-              <div>
-                <strong>Who it is for</strong>
-                <p>{product.idealFor}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="product-features-section" id="features">
-          <div className="product-section-heading">
-            <div>
-              <div className="product-section-label">
-                WHAT IT DOES
-              </div>
-              <h2>
-                Practical tools.
-                <br />
-                <em>Clearer workflows.</em>
-              </h2>
-            </div>
-
-            <p>
-              Explore the core capabilities and workflows of {product.name},
-              shown using actual application screenshots.
-            </p>
-          </div>
-
-          <div className="product-feature-grid">
-            {product.features.map(([title, description], index) => (
-              <article className="product-feature-card" key={title}>
-                <div
-                  style={{
-                    position: 'relative',
-                    width: '100%',
-                    aspectRatio: '16 / 10',
-                    overflow: 'hidden',
-                    borderRadius: '8px',
-                    marginBottom: '20px',
-                    background: '#eef1f1',
-                  }}
-                >
-                  <Image
-                    src={imagePath(slug, 'feature', index)}
-                    alt={`${product.name} – ${title}`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                    style={{ objectFit: 'contain' }}
-                  />
-                </div>
-
-                <span className="product-feature-icon">
-                  <CheckCircle2 size={19} strokeWidth={1.6} />
-                </span>
-
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="product-features-section">
-          <div className="product-section-heading">
-            <div>
-              <div className="product-section-label">
-                WORKSPACE CONTROL
-              </div>
-              <h2>
-                Enable the right access.
-                <br />
-                <em>Make it your own.</em>
-              </h2>
-            </div>
-
-            <p>
-              {product.seats} authorized user accounts by default and{' '}
-              {product.themes} sidebar palettes. Configure supported
-              preferences whenever you need.
-            </p>
-          </div>
-
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-              gap: '24px',
-            }}
-          >
-            {product.previews.map(([title, description], index) => (
-              <article className="product-feature-card" key={title}>
-                <div
-                  style={{
-                    position: 'relative',
-                    aspectRatio: '16 / 10',
-                    overflow: 'hidden',
-                    borderRadius: '8px',
-                    background: '#eef1f1',
-                    marginBottom: '18px',
-                  }}
-                >
-                  <Image
-                    src={imagePath(slug, 'preview', index)}
-                    alt={`${product.name} – ${title}`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 760px) 100vw, 50vw"
-                    style={{ objectFit: 'contain' }}
-                  />
-                </div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="product-included-section">
-          <div className="product-included-copy">
-            <div className="product-section-label">THE LICENCE</div>
-
-            <h2>
-              One software licence.
-              <br />
-              <em>Your own workspace.</em>
-            </h2>
-
-            <p>
-              The planned one-time software licence covers the standard
-              business system. Managed hosting, optional customization and
-              additional services are separate. Storage and account figures
-              are configured thresholds, not guaranteed hosting entitlements.
-              Purchases and activation will open after launch preparations
-              are complete.
-            </p>
-          </div>
-
-          <div className="product-included-list">
-            {includes.map((item) => (
-              <div className="product-included-item" key={item}>
-                <Check size={17} />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="product-customisation-section">
-          <div className="product-customisation-icon">
-            <Settings2 size={25} />
-          </div>
-
-          <div className="product-customisation-copy">
-            <span className="product-detail-eyebrow">
-              CONFIGURED AROUND YOUR BUSINESS
-            </span>
-
-            <h2>
-              Your business. Your data.
-              <br />
-              <em>Your control.</em>
-            </h2>
-
-            <p>
-              Manage operations through role-specific workspaces,
-              personalize your company environment and retain control
-              of your records with flexible data export options.
-              Preferences can be revisited whenever needed; choose your
-              operating currency before monetary records are created.
-            </p>
-
-            <div className="product-customisation-points">
-              <span>
-                <Check size={15} /> Company name, logo and sidebar colors
-              </span>
-              <span>
-                <Check size={15} /> Role-based access and regional preferences
-              </span>
-              <span>
-                <Check size={15} /> Supported data exports
-              </span>
-            </div>
-          </div>
-
-          <div className="product-customisation-aside">
-            <ShieldCheck size={21} />
-            <p>{product.note}</p>
-          </div>
-        </section>
-
-        <section className="product-detail-cta">
-          <div>
-            <span className="product-detail-eyebrow">
-              BUSINESS SOFTWARE. WITHOUT THE UNNECESSARY COMPLEXITY.
-            </span>
-
-            <h2>
-              Put a better system
-              <br />
-              <em>to work.</em>
-            </h2>
-
-            <p>
-              Explore {product.name} and its capabilities. Contact us
-              for availability or any requirements beyond the standard licence.
-            </p>
-          </div>
-
-          <Link
-            href={`/contact?product=${slug}`}
-            className="button button-blue"
-          >
-            <MessageSquareText size={16} />
-            <span>Enquire about availability</span>
-            <ArrowRight size={16} />
-          </Link>
-        </section>
-
-        <div className="product-detail-bottom-links">
-          <Link href="/products">
-            <ArrowLeft size={15} /> Explore all systems
-          </Link>
-          <Link href="/contact">
-            Need something built from scratch? <ArrowUpRight size={15} />
-          </Link>
-        </div>
-
       </div>
+
+      <section className="sp-sales-section sp-sales-light sp-detail-overview">
+        <div className="sp-sales-container sp-detail-overview-grid">
+          <div>
+            <p className="sp-sales-kicker">Built for real business operations</p>
+            <h2>A clearer way<br /><em>to work.</em></h2>
+          </div>
+          <div className="sp-detail-overview-copy">
+            <p>{product.overview}</p>
+            <div className="sp-detail-ideal">
+              <span className="sp-detail-ideal-icon"><Users size={20} strokeWidth={1.7} aria-hidden="true" /></span>
+              <div><strong>Best suited for</strong><p>{product.idealFor}</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sp-sales-section sp-sales-light sp-detail-features" id="features">
+        <div className="sp-sales-container">
+          <div className="sp-sales-section-head">
+            <div>
+              <p className="sp-sales-kicker">Core capabilities</p>
+              <h2>See exactly what<br className="sp-sales-desktop-break" /> <em>{product.name} can do.</em></h2>
+              <p>Explore the actual tools and workflows. Select any screenshot to inspect the full interface.</p>
+            </div>
+          </div>
+          <div className="sp-detail-screen-grid">
+            {product.features.map(preview => <ScreenshotCard key={preview[0]} product={product} preview={preview} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="sp-sales-section sp-sales-light sp-detail-workspace" id="workspace">
+        <div className="sp-sales-container">
+          <div className="sp-sales-section-head">
+            <div>
+              <p className="sp-sales-kicker">Your business. Your data. Your control.</p>
+              <h2>Make your workspace <em>your own.</em></h2>
+              <p>Give authorized team members the right access, set your logo and company name, choose a sidebar palette and revisit supported preferences whenever you need.</p>
+            </div>
+          </div>
+          <div className={`sp-detail-screen-grid sp-detail-preview-grid sp-detail-preview-count-${product.previews.length}`}>
+            {product.previews.map(preview => <ScreenshotCard key={preview[0]} product={product} preview={preview} />)}
+          </div>
+          <p className="sp-sales-fineprint">Choose your operating currency before creating monetary records. Export supported information in the formats available in the system.</p>
+        </div>
+      </section>
+
+      <section className="sp-sales-section sp-sales-light sp-detail-licence-section" id="licence">
+        <div className="sp-sales-container">
+          <div className="sp-detail-licence">
+            <div className="sp-detail-licence-copy">
+              <p className="sp-sales-kicker">Know what you are choosing</p>
+              <h2>One software licence.<br /><em>Your own workspace.</em></h2>
+              <p>The planned one-time software licence covers the standard business system. Managed hosting, optional customization and additional services are separate.</p>
+              <div className="sp-detail-price">
+                <div>
+                  <span className="sp-detail-price-label">Planned one-time licence</span>
+                  <div className="sp-detail-regional-price"><RegionalPrice basePrice={product.price} /></div>
+                </div>
+              </div>
+              <Link href={`/contact?product=${slug}`} className="sp-sales-button sp-sales-button-primary">
+                Enquire about {product.name} <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <p className="sp-detail-licence-note">Purchases and activation will open after launch preparations are complete.</p>
+            </div>
+            <div className="sp-detail-licence-items">
+              <h3>Included with your licence</h3>
+              <ul>
+                {product.includes.map(item => <li key={item}><Check size={17} aria-hidden="true" /><span>{item}</span></li>)}
+              </ul>
+              <p>Storage and account figures are configured thresholds, not guaranteed hosting entitlements.</p>
+            </div>
+          </div>
+
+          <aside className="sp-detail-important">
+            <ShieldCheck size={24} strokeWidth={1.7} aria-hidden="true" />
+            <div><h3>Before you choose</h3><p>{product.note}</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section className="sp-sales-section sp-sales-ink sp-detail-final">
+        <div className="sp-sales-container sp-sales-final">
+          <div>
+            <p className="sp-sales-kicker">Build. Organize. Grow.</p>
+            <h2>Give your business a<br /><em>better way to work.</em></h2>
+            <p>Explore our business systems, or discuss a custom software project tailored to your requirements.</p>
+          </div>
+          <div className="sp-sales-final-actions">
+            <Link href="/products" className="sp-sales-button sp-sales-button-primary">Compare all systems <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link href="/contact" className="sp-sales-text-link">Discuss a custom project <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
     </main>
   )
 }
