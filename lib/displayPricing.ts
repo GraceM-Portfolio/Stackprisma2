@@ -3,7 +3,24 @@
 export const countryCurrencies: Record<string, string> = {
   KE: 'KES', UG: 'UGX', TZ: 'TZS', RW: 'RWF',
   NG: 'NGN', GH: 'GHS', ZA: 'ZAR', EG: 'EGP', MA: 'MAD',
-  US: 'USD', CA: 'CAD', GB: 'GBP',
+  US: 'USD', CA: 'CAD', GB: 'GBP',// All STACKPRISMA website prices use USD.
+const usdFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  currencyDisplay: 'code',
+  maximumFractionDigits: 0,
+})
+
+export function formatUsd(basePrice: number): string {
+  return usdFormatter.format(basePrice)
+}
+
+// Compatibility for components that previously requested regional prices.
+// Currency and exchange-rate arguments are intentionally ignored.
+export function formatDisplayPrice(basePrice: number, _currency?: string, _rate?: number) {
+  return { amount: formatUsd(basePrice), isConverted: false }
+}
+
   IE: 'EUR', DE: 'EUR', FR: 'EUR', NL: 'EUR', ES: 'EUR', IT: 'EUR',
   JP: 'JPY', SG: 'SGD', KR: 'KRW', IN: 'INR', HK: 'HKD', MY: 'MYR',
   AU: 'AUD', AE: 'AED', SA: 'SAR', QA: 'QAR',
