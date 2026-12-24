@@ -1864,3 +1864,112 @@ img { display: block; max-width: 100%; }
     display: flex;
   }
 }
+
+/* STACKPRISMA — compact, conversion-oriented product details.
+   Extends the shared homepage/catalogue visual system. */
+.sp-detail-hero {
+  padding: clamp(116px, 10vw, 150px) 0 clamp(46px, 6.5vw, 88px);
+}
+.sp-detail-hero .sp-sales-breadcrumb { margin-bottom: clamp(25px, 3vw, 40px); flex-wrap: wrap; }
+.sp-detail-hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+.sp-detail-hero h1 { font-size: clamp(43px, 5.4vw, 82px); overflow-wrap: anywhere; line-height: 1.03; }
+.sp-sales-page .sp-detail-tagline {
+  margin-top: 18px;
+  color: var(--blue);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.sp-detail-hero .sp-sales-hero-desc { margin-top: 16px; font-size: clamp(15px, 1.3vw, 17px); }
+.sp-detail-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px 25px;
+  padding: 19px 0 0;
+  margin-top: 24px;
+  border-top: 1px solid #39484a;
+}
+.sp-detail-price > div:first-child { min-width: 0; max-width: 100%; }
+.sp-detail-price-label { display: block; color: #b9c7c5; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.sp-detail-regional-price { margin-top: 5px; color: #fff; font-size: clamp(25px, 3vw, 39px); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.sp-detail-regional-price strong { color: #fff; font-size: inherit; font-weight: inherit; line-height: 1.15; }
+.sp-detail-regional-price small { display: block; color: #bfcecd; font-size: 11px; font-weight: 400; line-height: 1.5; letter-spacing: normal; margin-top: 5px; }
+.sp-detail-price-meta { display: grid; gap: 7px; }
+.sp-detail-price-meta > span { display: flex; align-items: center; gap: 8px; color: #d1dbda; font-size: 12px; }
+.sp-detail-price-meta svg { flex-shrink: 0; color: var(--blue); }
+.sp-detail-hero .sp-sales-actions { margin-top: 22px; }
+.sp-detail-hero-preview > img { width: calc(100% - 24px); height: auto; aspect-ratio: 16/10; object-fit: contain; margin-inline: 12px; }
+.sp-detail-hero-preview .sp-sales-preview-bottom { flex-wrap: wrap; }
+.sp-detail-hero-preview .sp-sales-preview-bottom > span:first-child { font-size: 11px; }
+
+/* Compact overview — keep the focus on product evidence. */
+.sp-detail-overview { padding-block: clamp(48px, 5.2vw, 78px); }
+.sp-detail-overview-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(25px, 5vw, 75px); align-items: start; }
+.sp-detail-overview-copy > p { color: #424d4c; font-size: 16px; line-height: 1.75; }
+.sp-detail-ideal { display: flex; align-items: flex-start; gap: 13px; padding: 17px; border: 1px solid #dce2dd; border-radius: 8px; background: #fff; margin-top: 20px; }
+.sp-detail-ideal-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border: 1px solid #dbe5e0; border-radius: 6px; color: var(--sales-teal); background: #f4f8f5; }
+.sp-detail-ideal strong { display: block; font-size: 13px; line-height: 1.45; color: #25352f; }
+.sp-detail-ideal p { margin-top: 3px; font-size: 13px; color: var(--sales-muted); line-height: 1.6; }
+.sp-detail-features { padding-block: clamp(38px, 4.3vw, 64px) clamp(50px, 6vw, 85px); border-top: 1px solid #e4e4df; }
+.sp-detail-workspace { background: #eeefeb; padding-block: clamp(50px, 6vw, 85px); }
+.sp-detail-screen-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(15px, 1.8vw, 24px); align-items: stretch; }
+.sp-detail-screen-card { min-width: 0; background: #fff; border: 1px solid #dddeda; border-radius: 9px; overflow: hidden; transition: border-color .22s ease, box-shadow .22s ease; }
+.sp-detail-screen-card:hover { border-color: #0089a0; box-shadow: 0 10px 25px #1426270e; }
+.sp-detail-screen-link { display: flex; flex-direction: column; height: 100%; color: #151716; }
+.sp-detail-screen-media { position: relative; width: 100%; height: clamp(155px, 14vw, 204px); background: #e8ede9; border-bottom: 1px solid #dce1dc; overflow: hidden; }
+.sp-detail-screen-media img { object-fit: contain; padding: 12px; }
+.sp-detail-screen-body { padding: clamp(15px, 1.5vw, 21px); }
+.sp-detail-screen-body h3 { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; color: #1d2422; font-size: 16px; line-height: 1.42; font-weight: 700; }
+.sp-detail-screen-body h3 svg { color: #65716a; flex-shrink: 0; margin-top: 2px; }
+.sp-detail-screen-card:hover h3 svg { color: var(--sales-teal); }
+.sp-detail-screen-body p { margin-top: 7px; color: #555f5b; font-size: 13px; line-height: 1.65; }
+.sp-detail-screen-link:focus-visible { outline-offset: -3px; }
+.sp-detail-preview-count-4 { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.sp-detail-preview-count-4 .sp-detail-screen-media { height: clamp(145px, 12vw, 186px); }
+
+/* Licence and limitations remain easy to find and understand. */
+.sp-detail-licence-section { padding-block: clamp(55px, 6.8vw, 94px); }
+.sp-detail-licence { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); border: 1px solid #d7dbd5; border-radius: 11px; overflow: hidden; background: #fff; }
+.sp-detail-licence-copy { padding: clamp(25px, 4vw, 52px); background: radial-gradient(ellipse at 100% 0%, #1c3639, transparent 70%), #11191a; color: #fff; }
+.sp-sales-page .sp-detail-licence-copy .sp-sales-kicker, .sp-sales-page .sp-detail-licence-copy em { color: var(--blue); }
+.sp-detail-licence-copy h2 { font-size: clamp(35px, 3.5vw, 51px); }
+.sp-detail-licence-copy > p:not(.sp-sales-kicker):not(.sp-detail-licence-note) { margin-top: 18px; color: #c2cecb; font-size: 14px; line-height: 1.75; }
+.sp-detail-licence-copy .sp-detail-price { margin-bottom: 24px; }
+.sp-detail-licence-copy .sp-detail-licence-note { color: #a4b6b4; font-size: 11px; line-height: 1.6; margin-top: 13px; }
+.sp-detail-licence-items { padding: clamp(24px, 4vw, 48px); color: #18211c; }
+.sp-detail-licence-items h3 { font-size: 19px; font-weight: 700; }
+.sp-detail-licence-items ul { display: grid; gap: 15px; margin: 23px 0; padding: 0; list-style: none; }
+.sp-detail-licence-items li { display: flex; gap: 11px; align-items: flex-start; color: #34433c; font-size: 14px; line-height: 1.6; }
+.sp-detail-licence-items li svg { flex-shrink: 0; margin-top: 3px; color: var(--sales-teal); }
+.sp-detail-licence-items > p { border-top: 1px solid #e1e5e1; padding-top: 17px; color: #68736c; font-size: 12px; line-height: 1.65; }
+.sp-detail-important { display: flex; gap: 16px; align-items: flex-start; margin-top: 22px; padding: clamp(17px, 2.4vw, 28px); border: 1px solid #dce0da; border-radius: 8px; background: #f0f2ee; }
+.sp-detail-important svg { flex-shrink: 0; color: var(--sales-teal); }
+.sp-detail-important h3 { font-size: 14px; font-weight: 700; line-height: 1.4; color: #26332b; margin-bottom: 6px; }
+.sp-detail-important p { font-size: 13px; line-height: 1.65; color: #53615a; }
+.sp-detail-final { padding-block: clamp(48px,6vw,80px); }
+
+@media (max-width: 1050px) {
+  .sp-detail-screen-grid, .sp-detail-preview-count-4 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sp-detail-screen-media, .sp-detail-preview-count-4 .sp-detail-screen-media { height: clamp(170px, 22vw, 232px); }
+}
+@media (max-width: 850px) {
+  .sp-detail-hero-grid, .sp-detail-overview-grid, .sp-detail-licence { grid-template-columns: minmax(0,1fr); }
+  .sp-detail-hero-grid { gap: 32px; }
+  .sp-detail-hero h1 { font-size: clamp(43px, 8.6vw, 70px); }
+  .sp-detail-hero .sp-sales-hero-desc { margin-top: 15px; }
+  .sp-detail-overview-grid { gap: 22px; }
+  .sp-detail-overview-copy > p { font-size: 15px; }
+}
+@media (max-width: 620px) {
+  .sp-detail-hero { padding-top: 106px; }
+  .sp-detail-hero h1 { font-size: clamp(38px, 10vw, 58px); }
+  .sp-detail-hero-preview > img { width: calc(100% - 16px); margin-inline: 8px; }
+  .sp-detail-hero-preview .sp-sales-preview-bottom > span:first-child { font-size: 10px; }
+  .sp-detail-screen-grid, .sp-detail-preview-count-4 { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .sp-detail-screen-media, .sp-detail-preview-count-4 .sp-detail-screen-media { height: clamp(172px,52vw,235px); }
+  .sp-detail-screen-body { padding: 18px; }
+  .sp-detail-price { gap: 15px; }
+  .sp-detail-important { gap: 11px; }
+}
