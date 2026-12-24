@@ -2095,31 +2095,9 @@ img { display: block; max-width: 100%; }
   .sp-sales-detail .sp-sales-value p { font-size: 12px; }
 }
 
-/* Visitor-controlled currency preference — non-modal and dismissible. */
-.sp-currency-suggestion {
-  position: fixed;
-  z-index: 1000;
-  right: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
-  width: min(390px, calc(100vw - 32px));
-  padding: 23px;
-  border: 1px solid #cfd9d4;
-  border-radius: 11px;
-  background: #fff;
-  color: #172121;
-  box-shadow: 0 16px 50px #08141530;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.65;
+/* USD-only store: hide the legacy desktop and mobile locale selectors.
+   The existing navigation and layout remain intact. */
+.sp-locale-controls,
+.mobile-locale-section {
+  display: none !important;
 }
-.sp-currency-suggestion-top { display: flex; align-items: center; justify-content: space-between; color: #006a7b; margin-bottom: 14px; }
-.sp-currency-dismiss { display: grid; place-items: center; width: 36px; height: 36px; background: transparent; color: #304641; border: 1px solid #e0e6e1; border-radius: 5px; }
-.sp-currency-suggestion h2 { font-family: var(--font-serif); font-weight: 400; font-size: 25px; letter-spacing: -.025em; line-height: 1.25; margin: 0 0 11px; }
-.sp-currency-suggestion p { margin: 0; color: #53635e; }
-.sp-currency-actions { display: flex; gap: 9px; margin-top: 17px; flex-wrap: wrap; }
-.sp-currency-actions button { flex: 1; min-height: 44px; padding: 10px 12px; border-radius: 5px; border: 1px solid #c9d5d0; background: #fff; color: #142322; font-weight: 700; white-space: nowrap; }
-.sp-currency-actions button:first-child { background: #00d2ff; border-color: #00d2ff; color: #0b1b1d; }
-.sp-currency-actions button:hover, .sp-currency-dismiss:hover { border-color: #006a7b; }
-.sp-currency-suggestion .sp-currency-note { margin-top: 14px; font-size: 12px; line-height: 1.6; }
-.sp-currency-suggestion button:focus-visible { outline: 3px solid #006a7b; outline-offset: 3px; }
-@media (max-width: 480px) { .sp-currency-suggestion { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); padding: 20px; } }
