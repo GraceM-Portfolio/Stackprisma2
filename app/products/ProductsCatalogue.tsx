@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, ShieldCheck, Settings2, Download, Layers3, Building2, Boxes, Truck, CalendarDays, Users, ContactRound, Receipt } from 'lucide-react'
 import { useState } from 'react'
 import { useLocale } from '@/components/providers/LocaleProvider'
-import { formatSystemPrice } from '@/lib/pricing'
+import { formatDisplayPrice } from '@/lib/displayPricing'
 
 const products = [
 {
@@ -128,24 +128,13 @@ const products = [
 }
 ]
 
-function formatPrice(price: number, currency: string) {
-  const usd = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(price)
-  try {
-    const formatted = formatSystemPrice(price, currency)
-    if (!formatted.amount || /undefined|NaN/i.test(String(formatted.amount))) return `${usd} (USD base)`
-    return formatted.isRegional ? formatted.amount : `${formatted.amount} (USD base)`
-  } catch {
-    return `${usd} (USD base)`
-  }
+function formatPrice(price: number, currency: string, rate?: number) {
+  return formatDisplayPrice(price, currency, rate).amount
 }
 
 type Product = (typeof products)[number]
 
-function ProductCard({ product, currency, image }: { product: Product; currency: string; image?: string }) {
+function ProductCard({ product, currency, rate, image }: { product: Product; currency: string; rate?: number; image?: string }) {
   return (
     <Link className="sp-sales-product-card" href={`/products/${product.slug}`} id={product.slug}>
       <div className={`sp-sales-card-media sp-sales-media-${product.slug}`}>
@@ -164,7 +153,7 @@ function ProductCard({ product, currency, image }: { product: Product; currency:
         <div className="sp-sales-price-row">
           <div className="sp-sales-price-copy">
             <span className="sp-sales-price-label">Planned one-time licence</span>
-            <strong className="sp-sales-price">{formatPrice(product.price, currency)}</strong>
+            <strong className="sp-sales-price">{formatPrice(product.price, currency, rate)}</strong>
             <span className="sp-sales-account-note">{product.seats} user accounts included by default</span>
           </div>
           <span className="sp-sales-card-cta">View system <ArrowRight size={16} aria-hidden="true" /></span>
@@ -238,7 +227,7 @@ const questions = [
 ]
 
 export default function ProductsCatalogue() {
-  const { currency } = useLocale()
+  const { currency, rate } = useLocale()
 
   return (
     <main className="sp-sales-page sp-sales-catalogue">
@@ -260,7 +249,7 @@ export default function ProductsCatalogue() {
               <span className="sp-sales-label">Integrated business management</span><h3>CompanyCore</h3><p className="sp-sales-flagship-tagline">One business. One connected workspace.</p>
               <p>Bring inventory, purchasing, appointments, staff, customer relationships and billing together in one company environment, with a shared login and permission-controlled workflows.</p>
               <div className="sp-sales-department-list">{specialists.map(p => <span key={p.slug}><Check size={14} aria-hidden="true" />{p.category}</span>)}</div>
-              <div className="sp-sales-flagship-price"><div><span className="sp-sales-price-label">Planned one-time licence</span><strong className="sp-sales-price">{formatPrice(flagship.price, currency)}</strong></div><span className="sp-sales-button sp-sales-button-primary">Explore CompanyCore <ArrowUpRight size={17} aria-hidden="true" /></span></div>
+              <div className="sp-sales-flagship-price"><div><span className="sp-sales-price-label">Planned one-time licence</span><strong className="sp-sales-price">{formatPrice(flagship.price, currency, rate)}</strong></div><span className="sp-sales-button sp-sales-button-primary">Explore CompanyCore <ArrowUpRight size={17} aria-hidden="true" /></span></div>
               <p className="sp-sales-flagship-note">30 authorized user accounts included by default. One business licence.</p>
             </div>
             <div className="sp-sales-flagship-image"><img src={flagship.image} alt="CompanyCore integrated business management dashboard" fetchPriority="high" /></div>
@@ -270,8 +259,8 @@ export default function ProductsCatalogue() {
           <nav className="sp-sales-category-nav" aria-label="Jump to a specialist system">
             {specialists.map(p => <a key={p.slug} href={`#${p.slug}`}>{p.name}<ChevronRight size={14} aria-hidden="true" /></a>)}
           </nav>
-          <div className="sp-sales-product-grid">{specialists.map(product => <ProductCard key={product.slug} product={product} currency={currency} />)}</div>
-          <p className="sp-sales-fineprint">All prices are planned one-time software licences for one business. Hosting and optional services may cost extra. Checkout and activation are not yet open. See individual system pages for account allowances, limitations and inclusions.</p>
+          <div className="sp-sales-product-grid">{specialists.map(product => <ProductCard key={product.slug} product={product} currency={currency} rate={rate} />)}</div>
+          <p className="sp-sales-fineprint">All prices are planned one-time software licences for one business. USD is the standard price; local currency amounts are estimates. Hosting and optional services may cost extra. Checkout and activation are not yet open. See individual system pages for account allowances, limitations and inclusions.</p>
           <InvestmentCalculator />
         </div>
       </section>
