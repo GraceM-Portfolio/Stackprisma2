@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, ShieldCheck, Settings2, Download, Layers3, Building2, Boxes, CalendarDays, LayoutDashboard, Route, Network } from 'lucide-react'
 import { useLocale } from '@/components/providers/LocaleProvider'
-import { formatSystemPrice } from '@/lib/pricing'
+import { formatDisplayPrice } from '@/lib/displayPricing'
 
 const products = [
 {
@@ -59,24 +59,13 @@ const products = [
 }
 ]
 
-function formatPrice(price: number, currency: string) {
-  const usd = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(price)
-  try {
-    const formatted = formatSystemPrice(price, currency)
-    if (!formatted.amount || /undefined|NaN/i.test(String(formatted.amount))) return `${usd} (USD base)`
-    return formatted.isRegional ? formatted.amount : `${formatted.amount} (USD base)`
-  } catch {
-    return `${usd} (USD base)`
-  }
+function formatPrice(price: number, currency: string, rate?: number) {
+  return formatDisplayPrice(price, currency, rate).amount
 }
 
 type Product = (typeof products)[number]
 
-function ProductCard({ product, currency, image }: { product: Product; currency: string; image?: string }) {
+function ProductCard({ product, currency, rate, image }: { product: Product; currency: string; rate?: number; image?: string }) {
   return (
     <Link className="sp-sales-product-card" href={`/products/${product.slug}`} id={product.slug}>
       <div className={`sp-sales-card-media sp-sales-media-${product.slug}`}>
@@ -95,7 +84,7 @@ function ProductCard({ product, currency, image }: { product: Product; currency:
         <div className="sp-sales-price-row">
           <div className="sp-sales-price-copy">
             <span className="sp-sales-price-label">Planned one-time licence</span>
-            <strong className="sp-sales-price">{formatPrice(product.price, currency)}</strong>
+            <strong className="sp-sales-price">{formatPrice(product.price, currency, rate)}</strong>
             <span className="sp-sales-account-note">{product.seats} user accounts included by default</span>
           </div>
           <span className="sp-sales-card-cta">View system <ArrowRight size={16} aria-hidden="true" /></span>
@@ -125,7 +114,7 @@ function ValueStrip() {
 }
 
 export default function HomePage() {
-  const { currency } = useLocale()
+  const { currency, rate } = useLocale()
   return (
     <main className="sp-sales-page sp-sales-home">
       <section className="sp-sales-hero sp-sales-home-hero">
@@ -157,9 +146,9 @@ export default function HomePage() {
             <Link href="/products" className="sp-sales-button sp-sales-button-dark">Explore all seven systems <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <div className="sp-sales-product-grid sp-sales-home-products">
-            {products.map(product => <ProductCard key={product.slug} product={product} currency={currency} image={product.slug === 'companycore' ? '/images/products/companycore/preview-01.png' : undefined} />)}
+            {products.map(product => <ProductCard key={product.slug} product={product} currency={currency} rate={rate} image={product.slug === 'companycore' ? '/images/products/companycore/preview-01.png' : undefined} />)}
           </div>
-          <p className="sp-sales-fineprint">Planned one-time licence prices. Hosting and optional services may cost extra. Checkout and activation are not yet open.</p>
+          <p className="sp-sales-fineprint">Planned one-time licences. Standard USD prices; local currency amounts are estimates. Hosting and optional services may cost extra. Checkout and activation are not yet open.</p>
         </div>
       </section>
 
