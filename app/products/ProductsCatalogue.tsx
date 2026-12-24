@@ -19,7 +19,7 @@ const products = [
     "One company profile and login",
     "Permission-controlled handoffs"
   ],
-  "audience": "Growing businesses managing several departments",
+  "audience": "Multi-department businesses",
   "seats": 30,
   "image": "/images/products/companycore/homepage-hero.png",
   "icon": Building2
@@ -36,7 +36,7 @@ const products = [
     "Asset register and maintenance",
     "Reorder planning and receiving"
   ],
-  "audience": "Retail, warehouse and asset-heavy businesses",
+  "audience": "Retail, warehouses and asset-heavy teams",
   "seats": 10,
   "image": "/images/products/assetnexus/homepage-hero.png",
   "icon": Boxes
@@ -53,7 +53,7 @@ const products = [
     "Purchase approvals and orders",
     "Delivery and receiving records"
   ],
-  "audience": "Procurement and operations teams",
+  "audience": "Purchasing and operations teams",
   "seats": 10,
   "image": "/images/products/procurepro/homepage-hero.png",
   "icon": Truck
@@ -70,7 +70,7 @@ const products = [
     "Customer and job records",
     "Direct job costs and gross profit"
   ],
-  "audience": "Service, installation and appointment-based businesses",
+  "audience": "Service and appointment-based businesses",
   "seats": 10,
   "image": "/images/products/scheduleone/homepage-hero.png",
   "icon": CalendarDays
@@ -104,7 +104,7 @@ const products = [
     "Human-led support and follow-ups",
     "Feedback and commercial signals"
   ],
-  "audience": "Agencies, service firms and customer-facing teams",
+  "audience": "Agencies and customer-facing teams",
   "seats": 10,
   "image": "/images/products/clientcore/homepage-hero.png",
   "icon": ContactRound
@@ -121,7 +121,7 @@ const products = [
     "Supplier bills and expenses",
     "Agreements and renewals"
   ],
-  "audience": "Small businesses and finance administrators",
+  "audience": "Small businesses and finance teams",
   "seats": 10,
   "image": "/images/products/billsledger/homepage-hero.png",
   "icon": Receipt
@@ -146,27 +146,27 @@ function formatPrice(price: number, currency: string) {
 type Product = (typeof products)[number]
 
 function ProductCard({ product, currency, image }: { product: Product; currency: string; image?: string }) {
-  const Icon = product.icon
   return (
     <Link className="sp-sales-product-card" href={`/products/${product.slug}`} id={product.slug}>
       <div className={`sp-sales-card-media sp-sales-media-${product.slug}`}>
         <img src={image || product.image} alt={`${product.name} software interface`} loading="lazy" />
       </div>
       <div className="sp-sales-card-body">
-        <div className="sp-sales-card-top">
-          <span className="sp-sales-product-icon"><Icon size={22} strokeWidth={1.7} aria-hidden="true" /></span>
-          <ArrowUpRight size={20} className="sp-sales-card-arrow" aria-hidden="true" />
-        </div>
         <span className="sp-sales-label">{product.category}</span>
         <h3>{product.name}</h3>
         <p className="sp-sales-card-benefit">{product.benefit}</p>
-        <p className="sp-sales-card-desc">{product.description}</p>
         <ul className="sp-sales-features">
-          {product.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}
+          {product.features.map(feature => <li key={feature}><Check size={14} aria-hidden="true" />{feature}</li>)}
         </ul>
-        <div className="sp-sales-card-audience"><strong>Best for</strong> {product.audience}<span className="sp-sales-account-note">{product.seats} authorized accounts included by default</span></div>
+        <p className="sp-sales-card-fit">
+          <strong>Best for:</strong> {product.audience}
+        </p>
         <div className="sp-sales-price-row">
-          <div><span className="sp-sales-price-label">Planned one-time licence</span><strong className="sp-sales-price">{formatPrice(product.price, currency)}</strong></div>
+          <div className="sp-sales-price-copy">
+            <span className="sp-sales-price-label">Planned one-time licence</span>
+            <strong className="sp-sales-price">{formatPrice(product.price, currency)}</strong>
+            <span className="sp-sales-account-note">{product.seats} user accounts included by default</span>
+          </div>
           <span className="sp-sales-card-cta">View system <ArrowRight size={16} aria-hidden="true" /></span>
         </div>
       </div>
