@@ -1,22 +1,24 @@
-
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { LocaleProvider } from '@/components/providers/LocaleProvider'
 
+const title = 'STACKPRISMA | Build. Organize. Grow.'
+const description =
+  'Business software. Without the unnecessary complexity. Discover premium business management systems and custom software designed to bring clarity, structure and control to the way businesses operate.'
+
 export const metadata: Metadata = {
   title: {
-    default: 'STACKPRISMA | Build. Organise. Grow.',
+    default: title,
     template: '%s | STACKPRISMA',
   },
-  description:
-    'STACKPRISMA develops practical business management systems, custom software and digital solutions that help businesses organise operations and work more effectively.',
+  description,
   metadataBase: new URL('https://stackprisma.gracemmutile.workers.dev'),
   openGraph: {
-    title: 'STACKPRISMA | Build. Organise. Grow.',
-    description:
-      'Practical business management systems, custom software and digital solutions for businesses.',
+    title,
+    description,
     siteName: 'STACKPRISMA',
     type: 'website',
   },
@@ -24,9 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
       <body>
