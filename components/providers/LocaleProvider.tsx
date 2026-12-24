@@ -1,176 +1,205 @@
-
 'use client'
 
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
+import { Globe2, X } from 'lucide-react'
+import {
+  countryCurrencies,
+  supportedCurrencies,
+  type ExchangeRates,
+} from '@/lib/displayPricing'
 
-type LocaleContextType = {
+type LocaleValue = {
   country: string
   currency: string
   setCountry: (country: string) => void
   setCurrency: (currency: string) => void
+  rate?: number
+  rateDate?: string
+  ratesLoading: boolean
 }
 
-const countryCurrencies: Record<string, string> = {
-  KE: 'KES',
-  UG: 'UGX',
-  TZ: 'TZS',
-  RW: 'RWF',
-  NG: 'NGN',
-  GH: 'GHS',
-  ZA: 'ZAR',
-  EG: 'EGP',
-  MA: 'MAD',
-  US: 'USD',
-  CA: 'CAD',
-  GB: 'GBP',
-  IE: 'EUR',
-  DE: 'EUR',
-  FR: 'EUR',
-  NL: 'EUR',
-  ES: 'EUR',
-  IT: 'EUR',
-  JP: 'JPY',
-  SG: 'SGD',
-  KR: 'KRW',
-  IN: 'INR',
-  HK: 'HKD',
-  MY: 'MYR',
-  AU: 'AUD',
-  AE: 'AED',
-  SA: 'SAR',
-  QA: 'QAR',
+const LocaleContext = createContext<LocaleValue>({
+  country: 'US',
+  currency: 'USD',
+  setCountry: () => {},
+  setCurrency: () => {},
+  ratesLoading: false,
+})
+
+const choiceCookie = 'sp_currency_choice'
+const localeCookie = 'sp_locale'
+const maxAge = 31536000
+
+function readCookie(name: string): string | undefined {
+  try {
+    const prefix = `${name}=`
+    const entry = document.cookie.split(';').map(item => item.trim()).find(item => item.startsWith(prefix))
+    return entry ? decodeURIComponent(entry.slice(prefix.length)) : undefined
+  } catch {
+    return undefined
+  }
 }
-
-const supportedCountries = new Set(Object.keys(countryCurrencies))
-
-const supportedCurrencies = new Set([
-  'KES', 'UGX', 'TZS', 'RWF', 'NGN', 'GHS', 'ZAR', 'EGP',
-  'MAD', 'USD', 'CAD', 'GBP', 'EUR', 'JPY', 'SGD', 'KRW',
-  'INR', 'HKD', 'MYR', 'AUD', 'AED', 'SAR', 'QAR',
-])
-
-const LocaleContext = createContext<LocaleContextType | null>(null)
 
 function savePreference(country: string, currency: string) {
-  document.cookie =
-    `sp_locale=${country}.${currency}; path=/; max-age=31536000; samesite=lax`
+  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+  document.cookie = `${localeCookie}=${encodeURIComponent(country + '.' + currency)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`
+  document.cookie = `${choiceCookie}=1; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`
+}
+
+function countryName(country: string) {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(country) || country
+  } catch {
+    return country
+  }
+}
+
+function currencyName(currency: string) {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'currency' }).of(currency) || currency
+  } catch {
+    return currency
+  }
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [country, setCountryState] = useState('US')
-  const [currency, setCurrencyState] = useState('USD')
+  const [country, updateCountry] = useState('US')
+  const [currency, updateCurrency] = useState('USD')
+  const [rates, setRates] = useState<ExchangeRates>({})
+  const [ratesLoading, setRatesLoading] = useState(true)
+  const [suggestion, setSuggestion] = useState<{ country: string; currency: string } | null>(null)
+  const explicitlyChosen = useRef(false)
+  const active = useRef({ country: 'US', currency: 'USD' })
+
+  function applyChoice(nextCountry: string, nextCurrency: string) {
+    explicitlyChosen.current = true
+    active.current = { country: nextCountry, currency: nextCurrency }
+    updateCountry(nextCountry)
+    updateCurrency(nextCurrency)
+    setSuggestion(null)
+    try { savePreference(nextCountry, nextCurrency) } catch { /* cookies may be disabled */ }
+  }
+
+  function setCountry(nextCountry: string) {
+    const code = nextCountry.toUpperCase()
+    if (!Object.prototype.hasOwnProperty.call(countryCurrencies, code)) return
+    applyChoice(code, countryCurrencies[code])
+  }
+
+  function setCurrency(nextCurrency: string) {
+    const code = nextCurrency.toUpperCase()
+    if (!supportedCurrencies.includes(code)) return
+    applyChoice(active.current.country, code)
+  }
 
   useEffect(() => {
-    const saved = document.cookie
-      .split('; ')
-      .find((cookie) => cookie.startsWith('sp_locale='))
+    const controller = new AbortController()
 
-    if (saved) {
-      try {
-        const value = decodeURIComponent(
-          saved.split('=').slice(1).join('='),
-        )
-
-        const [savedCountry, savedCurrency] = value.split('.')
-
-        const validCountry = savedCountry?.toUpperCase()
-        const validCurrency = savedCurrency?.toUpperCase()
-
-        if (
-          validCountry &&
-          validCurrency &&
-          supportedCountries.has(validCountry) &&
-          supportedCurrencies.has(validCurrency)
-        ) {
-          setCountryState(validCountry)
-          setCurrencyState(validCurrency)
-          return
-        }
-      } catch {
-        // Continue with automatic country detection.
+    // Only restore a choice explicitly made under the new opt-in flow.
+    // A legacy sp_locale cookie may have been automatically set by detection.
+    if (readCookie(choiceCookie) === '1') {
+      const [savedCountry, savedCurrency] = (readCookie(localeCookie) || '').split('.')
+      if (
+        Object.prototype.hasOwnProperty.call(countryCurrencies, savedCountry) &&
+        supportedCurrencies.includes(savedCurrency)
+      ) {
+        explicitlyChosen.current = true
+        active.current = { country: savedCountry, currency: savedCurrency }
+        updateCountry(savedCountry)
+        updateCurrency(savedCurrency)
       }
     }
 
-    let cancelled = false
-
-    async function detectCountry() {
+    async function loadRates(): Promise<ExchangeRates> {
       try {
-        const response = await fetch('/api/geo', {
-          cache: 'no-store',
-        })
-
-        if (!response.ok) return
-
-        const data: { country?: string } = await response.json()
-        const detectedCountry = data.country?.toUpperCase()
-
-        if (
-          !cancelled &&
-          detectedCountry &&
-          supportedCountries.has(detectedCountry)
-        ) {
-          const detectedCurrency =
-            countryCurrencies[detectedCountry]
-
-          setCountryState(detectedCountry)
-          setCurrencyState(detectedCurrency)
-          savePreference(detectedCountry, detectedCurrency)
+        const response = await fetch('/api/exchange-rates', { signal: controller.signal })
+        if (!response.ok) return {}
+        const payload = await response.json() as { rates?: ExchangeRates }
+        const available: ExchangeRates = {}
+        for (const code of supportedCurrencies) {
+          const quote = payload.rates?.[code]
+          if (quote && Number.isFinite(quote.rate) && quote.rate > 0 && typeof quote.date === 'string') {
+            available[code] = quote
+          }
         }
+        return available
       } catch {
-        // Keep the USD fallback if country detection is unavailable.
+        return {}
       }
     }
 
-    detectCountry()
-
-    return () => {
-      cancelled = true
+    async function detectCountry(): Promise<string> {
+      if (explicitlyChosen.current) return 'US'
+      try {
+        const response = await fetch('/api/geo', { signal: controller.signal, cache: 'no-store' })
+        if (!response.ok) return 'US'
+        const payload = await response.json() as { country?: string }
+        return typeof payload.country === 'string' ? payload.country.toUpperCase() : 'US'
+      } catch {
+        return 'US'
+      }
     }
+
+    Promise.all([loadRates(), detectCountry()]).then(([available, detected]) => {
+      if (controller.signal.aborted) return
+      setRates(available)
+      setRatesLoading(false)
+      const local = countryCurrencies[detected]
+      if (!explicitlyChosen.current && local && local !== 'USD' && available[local]) {
+        setSuggestion({ country: detected, currency: local })
+      }
+    })
+
+    return () => controller.abort()
   }, [])
 
-  const setCountry = useCallback((nextCountry: string) => {
-    const normalizedCountry = nextCountry.toUpperCase()
-
-    if (!supportedCountries.has(normalizedCountry)) return
-
-    const nextCurrency = countryCurrencies[normalizedCountry]
-
-    setCountryState(normalizedCountry)
-    setCurrencyState(nextCurrency)
-    savePreference(normalizedCountry, nextCurrency)
-  }, [])
-
-  const setCurrency = useCallback((nextCurrency: string) => {
-    const normalizedCurrency = nextCurrency.toUpperCase()
-
-    if (!supportedCurrencies.has(normalizedCurrency)) return
-
-    setCurrencyState(normalizedCurrency)
-    savePreference(country, normalizedCurrency)
-  }, [country])
+  const rate = currency === 'USD' ? 1 : rates[currency]?.rate
+  const rateDate = currency === 'USD' ? undefined : rates[currency]?.date
 
   return (
-    <LocaleContext.Provider
-      value={{ country, currency, setCountry, setCurrency }}
-    >
+    <LocaleContext.Provider value={{ country, currency, setCountry, setCurrency, rate, rateDate, ratesLoading }}>
       {children}
+
+      {suggestion && (
+        <aside className="sp-currency-suggestion" aria-label="Currency preference" aria-live="polite">
+          <div className="sp-currency-suggestion-top">
+            <Globe2 size={23} strokeWidth={1.7} aria-hidden="true" />
+            <button
+              type="button"
+              className="sp-currency-dismiss"
+              aria-label="Dismiss and keep USD"
+              onClick={() => applyChoice('US', 'USD')}
+            >
+              <X size={19} aria-hidden="true" />
+            </button>
+          </div>
+          <h2>Shopping from {countryName(suggestion.country)}?</h2>
+          <p>
+            Would you like to view estimated prices in {currencyName(suggestion.currency)} ({suggestion.currency})?
+            You can change your preference at any time.
+          </p>
+          <div className="sp-currency-actions">
+            <button type="button" onClick={() => applyChoice(suggestion.country, suggestion.currency)}>
+              View in {suggestion.currency}
+            </button>
+            <button type="button" onClick={() => applyChoice('US', 'USD')}>
+              Keep USD
+            </button>
+          </div>
+          <p className="sp-currency-note">Standard prices remain in USD. Final payment currency is confirmed at checkout.</p>
+        </aside>
+      )}
     </LocaleContext.Provider>
   )
 }
 
 export function useLocale() {
-  const context = useContext(LocaleContext)
-
-  if (!context) {
-    throw new Error('useLocale must be used inside LocaleProvider')
-  }
-
-  return context
+  return useContext(LocaleContext)
 }
