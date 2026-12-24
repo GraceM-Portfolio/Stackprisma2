@@ -15,98 +15,70 @@ import {
   Gem,
   Zap,
   ShieldCheck,
-  Building2,
-  Receipt,
-  CalendarDays,
-  Users,
-  ContactRound,
   Boxes,
-  Truck,
+  CalendarDays,
 } from 'lucide-react'
 import { useLocale } from '@/components/providers/LocaleProvider'
 import { formatSystemPrice } from '@/lib/pricing'
 
-const products = [
-  {
-    title: 'CompanyCore',
-    slug: 'companycore',
-    category: 'INTEGRATED BUSINESS MANAGEMENT',
-    description: 'Bring inventory, procurement, bookings, staff, customer relationships and financial operations together in one connected business system.',
-    price: 1299,
-    icon: Building2,
-  },
+const featuredProduct = {
+  title: 'CompanyCore',
+  slug: 'companycore',
+  category: 'INTEGRATED BUSINESS MANAGEMENT',
+  tagline: 'One business. One connected workspace.',
+  description:
+    'Bring inventory, procurement, bookings, staff, customer relationships and financial operations together in one connected business system.',
+  price: 1299,
+  image: '/images/products/companycore/homepage-hero.png',
+}
+
+const standaloneProducts = [
   {
     title: 'AssetNexus',
     slug: 'assetnexus',
     category: 'INVENTORY & ASSET MANAGEMENT',
-    description: 'Manage stock, equipment, purchasing, maintenance and resource costs from one organized workspace.',
+    description:
+      'Manage stock, equipment, purchasing, maintenance and resource costs from one organized workspace.',
     price: 449,
+    image: '/images/products/assetnexus/homepage-hero.png',
     icon: Boxes,
-  },
-  {
-    title: 'ProcurePro',
-    slug: 'procurepro',
-    category: 'PROCUREMENT & SUPPLIER MANAGEMENT',
-    description: 'Control buying decisions, supplier quotations, approvals, purchase orders and deliveries.',
-    price: 349,
-    icon: Truck,
   },
   {
     title: 'ScheduleOne',
     slug: 'scheduleone',
     category: 'BOOKING & SERVICE MANAGEMENT',
-    description: 'Organize customer records, bookings, service teams, delivery costs and job profitability.',
+    description:
+      'Organize customer records, bookings, service teams, delivery costs and job profitability.',
     price: 399,
+    image: '/images/products/scheduleone/homepage-hero.png',
     icon: CalendarDays,
   },
-  {
-    title: 'StaffCo.',
-    slug: 'staffco',
-    category: 'STAFF & PAYROLL OPERATIONS',
-    description: 'Manage employee records, attendance, leave, compensation, payroll preparation and payslips.',
-    price: 349,
-    icon: Users,
-  },
-  {
-    title: 'ClientCore',
-    slug: 'clientcore',
-    category: 'CLIENT RELATIONSHIPS & CUSTOMER EXPERIENCE',
-    description: 'Manage customers, sales opportunities, human-led support, follow-ups and customer feedback.',
-    price: 399,
-    icon: ContactRound,
-  },
-  {
-    title: 'BillsLedger',
-    slug: 'billsledger',
-    category: 'BILLING & FINANCIAL OPERATIONS',
-    description: 'Prepare quotes and invoices, track payments and expenses, and manage supplier commitments and renewals.',
-    price: 249,
-    icon: Receipt,
-  },
 ]
-
-const [featuredProduct, ...standaloneProducts] = products
 
 const services = [
   {
     icon: Code2,
     title: 'Web Development',
-    description: 'Modern websites and web applications designed around your business requirements.',
+    description:
+      'Modern websites and web applications designed around your business requirements.',
   },
   {
     icon: BarChart3,
     title: 'Business Systems',
-    description: 'Management platforms, dashboards and workflow solutions for everyday operations.',
+    description:
+      'Management platforms, dashboards and workflow solutions for everyday operations.',
   },
   {
     icon: Cloud,
     title: 'Cloud Solutions',
-    description: 'Cloud-based infrastructure and deployment solutions for digital operations.',
+    description:
+      'Cloud-based infrastructure and deployment solutions for digital operations.',
   },
   {
     icon: Puzzle,
     title: 'Software Integrations',
-    description: 'Connect platforms and business tools to create more cohesive workflows.',
+    description:
+      'Connect platforms and business tools to create more cohesive workflows.',
   },
 ]
 
@@ -114,22 +86,26 @@ const process = [
   {
     icon: Monitor,
     title: 'Explore the Systems',
-    description: 'Compare business systems, screenshots and features to find the right fit.',
+    description:
+      'Compare business systems, screenshots and features to find the right fit.',
   },
   {
     icon: FileText,
     title: 'Review the Licence',
-    description: 'Check supported capabilities, licence terms, hosting and optional services.',
+    description:
+      'Check supported capabilities, licence terms, hosting and optional services.',
   },
   {
     icon: ShieldCheck,
     title: 'Activate Your Workspace',
-    description: 'Once purchases open, complete checkout and follow the setup instructions.',
+    description:
+      'Once purchases open, complete checkout and follow the setup instructions.',
   },
   {
     icon: Rocket,
     title: 'Make It Your Own',
-    description: 'Set your branding and regional preferences, assign permissions and start managing your operations.',
+    description:
+      'Set your branding and regional preferences, assign permissions and start managing your operations.',
   },
 ]
 
@@ -137,26 +113,34 @@ const reasons = [
   {
     icon: Gem,
     title: 'Purpose-Built Systems',
-    description: 'Focused software for everyday operations, with an integrated system for businesses that need more.',
+    description:
+      'Focused software for everyday operations, with an integrated system for businesses that need more.',
   },
   {
     icon: Zap,
     title: 'Your Workspace, Your Way',
-    description: 'Set your company name, logo, sidebar theme and supported preferences whenever you need.',
+    description:
+      'Set your company name, logo, sidebar theme and supported preferences whenever you need.',
   },
   {
     icon: ShieldCheck,
     title: 'Role-Specific Access',
-    description: 'Give authorized team members access to the tools and records relevant to their responsibilities.',
+    description:
+      'Give authorized team members access to the tools and records relevant to their responsibilities.',
   },
   {
     icon: FileText,
     title: 'Control Your Records',
-    description: 'Manage your business information and export supported records in flexible formats.',
+    description:
+      'Manage your business information and export supported records in flexible formats.',
   },
 ]
 
-function SectionEyebrow({ children }: { children: ReactNode }) {
+function SectionEyebrow({
+  children,
+}: {
+  children: ReactNode
+}) {
   return (
     <div className="section-eyebrow">
       <span>{children}</span>
@@ -175,7 +159,10 @@ function formatPrice(price: number, currency: string) {
   try {
     const formatted = formatSystemPrice(price, currency)
 
-    if (!formatted.amount || /undefined|NaN/i.test(String(formatted.amount))) {
+    if (
+      !formatted.amount ||
+      /undefined|NaN/i.test(String(formatted.amount))
+    ) {
       return `${usd} (USD base)`
     }
 
@@ -192,6 +179,9 @@ export default function HomePage() {
 
   return (
     <main className="home-page">
+
+      {/* HERO SECTION */}
+
       <section className="home-hero">
         <div className="hero-background" />
         <div className="hero-shade" />
@@ -230,11 +220,19 @@ export default function HomePage() {
         </div>
 
         <div className="hero-delivery-card">
-          <Zap size={22} className="blue-icon" fill="currentColor" />
-          <strong>Your business. Your data. Your control.</strong>
+          <Zap
+            size={22}
+            className="blue-icon"
+            fill="currentColor"
+          />
+
+          <strong>
+            Your business. Your data. Your control.
+          </strong>
+
           <span>
-            Personalize your workspace, manage access and retain control
-            of your business records.
+            Personalize your workspace, manage access and
+            retain control of your business records.
           </span>
         </div>
 
@@ -251,177 +249,207 @@ export default function HomePage() {
         </svg>
       </section>
 
-      <section className="home-products section-light" id="products">
+      {/* PREMIUM PRODUCT SHOWCASE */}
+
+      <section
+        className="home-products section-light"
+        id="products"
+      >
         <div className="products-heading">
           <div>
-            <SectionEyebrow>Our Business Systems</SectionEyebrow>
+            <SectionEyebrow>
+              Our Business Systems
+            </SectionEyebrow>
+
             <h2>
-              Structure for <em>better business.</em>
+              Software built for <em>better business.</em>
             </h2>
+
             <p>
-              Choose one of six specialist management systems, or run
-              your operations in CompanyCore, our integrated flagship.
-              Every system is designed for clear workflows, practical
-              team access and self-service personalization.
+              From specialized management tools to one
+              fully connected business system. Find the
+              right workspace for your operations.
             </p>
           </div>
 
-          <Link href="/products" className="button button-dark">
-            <span>Explore All Systems</span>
-            <ArrowRight size={15} />
+          <Link
+            href="/products"
+            className="button button-dark"
+          >
+            <span>Explore All Seven Systems</span>
+            <ArrowRight size={16} />
           </Link>
         </div>
 
-        <Link
-          href="/products/companycore"
-          className="product-card"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
-            alignItems: 'stretch',
-            marginBottom: 'clamp(24px, 4vw, 48px)',
-          }}
-        >
-          <div
-            className="product-image-wrap"
-            style={{
-              aspectRatio: '16 / 10',
-              height: 'auto',
-              minHeight: 0,
-              backgroundColor: '#e9eeef',
-            }}
+        <div className="sp-showcase">
+
+          {/* COMPANYCORE FLAGSHIP */}
+
+          <Link
+            href={`/products/${featuredProduct.slug}`}
+            className="sp-showcase-flagship"
           >
-            <img
-              src="/images/products/companycore/homepage-hero.png"
-              alt="CompanyCore integrated business management dashboard"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'contain',
-              }}
-            />
-          </div>
-
-          <div
-            className="product-card-body"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              padding: 'clamp(24px, 4vw, 48px)',
-            }}
-          >
-            <span className="product-icon">
-              <Building2 size={22} strokeWidth={1.7} />
-            </span>
-
-            <p style={{ fontSize: '0.75rem', fontWeight: 700 }}>
-              {featuredProduct.category}
-            </p>
-
-            <h3 style={{ fontSize: 'clamp(2rem, 3vw, 2.75rem)' }}>
-              CompanyCore
-            </h3>
-
-            <p>
-              <strong>One business. One connected workspace.</strong>
-            </p>
-
-            <p>{featuredProduct.description}</p>
-
-            <p>
-              <strong>
-                Planned one-time licence: {formatPrice(featuredProduct.price, currency)}
-              </strong>
-            </p>
-
-            <div className="product-card-footer" style={{ paddingInline: 0 }}>
-              <span>EXPLORE COMPANYCORE</span>
-              <span className="product-open-btn" aria-hidden="true">
-                <ArrowUpRight size={17} />
+            <div className="sp-showcase-flagship-copy">
+              <span className="sp-showcase-category">
+                {featuredProduct.category}
               </span>
+
+              <h3>{featuredProduct.title}</h3>
+
+              <p className="sp-showcase-tagline">
+                {featuredProduct.tagline}
+              </p>
+
+              <p className="sp-showcase-description">
+                {featuredProduct.description}
+              </p>
+
+              <div className="sp-showcase-price">
+                <small>Planned one-time licence</small>
+
+                <strong>
+                  {formatPrice(
+                    featuredProduct.price,
+                    currency
+                  )}
+                </strong>
+              </div>
+
+              <div className="sp-showcase-action">
+                Explore CompanyCore
+                <ArrowUpRight size={19} />
+              </div>
             </div>
+
+            <div className="sp-showcase-flagship-media">
+              <img
+                src={featuredProduct.image}
+                alt="CompanyCore integrated business management dashboard"
+                loading="lazy"
+              />
+            </div>
+          </Link>
+
+          {/* SPECIALIST PRODUCT CARDS */}
+
+          <div className="sp-showcase-grid">
+            {standaloneProducts.map((product) => {
+              const Icon = product.icon
+
+              return (
+                <Link
+                  key={product.slug}
+                  href={`/products/${product.slug}`}
+                  className="sp-showcase-card"
+                >
+                  <div className="sp-showcase-card-media">
+                    <img
+                      src={product.image}
+                      alt={`${product.title} dashboard`}
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div className="sp-showcase-card-content">
+                    <div className="sp-showcase-card-header">
+                      <span className="sp-showcase-icon">
+                        <Icon
+                          size={24}
+                          strokeWidth={1.6}
+                        />
+                      </span>
+
+                      <span className="sp-showcase-arrow">
+                        <ArrowUpRight size={20} />
+                      </span>
+                    </div>
+
+                    <span className="sp-showcase-category">
+                      {product.category}
+                    </span>
+
+                    <h3>{product.title}</h3>
+
+                    <p>{product.description}</p>
+
+                    <div className="sp-showcase-card-footer">
+                      <div className="sp-showcase-price">
+                        <small>
+                          Planned one-time licence
+                        </small>
+
+                        <strong>
+                          {formatPrice(
+                            product.price,
+                            currency
+                          )}
+                        </strong>
+                      </div>
+
+                      <span className="sp-showcase-explore">
+                        Explore system
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )
+            })}
           </div>
-        </Link>
+        </div>
 
-        <div className="product-grid">
-          {standaloneProducts.map((product) => {
-            const Icon = product.icon
+        <div className="sp-showcase-bottom">
+          <p>
+            Discover seven business management systems
+            designed around different operational needs.
+          </p>
 
-            return (
-              <Link
-                href={`/products/${product.slug}`}
-                className="product-card"
-                key={product.slug}
-              >
-                <div className="product-image-wrap">
-                  <img
-                    src={`/images/products/${product.slug}/homepage-hero.png`}
-                    alt={`${product.title} business management system`}
-                    loading="lazy"
-                    style={{
-                      objectFit: 'contain',
-                      backgroundColor: '#e9eeef',
-                    }}
-                  />
-                </div>
-
-                <div className="product-card-body">
-                  <span className="product-icon">
-                    <Icon size={18} strokeWidth={1.7} />
-                  </span>
-
-                  <p style={{ fontSize: '0.72rem', fontWeight: 700 }}>
-                    {product.category}
-                  </p>
-
-                  <h3>{product.title}</h3>
-                  <p>{product.description}</p>
-
-                  <p>
-                    <strong>
-                      Planned one-time licence: {formatPrice(product.price, currency)}
-                    </strong>
-                  </p>
-                </div>
-
-                <div className="product-card-footer">
-                  <span>EXPLORE SYSTEM</span>
-                  <span className="product-open-btn" aria-hidden="true">
-                    <ArrowUpRight size={17} />
-                  </span>
-                </div>
-              </Link>
-            )
-          })}
+          <Link
+            href="/products"
+            className="button button-dark"
+          >
+            View All Systems
+            <ArrowRight size={16} />
+          </Link>
         </div>
 
         <p className="products-note">
-          One-time software licence prices are shown for the planned launch.
-          Managed hosting, optional customization and additional services
-          are separate. Purchases and activation will open after launch
+          One-time software licence prices exclude managed
+          hosting, optional customization and additional
+          services. Purchases will open after launch
           preparations are complete.
         </p>
       </section>
 
-      <section className="home-services" id="services">
+      {/* SERVICES SECTION */}
+
+      <section
+        className="home-services"
+        id="services"
+      >
         <div className="services-background" />
         <div className="services-accent-orbit" />
 
         <div className="services-copy">
-          <SectionEyebrow>Custom Software & Technology</SectionEyebrow>
+          <SectionEyebrow>
+            Custom Software & Technology
+          </SectionEyebrow>
 
           <h2>
-            Technology that moves your business <em>forward.</em>
+            Technology that moves your business
+            <em> forward.</em>
           </h2>
 
           <p>
-            Need something beyond our ready-made systems? We also design
-            websites, web applications, connected platforms and custom
-            software around your specific business requirements.
+            Need something beyond our ready-made systems?
+            We also design websites, web applications,
+            connected platforms and custom software around
+            your specific business requirements.
           </p>
 
-          <Link href="/contact" className="button button-blue">
+          <Link
+            href="/contact"
+            className="button button-blue"
+          >
             <span>Start Your Project Today</span>
             <ArrowRight size={16} />
           </Link>
@@ -438,8 +466,12 @@ export default function HomePage() {
                 key={service.title}
               >
                 <span className="service-icon">
-                  <Icon size={22} strokeWidth={1.6} />
+                  <Icon
+                    size={22}
+                    strokeWidth={1.6}
+                  />
                 </span>
+
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
               </Link>
@@ -448,9 +480,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-process section-light" id="process">
+      {/* PROCESS SECTION */}
+
+      <section
+        className="home-process section-light"
+        id="process"
+      >
         <div className="process-intro">
-          <SectionEyebrow>How It Works</SectionEyebrow>
+          <SectionEyebrow>
+            How It Works
+          </SectionEyebrow>
 
           <h2>
             Find your system.
@@ -459,9 +498,10 @@ export default function HomePage() {
           </h2>
 
           <p>
-            A straightforward path to your own business workspace.
-            Preview our systems now; checkout and activation will be
-            available when purchases open.
+            A straightforward path to your own business
+            workspace. Preview our systems now; checkout
+            and activation will be available when
+            purchases open.
           </p>
         </div>
 
@@ -470,14 +510,23 @@ export default function HomePage() {
             const Icon = step.icon
 
             return (
-              <div className="process-step" key={step.title}>
-                <span className="process-number">{index + 1}</span>
+              <div
+                className="process-step"
+                key={step.title}
+              >
+                <span className="process-number">
+                  {index + 1}
+                </span>
 
                 <span className="process-icon">
-                  <Icon size={24} strokeWidth={1.7} />
+                  <Icon
+                    size={24}
+                    strokeWidth={1.7}
+                  />
                 </span>
 
                 <h3>{step.title}</h3>
+
                 <p>{step.description}</p>
               </div>
             )
@@ -485,9 +534,13 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* BRAND VALUES */}
+
       <section className="home-reasons">
         <div className="reasons-intro">
-          <SectionEyebrow>Why STACKPRISMA</SectionEyebrow>
+          <SectionEyebrow>
+            Why STACKPRISMA
+          </SectionEyebrow>
 
           <h2>
             Your business. Your data.
@@ -496,9 +549,10 @@ export default function HomePage() {
           </h2>
 
           <p>
-            Manage your operations through role-specific workspaces,
-            personalize your company environment and retain control of
-            your business records with flexible data export options.
+            Manage your operations through role-specific
+            workspaces, personalize your company environment
+            and retain control of your business records
+            with flexible data export options.
           </p>
         </div>
 
@@ -507,9 +561,17 @@ export default function HomePage() {
             const Icon = reason.icon
 
             return (
-              <div className="reason-item" key={reason.title}>
-                <Icon size={28} strokeWidth={1.5} />
+              <div
+                className="reason-item"
+                key={reason.title}
+              >
+                <Icon
+                  size={28}
+                  strokeWidth={1.5}
+                />
+
                 <h3>{reason.title}</h3>
+
                 <p>{reason.description}</p>
               </div>
             )
@@ -517,26 +579,35 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FINAL CALL TO ACTION */}
+
       <section className="home-final-cta-wrap">
         <div className="home-final-cta">
           <div className="cta-background" />
 
           <div className="cta-content">
             <div>
-              <h2>Give your business a better way to work.</h2>
+              <h2>
+                Give your business a better way to work.
+              </h2>
+
               <p>
-                Explore premium business software that helps you build,
-                organize and grow.
+                Explore premium business software that
+                helps you build, organize and grow.
               </p>
             </div>
 
-            <Link href="/products" className="button button-blue">
+            <Link
+              href="/products"
+              className="button button-blue"
+            >
               <span>Explore Our Systems</span>
               <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
+
     </main>
   )
 }
