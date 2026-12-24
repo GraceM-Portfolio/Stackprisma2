@@ -1743,3 +1743,124 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .sp-sales-page *, .sp-sales-page *::before, .sp-sales-page *::after { animation: none !important; transition: none !important; }
 }
+
+/* Compact product cards — keep the approved hero, sections and typography. */
+.sp-sales-page .sp-sales-product-grid {
+  gap: clamp(16px, 1.7vw, 24px);
+}
+.sp-sales-page .sp-sales-card-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: clamp(158px, 14.4vw, 212px);
+  min-height: 0;
+  padding: 12px;
+}
+.sp-sales-page .sp-sales-card-media img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.sp-sales-page .sp-sales-card-body {
+  padding: clamp(17px, 1.6vw, 23px);
+}
+.sp-sales-page .sp-sales-card-body .sp-sales-label {
+  color: #006a7b;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.sp-sales-page .sp-sales-card-body h3 {
+  font-size: clamp(27px, 2.25vw, 34px);
+  margin: 5px 0 8px;
+  line-height: 1.1;
+}
+.sp-sales-page .sp-sales-card-benefit {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 13px;
+}
+.sp-sales-page .sp-sales-features {
+  gap: 5px;
+  margin: 0 0 12px;
+}
+.sp-sales-page .sp-sales-features li {
+  font-size: 12px;
+  line-height: 1.4;
+  gap: 7px;
+}
+.sp-sales-page .sp-sales-features svg { margin-top: 1px; }
+.sp-sales-page .sp-sales-card-fit {
+  margin: auto 0 0;
+  padding: 0 0 13px;
+  color: #626967;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.sp-sales-page .sp-sales-card-fit strong {
+  color: #3b4540;
+}
+.sp-sales-page .sp-sales-price-row {
+  position: relative;
+  padding-top: 12px;
+  align-items: center;
+  gap: 10px 12px;
+}
+.sp-sales-page .sp-sales-price-label {
+  margin-bottom: 3px;
+}
+.sp-sales-page .sp-sales-price {
+  font-size: clamp(20px, 1.8vw, 25px);
+}
+.sp-sales-page .sp-sales-account-note {
+  color: #6c7470;
+  margin-top: 5px;
+  line-height: 1.35;
+  font-size: 10px;
+  font-weight: 400;
+}
+.sp-sales-page .sp-sales-card-cta {
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.sp-sales-page .sp-sales-product-card:hover .sp-sales-card-cta {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Keep the featured tablet card balanced with its wide screenshot. */
+@media (min-width: 621px) and (max-width: 1100px) {
+  .sp-sales-home-products .sp-sales-product-card:first-child .sp-sales-card-media {
+    height: 100%;
+    min-height: 260px;
+    display: flex;
+    padding: 18px;
+  }
+  .sp-sales-home-products .sp-sales-product-card:first-child .sp-sales-card-media img {
+    width: 100%;
+    max-height: 265px;
+  }
+}
+@media (max-width: 620px) {
+  .sp-sales-page .sp-sales-card-media {
+    display: flex;
+    height: clamp(164px, 46vw, 218px);
+    padding: 12px;
+  }
+  .sp-sales-page .sp-sales-card-body { padding: 20px; }
+  .sp-sales-page .sp-sales-card-body h3 { font-size: 29px; }
+  .sp-sales-page .sp-sales-card-fit { font-size: 12px; }
+  .sp-sales-page .sp-sales-features li { font-size: 12.5px; }
+}
+@media (max-width: 360px) {
+  .sp-sales-page .sp-sales-card-body { padding: 16px; }
+  .sp-sales-page .sp-sales-price-row { align-items: flex-start; }
+}
+@media (max-width: 620px) {
+  .sp-sales-home-products .sp-sales-product-card:first-child .sp-sales-card-media {
+    display: flex;
+  }
+}
