@@ -1,11 +1,10 @@
-
 import type { Metadata } from 'next'
 import ProductsCatalogue from './ProductsCatalogue'
 
 export const metadata: Metadata = {
-  title: 'Business Systems',
+  title: 'Business Management Systems',
   description:
-    'Explore STACKPRISMA business management systems for company administration, inventory, billing, project delivery and procurement.',
+    'Explore STACKPRISMA’s premium business management software for inventory, assets, procurement, bookings, staff, payroll, customer relationships and financial operations. Your business. Your data. Your control.',
 }
 
 export default function ProductsPage() {
